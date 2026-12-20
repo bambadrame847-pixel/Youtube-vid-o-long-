@@ -35,7 +35,7 @@ def cubes(o, f, av, m, x0):      # le personnage se désintègre à droite de x0
             if X < W-k and 0 < Y < H-k: d.rectangle((X+3, Y+4, X+k+3, Y+k+4), fill=(0, 0, 0)); d.rectangle((X, Y, X+k, Y+k), fill=tuple(int(v) for v in np.clip(a[i, j]*1.12, 0, 255)))
     return o
 def texte(im, lignes, cx, y, taille, rot, inter=.95):
-    yy = np.mgrid[0:H, 0:W][0]; g = np.clip((yy-(y-taille*inter*len(lignes)-90))/300, 0, 1)**1.4*.82; im = Image.fromarray((np.asarray(im)*(1-g)[..., None]).astype(np.uint8)); T = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(T); yb = y
+    yy = np.mgrid[0:H, 0:W][0]; g = np.clip((yy-(y-taille*inter*len(lignes)-90))/300, 0, 1)**1.4*.82; g = np.clip((y+40-yy)/320, 0, 1)**1.4*.6 if y < H/2 else g; im = Image.fromarray((np.asarray(im)*(1-g)[..., None]).astype(np.uint8)); T = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(T); yb = y
     while max(d.textlength(t, font=ImageFont.truetype(BK, int(taille*e))) for t, c, e in lignes) > 1780: taille -= 4
     for t, c, e in reversed(lignes):
         s = int(taille*e); F = ImageFont.truetype(BK, s); ep = int(s*.12); d.text((cx+s*.03, yb+s*.07), t, font=F, anchor="ms", fill=(0, 0, 0, 255), stroke_width=ep, stroke_fill=(0, 0, 0, 255)); d.text((cx, yb), t, font=F, anchor="ms", fill=c, stroke_width=ep, stroke_fill=(8, 4, 10, 255)); d.text((cx, yb), t, font=F, anchor="ms", fill=c)
@@ -58,9 +58,9 @@ def simple(sortie, scene, lignes, cx, y, taille, rot=2.5, sat=1.3, lum=1.0):
 # ===================== À ADAPTER À CHAQUE ÉPISODE =====================
 # lignes = [(texte, couleur, échelle)], cx / y = centre et bas du texte (image de 1920x1080), laisser libre le coin bas droit (durée YouTube)
 MINIATURES = [
-    dict(sortie="miniature-1", scene="lampe", perso="heros", conc=True, lignes=[("BE HOME", BLANC, 1), ("BEFORE 9!", ROUGE, 1.12)], cx=600, y=990, taille=190, rot=3, lueur=(150, 110, 255), centre=(1150, 300), rayon=(255, 210, 120), force=55, halo=(255, 170, 60), hf=.6, flou=1.8, fond=.8),
-    dict(fn="simple", sortie="miniature-2", scene="chaise", lignes=[("WHO'S IN", BLANC, .9), ("MY CHAIR?", JAUNE, 1.1)], cx=720, y=990, taille=200, rot=-2),
-    dict(fn="simple", sortie="miniature-3", scene="fuite", lignes=[("MY SHADOW", BLANC, .85), ("RAN AWAY!", JAUNE, 1.05)], cx=700, y=990, taille=200, rot=3, lum=1.05),
+    dict(fn="simple", sortie="miniature-1", scene="vol", lignes=[("IT NEVER", BLANC, .95), ("MISSES!", ROUGE, 1.2)], cx=440, y=360, taille=160, rot=3),
+    dict(fn="simple", sortie="miniature-2", scene="duel", lignes=[("NANA HAS", BLANC, .9), ("ONE TOO!", JAUNE, 1.1)], cx=560, y=420, taille=175, rot=3),
+    dict(fn="simple", sortie="miniature-3", scene="bonk", lignes=[("BONK", JAUNE, 1.3), ("NUMBER 60", BLANC, .8)], cx=560, y=1000, taille=200, rot=-3, lum=1.05),
 ]
 if __name__ == "__main__":
     L = [simple(**{k: v for k, v in m.items() if k != 'fn'}) if m.get('fn') == 'simple' else miniature(**m) for m in MINIATURES]; P = Image.new("RGB", (1300, 480), (24, 24, 24))

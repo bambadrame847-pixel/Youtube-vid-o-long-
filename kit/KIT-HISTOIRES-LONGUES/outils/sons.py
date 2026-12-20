@@ -82,6 +82,7 @@ def joue(nom, t, d):
     elif nom == "cri": p(son("magie3", 0, 3.2, .8), 0, .45); p(son("tonn", 0, 2, .8, lp=500), .1, .3)
     elif nom == "memoire": p(son("magie2", 0, 3.2, 1.1), 0, .26)
     elif nom == "crash": p(son("casse", pitch=.95), 0, .85); p(son("slam"), .05, .5)
+    elif nom == "bonk": p(son("thud", 0, .45, 1.7), 0, .8); p(son("coup", 0, .35, 1.45), 0, .55); p(son("metal", 0, .5, 1.9, hp=700), .01, .18); p(son("magie1", .2, .5, 1.8, hp=600), .12, .12)
     elif nom == "tonnerre": p(son("tonn", 0, 4), 0, .45)
     elif nom == "pluie": p(son("pluie", 0, d), 0, .25)
     elif nom == "splash": p(son("splash", 0, 2), 0, .5)
