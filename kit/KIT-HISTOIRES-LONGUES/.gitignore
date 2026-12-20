@@ -3,3 +3,4 @@ build/
 vo/orig/
 vo/vo.wav
 *.mp4
+*.part
