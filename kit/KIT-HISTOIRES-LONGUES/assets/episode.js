@@ -11,7 +11,7 @@ export default async function (E) {
   // ---------- 1. le Grumble : un gros nuage gris qui grogne ----------
   {
     const G = new THREE.Group(), body = new THREE.Group(); G.add(body);
-    const m1 = M("#8f97a9", "wool", { roughness: 0.95 }), m2 = M("#7a8296", "wool", { roughness: 0.95 }), m3 = M("#a3abbb", "wool", { roughness: 0.95 });
+    const m1 = M("#6a7388", "wool", { roughness: 0.95 }), m2 = M("#596276", "wool", { roughness: 0.95 }), m3 = M("#7d869a", "wool", { roughness: 0.95 });
     for (const [x, y, z, r, k] of [[0, 2.4, 0, 2.3, 0], [-2.2, 2.0, 0.2, 1.7, 1], [2.2, 2.0, 0.2, 1.7, 1], [-1.2, 3.8, -0.2, 1.6, 2], [1.3, 3.9, -0.3, 1.5, 2], [0, 4.4, -0.6, 1.5, 0], [-3.4, 1.5, -0.2, 1.2, 2], [3.4, 1.5, -0.2, 1.2, 2], [-1.4, 1.0, 0.8, 1.3, 0], [1.4, 1.0, 0.8, 1.3, 1], [0, 0.9, 0.6, 1.2, 2], [-2.6, 3.2, -0.8, 1.2, 0], [2.6, 3.2, -0.8, 1.2, 0]]) { const s = sp(r, [m1, m2, m3][k], 20); s.scale.set(1, 0.86, 0.9); at(body, s, x, y, z); }
     const eye = (x) => { const e = new THREE.Group(); const w = sp(0.5, lum("#ffffff", 1.6), 16); w.scale.set(0.9, 1.1, 0.5); e.add(w); const p = sp(0.13, M("#08080c", "plastic"), 10); p.position.set(0, -0.05, 0.24); e.add(p); e.position.set(x, 3.0, 2.0); e.p = p; return e; };
     const eL = eye(-0.75), eR = eye(0.75); G.add(eL, eR); G.eyes = [eL, eR];
@@ -35,7 +35,7 @@ export default async function (E) {
     };
   }
   // une patte de nuage (le Grumble touche une porte)
-  { const g = new THREE.Group(), m = M("#8f97a9", "wool", { roughness: 0.95 }); for (const [x, y, r] of [[0, 0, 0.7], [0.5, 0.5, 0.45], [-0.5, 0.5, 0.45], [0, 0.75, 0.45]]) at(g, sp(r, m, 14), x, y, 0); add("patte", g); }
+  { const g = new THREE.Group(), m = M("#6a7388", "wool", { roughness: 0.95 }); for (const [x, y, r] of [[0, 0, 0.7], [0.5, 0.5, 0.45], [-0.5, 0.5, 0.45], [0, 0.75, 0.45]]) at(g, sp(r, m, 14), x, y, 0); add("patte", g); }
   K.patte = (x, y, z, ry = 0, s = 1) => { const g = P.patte; g.visible = true; g.position.set(W(K.cur()) + x, y, z); g.rotation.y = ry; g.scale.setScalar(s); };
   // le petit monstre vert de Lulu (dernier plan)
   { const g = new THREE.Group(), m = M("#5fcf6a", "wool", { roughness: 0.95 }); for (const [x, y, r] of [[0, 0.5, 0.55], [-0.4, 0.35, 0.35], [0.4, 0.35, 0.35]]) at(g, sp(r, m, 14), x, y, 0); for (const s of [-1, 1]) { at(g, sp(0.16, lum("#ffffff", 1.4), 10), s * 0.2, 0.62, 0.45); at(g, sp(0.06, M("#08080c", "plastic"), 8), s * 0.2, 0.6, 0.58); } add("vert", g); }
