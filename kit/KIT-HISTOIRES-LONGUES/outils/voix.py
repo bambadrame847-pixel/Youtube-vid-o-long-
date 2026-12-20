@@ -8,7 +8,8 @@ if len(F) != NP: print("ATTENTION : %d fichiers de voix pour %d parties de texte
 load = lambda f: np.frombuffer(subprocess.run([FF, "-v", "error", "-i", f, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32)
 x = np.concatenate([load(f) for f in F]); h = SR//100; n = len(x)//h; q = np.array([np.sqrt(np.mean(x[i*h:(i+1)*h]**2)) for i in range(n)]) < 10**(-40/20)
 def cut(gap):
-    keep = np.ones(len(x), bool); i = 0
+    global KEEP
+    keep = np.ones(len(x), bool); i = 0; KEEP = keep
     while i < n:
         j = i
         while j < n and q[j]: j += 1
@@ -25,6 +26,15 @@ for gap in g or (8, 12, 16, 20):      # le plus serré possible, desserré seule
 print("blancs gardés : %.2f s | voix : %.1f s -> %.1f s" % (gap/100, len(x)/SR, len(y)/SR))
 subprocess.run([FF, "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", "loudnorm=I=-16:TP=-1.5:LRA=9", "-ar", "48000", "-ac", "2", "vo/vo.wav"], input=y.astype(np.float32).tobytes(), check=True)
 PL = json.load(open("vo/plans.json", encoding="utf8"))
+# horodatage donné par Fish Audio (vo/ts_p1.json ... : [[mot, début, fin], ...] sur chaque partie) : pas besoin de Whisper
+TS = sorted(glob.glob("vo/ts_p[0-9]*.json"), key=lambda f: int(re.findall(r"\d+", os.path.basename(f))[0]))
+if len(TS) == len(F) and (not os.path.exists("vo/words.json") or "re" in sys.argv):
+    cs = np.concatenate([[0], np.cumsum(KEEP)]); off, w = 0, []
+    for f_, t_ in zip(F, TS):
+        n_ = len(load(f_))
+        for m_, a_, b_ in json.load(open(t_, encoding="utf8")): ia = min(len(x), int((off+a_)*SR)); ib = min(len(x), int((off+b_)*SR)); w.append([m_, round(cs[ia]/SR, 3), round(cs[ib]/SR, 3)])
+        off += n_/SR
+    json.dump(w, open("vo/words.json", "w", encoding="utf8"), ensure_ascii=False); print("horodatage Fish Audio :", len(w), "mots")
 if not os.path.exists("vo/words.json") or "re" in sys.argv:
     from faster_whisper import WhisperModel
     p = np.interp(np.arange(0, len(y), 3), np.arange(len(y)), y).astype(np.float32); m = WhisperModel(os.environ.get("WHISPER", "small"), device="cpu", compute_type="int8", cpu_threads=4)

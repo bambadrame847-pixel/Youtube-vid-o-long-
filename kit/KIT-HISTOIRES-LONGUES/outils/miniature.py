@@ -50,14 +50,19 @@ def miniature(sortie, scene, perso, lignes, cx, y, taille, rot=2.5, conc=False, 
     if efface: o = cubes(o, f, av, m, efface)
     yy, xx = np.mgrid[0:H, 0:W]; v = 1-np.clip(np.hypot((xx-W/2)/W*1.25, (yy-H*.45)/H*1.35)-.42, 0, 1)**1.3; o = Image.fromarray((np.asarray(o)*np.clip(v, .12, 1)[..., None]).astype(np.uint8))
     o = texte(o, lignes, cx, y, taille, rot).resize((1280, 720), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.4, 70, 2)); o.save("renders/%s.jpg" % sortie, quality=95, subsampling=0); print("renders/%s.jpg" % sortie); return o
+def simple(sortie, scene, lignes, cx, y, taille, rot=2.5, sat=1.3, lum=1.0):
+    """scène complète (sans calques) : couleurs relevées, vignette, texte"""
+    im = ImageEnhance.Sharpness(ImageEnhance.Contrast(ImageEnhance.Brightness(ImageEnhance.Color(charge(scene)).enhance(sat)).enhance(lum)).enhance(1.14)).enhance(1.5)
+    yy, xx = np.mgrid[0:H, 0:W]; v = 1-np.clip(np.hypot((xx-W/2)/W*1.25, (yy-H*.45)/H*1.35)-.42, 0, 1)**1.3; o = Image.fromarray((np.asarray(im)*np.clip(v, .12, 1)[..., None]).astype(np.uint8))
+    o = texte(o, lignes, cx, y, taille, rot).resize((1280, 720), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.4, 70, 2)); o.save("renders/%s.jpg" % sortie, quality=95, subsampling=0); print("renders/%s.jpg" % sortie); return o
 # ===================== À ADAPTER À CHAQUE ÉPISODE =====================
 # lignes = [(texte, couleur, échelle)], cx / y = centre et bas du texte (image de 1920x1080), laisser libre le coin bas droit (durée YouTube)
 MINIATURES = [
-    dict(sortie="miniature-1", scene="porte", perso="heros", conc=True, lignes=[("N'ENTRE", BLANC, 1), ("PAS !", ROUGE, 1.18)], cx=1320, y=985, taille=228, rot=4, lueur=(255, 200, 90), centre=(1290, 420), rayon=(255, 200, 110), force=62, halo=(255, 120, 20), flou=1.6, fond=.86),
-    dict(sortie="miniature-2", scene="oubliee", perso="soeur", lignes=[("TOUT LE MONDE", BLANC, .76), ("L'A OUBLIÉE", JAUNE, 1.1)], cx=940, y=985, taille=200, force=0, halo=(60, 120, 255), hf=.55, flou=5, fond=.8, efface=850),
-    dict(sortie="miniature-3", scene="couloir", perso="heros-soeur", conc=True, lignes=[("NE TE", BLANC, .78), ("RETOURNE PAS", JAUNE, 1)], cx=940, y=985, taille=206),
+    dict(sortie="miniature-1", scene="lampe", perso="heros", conc=True, lignes=[("BE HOME", BLANC, 1), ("BEFORE 9!", ROUGE, 1.12)], cx=600, y=990, taille=190, rot=3, lueur=(150, 110, 255), centre=(1150, 300), rayon=(255, 210, 120), force=55, halo=(255, 170, 60), hf=.6, flou=1.8, fond=.8),
+    dict(fn="simple", sortie="miniature-2", scene="chaise", lignes=[("WHO'S IN", BLANC, .9), ("MY CHAIR?", JAUNE, 1.1)], cx=720, y=990, taille=200, rot=-2),
+    dict(fn="simple", sortie="miniature-3", scene="fuite", lignes=[("MY SHADOW", BLANC, .85), ("RAN AWAY!", JAUNE, 1.05)], cx=700, y=990, taille=200, rot=3, lum=1.05),
 ]
 if __name__ == "__main__":
-    L = [miniature(**m) for m in MINIATURES]; P = Image.new("RGB", (1300, 480), (24, 24, 24))
+    L = [simple(**{k: v for k, v in m.items() if k != 'fn'}) if m.get('fn') == 'simple' else miniature(**m) for m in MINIATURES]; P = Image.new("RGB", (1300, 480), (24, 24, 24))
     for i, q in enumerate(L[:3]): P.paste(q.resize((426, 240), Image.LANCZOS), (i*434, 0)); P.paste(q.resize((246, 138), Image.LANCZOS), (i*434, 250)); P.paste(q.resize((168, 94), Image.LANCZOS), (i*434+252, 250))
     P.save("test/miniatures.jpg", quality=92); print("contrôle en petit format : test/miniatures.jpg")

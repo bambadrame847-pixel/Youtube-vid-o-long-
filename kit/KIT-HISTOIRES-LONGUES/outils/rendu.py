@@ -35,7 +35,7 @@ def lance(Q):
     if not nav: sys.exit("Chrome ou Edge introuvable")
     s = S(("127.0.0.1", 0), H); threading.Thread(target=s.serve_forever, daemon=True).start(); P, D, t0 = [], [], time.time(); vu[0] = t0; win = platform.system() == "Windows"
     for q in Q:
-        d = tempfile.mkdtemp(prefix="rendu_"); D.append(d); o = [nav, "--headless=new", "--user-data-dir="+d, "--ignore-gpu-blocklist", "--disable-gpu-watchdog", "--disable-background-timer-throttling", "--disable-renderer-backgrounding", "--no-first-run", "--window-size=1920,1080"]+(["--use-angle=d3d11", "--force_high_performance_gpu"] if win else ["--use-angle=metal"] if platform.system() == "Darwin" else [])
+        d = tempfile.mkdtemp(prefix="rendu_"); D.append(d); o = [nav, "--headless=new", "--user-data-dir="+d, "--ignore-gpu-blocklist", "--disable-gpu-watchdog", "--disable-background-timer-throttling", "--disable-renderer-backgrounding", "--no-first-run", "--window-size=1920,1080"]+(["--use-angle=d3d11", "--force_high_performance_gpu"] if win else ["--use-angle=metal"] if platform.system() == "Darwin" else ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--no-sandbox"])
         P.append(subprocess.Popen(o+["http://127.0.0.1:%d/index.html?%s" % (s.server_port, q)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
     k = 0
     while k < len(P):
@@ -54,9 +54,9 @@ if __name__ == "__main__":
             if g and (Z is None or any(a <= int(g.group(1)) <= b for a, b in Z)): os.remove("frames/"+f); k += 1
         print(k, "images effacées"); sys.exit()
     if sys.argv[1] != "tout": sys.exit(0 if lance(sys.argv[1:]) else 1)
-    DUR = float(re.search(r"DUR = ([\d.]+)", lire("assets/times.js")).group(1)); N = int(DUR*30); n = next((int(a[6:]) for a in sys.argv if a.startswith("pages=")), 2)
+    DUR = float(re.search(r"DUR = ([\d.]+)", lire("assets/times.js")).group(1)); N = int(DUR*30); n = next((int(a[6:]) for a in sys.argv if a.startswith("pages=")), 2); SUB = next((int(a[4:]) for a in sys.argv if a.startswith("sub=")), 4)
     for essai in range(12):
-        B = [1+N*i//n for i in range(n)]+[N+1]; ok = lance(["f0=%d&f1=%d&n=4" % (B[i], B[i+1]-1) for i in range(n)]); h = len([f for f in os.listdir("frames") if f.endswith(".jpg")]); print("images : %d / %d" % (h, N), flush=True)
+        B = [1+N*i//n for i in range(n)]+[N+1]; ok = lance(["f0=%d&f1=%d&n=%d" % (B[i], B[i+1]-1, SUB) for i in range(n)]); h = len([f for f in os.listdir("frames") if f.endswith(".jpg")]); print("images : %d / %d" % (h, N), flush=True)
         if h >= N: print("RENDU COMPLET"); break
         if not ok: sys.exit("erreur dans un plan : corriger puis relancer, les images déjà faites sont gardées")
         n = max(1, n-1) if essai > 2 else n; time.sleep(5)

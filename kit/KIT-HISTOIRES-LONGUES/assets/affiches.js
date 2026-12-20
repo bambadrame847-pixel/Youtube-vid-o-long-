@@ -1,9 +1,20 @@
 // Affiches des miniatures : scènes montées exprès, jamais tirées de la vidéo.
 // cam = [caméra x, y, z, regard x, y, z, angle]. visage(perso, "peur-cri") : peur | triste, -cri (hurle), -G / -D (regarde à gauche / à droite), -L (larmes).
-export default function ({ THREE, CFG, C, O, P, X, SETS, REF, p, arm, visage, conc, accent, accent2, glow, beast, sheet, sin, PI }) {
+export default function ({ THREE, CFG, C, O, P, X, SETS, REF, p, arm, visage, conc, accent, accent2, glow, beast, sheet, sin, PI, K }) {
 return {
-  porte: { cam: [-0.5, 5.0, 8.6, 0.95, 5.05, -2, 38], fn: () => { SETS.affiche.A.visible = true; SETS.affiche.B.visible = false; SETS.affiche.position.x = X.affiche; p(C.heros, -1.75, 3.3, 0.16, "idle", "ok", { s: 1.22 }); arm(C.heros, 0, 0.15, 0.22); arm(C.heros, 1, 0.15, 0.2); C.heros.neck.rotation.set(0.03, -0.12, 0.08); visage(C.heros, "peur-cri-D"); conc(4.3, -6.6, -0.12, "idle"); const c = O.conc; c.root.scale.setScalar(1.78); c.scale = 1.78; c.neck.rotation.set(0.12, -0.2, -0.1); arm(c, 0, -0.2, 1.15); arm(c, 1, -0.2, 1.15); c.blink(1, 0.45, 1.3); P.clesC.visible = false; accent.intensity = accent2.intensity = 0; } },
-  couloir: { set: "hall", cam: [0, 2.2, 11.0, 0, 5.5, -4, 57], fn: () => { SETS.affiche.visible = true; SETS.affiche.A.visible = false; SETS.affiche.B.visible = true; SETS.affiche.position.x = X.hall; p(C.heros, -2.35, 5.2, 0.16, "run", "ok", { s: 1.0 }); p(C.soeur, 2.35, 5.0, -0.16, "run", "ok", { s: 1.0 }); C.heros.arms[0].rotation.set(0.5, 0, -0.5); C.soeur.arms[1].rotation.set(0.5, 0, 0.5); C.heros.arms[1].rotation.set(0.1, 0, 0.3); C.soeur.arms[0].rotation.set(0.1, 0, -0.3); for (const c of [C.heros, C.soeur]) { c.hips.rotation.x = 0.16; c.neck.rotation.x = 0.1; } C.heros.neck.rotation.z = -0.1; C.soeur.neck.rotation.z = 0.1; visage(C.heros, "peur-cri"); visage(C.soeur, "peur-cri-2"); conc(0, -5.6, 0, "idle"); const c = O.conc; c.root.scale.setScalar(2.2); c.scale = 2.2; c.hips.rotation.set(0.22, 0, 0); c.neck.rotation.x = 0.3; arm(c, 0, -2.35, 0.85); arm(c, 1, -2.35, 0.85); c.blink(1, 0.5, 1.3); } },
-  oubliee: { set: "affiche", mode: "jour", cam: [0, 4.9, 9.4, 0, 4.35, 0, 40], fn: () => { SETS.affiche.A.visible = true; SETS.affiche.B.visible = false; SETS.affiche.position.x = X.affiche; p(C.maman, -5.2, -0.6, 0.22, "idle", "rire"); p(C.mamie, 5.8, -1.6, -0.2, "idle", "rire"); p(C.heros, 3.3, 0.6, -0.12, "idle", "rire", { s: 0.92 }); p(C.soeur, -0.5, 3.6, 0.08, "idle", "ok", { s: 1.08 }); arm(C.soeur, 0, 0, 0.2); visage(C.soeur, "triste-L"); } },
+  // 1. peur : le Lampiste géant derrière Bambs, les lampadaires s'éteignent
+  lampe: { set: "street", mode: "night", cam: [4.4, 3.2, 15.6, -0.8, 6.6, 0.4, 48], fn: () => {
+    K.morts(-12); p(C.heros, 2.3, 8.2, 0.3, "idle", "ok", { s: 1.15 }); arm(C.heros, 0, -0.3, 0.5); arm(C.heros, 1, -0.3, 0.5); C.heros.neck.rotation.set(0.05, 0.35, 0.08); visage(C.heros, "peur-cri-G");
+    conc(-3.6, 0.6, 0.45, "reach"); const c = O.conc; c.root.scale.setScalar(2.0); c.scale = 2.0; arm(c, 0, -1.6, 0.4); arm(c, 1, -1.9, 0.3); c.neck.rotation.set(0.35, 0.3, 0); c.blink(1, 0.3, 1.4); P.clesC.visible = false;
+    glow(6, 7, 4, 30, "#ffd27a"); } },
+  // 2. mystère : l'ombre de Bambs assise à sa place, à table, maman ne voit rien
+  chaise: { set: "house", mode: "night", cam: [-2.6, 4.9, 4.0, 0.4, 4.0, -3.4, 44], fn: () => {
+    P.assiette4.visible = true; glow(0, 8.6, 0, 26, "#ffcf8a");
+    p(C.maman, 3.2, -1.4, -0.8, "hold", "rire");
+    K.debout(C.heros, 0, -3.5, 0, "hold", { assis: 2.35, big: 1.35, look: -0.15 }); } },
+  // 3. danger : l'ombre s'enfuit dans la rue, Bambs lui court après, les lampes meurent
+  fuite: { set: "street", mode: "night", cam: [-9.5, 2.6, 9.0, -1.5, 4.0, 2.4, 48], fn: () => {
+    K.morts(-6); K.debout(C.heros, -4.2, 2.2, -PI / 2 + 0.5, "run", { big: 1.4, look: 0.3 });
+    p(C.heros, 2.4, 3.0, -PI / 2, "run", "ok", { s: 1.1 }); arm(C.heros, 0, -1.6, 0.2); visage(C.heros, "peur-cri-G"); glow(-9, 7, 3.9, 30, "#ffd27a"); } },
 };
 }

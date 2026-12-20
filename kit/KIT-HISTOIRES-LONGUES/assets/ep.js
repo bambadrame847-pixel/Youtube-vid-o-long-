@@ -2,7 +2,7 @@
 import { CFG } from "./config.js";
 import * as THREE from "three";
 import { V, clamp, lerp, seg, eio, eout, rng } from "./sb.js";
-import { seatOf, resolveLimbs, setMode, topAt, model, room, MODELS, planks, tiles, paint } from "./world.js";
+import { seatOf, resolveLimbs, setMode, topAt, model, room, MODELS, planks, tiles, paint, loadModels } from "./world.js";
 import { scene, camera, renderer, canvas, grade, shoot, patch, WID, HEI } from "./engine.js";
 import { buildTown, UT, WIN, BULB, LAMPS, M, rb, cy, sp, at } from "./town.js";
 import { C, O, PR, SHADOWS, RIM, makeShadow, beam } from "./cast.js";
@@ -257,7 +257,7 @@ function plateau() { const S = new THREE.Group(); S.position.x = 2000; scene.add
   L(A, "#ffbe55", 62, 4.4, 7, -5.2); L(A, "#ff7a22", 46, 1.4, 5.4, -2.2, 30); L(A, "#4f70ff", 34, -8, 8, 1); L(A, "#ffe2c0", 9, -0.6, 7, 9.5);
   L(B, "#ff2a1c", 40, -3.5, 9, -2); L(B, "#ff2a1c", 40, 3.5, 9, -2); L(B, "#7a4aff", 46, 0, 14, -6); L(B, "#ffdcb0", 10, 0, 6, 12);
 }
-const FILM = affiches({ THREE, CFG, C, O, P, X, SETS, REF, p, arm, visage, conc, accent, accent2, glow, beast, sheet, sin, PI });
+const FILM = affiches({ THREE, CFG, C, O, P, X, SETS, REF, p, arm, visage, conc, accent, accent2, glow, beast, sheet, sin, PI, K });
 async function affiche(k, seul, N) { const f = FILM[k], sh = { i: 0, t: 0, txt: k, set: f.set || "affiche", mode: f.mode || "noir", yaw: 0, x: f.cam, libre: 1, fn: (t) => { f.fn(); } }; const bl = grade.bloom.value, vg = grade.vig.value;
   shoot((x) => { pose(0.3, sh, 1); if (k !== "oubliee") grade.sat.value = 1.22; if (seul === "sans") C[f.efface || "soeur"].root.visible = false; else if (seul) { for (const s in SETS) SETS[s].visible = false; TOWN.T.visible = false; for (const s of SHADOWS) if (seul !== "conc" || s !== O.conc) s.G.visible = false; RIM.value = seul === "conc" ? 2.6 : 1; for (const c of CH) if (!seul.split(",").includes(c.k)) c.root.visible = false; scene.background = new THREE.Color(0, 1, 0); grade.bloom.value = 0; grade.vig.value = 0; grade.sat.value = 1; } }, 0.3, N, 0.3, 0.3); RIM.value = 1; grade.bloom.value = bl; grade.vig.value = vg; }
 
