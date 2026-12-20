@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Histoire longue</title>
+<script type="importmap">{ "imports": { "three": "./assets/vendor/three/build/three.module.js", "three/addons/": "./assets/vendor/three/addons/" } }</script>
+<style>html,body{margin:0;background:#000}#gl{display:block;width:1920px;height:1080px}</style></head>
+<body><canvas id="gl" width="1920" height="1080"></canvas>
+<script>addEventListener("error", (e) => fetch("/log", { method: "POST", body: "ERREUR " + e.message + " " + e.filename + ":" + e.lineno }), true);</script>
+<script>import("./assets/ep.js").catch((e) => String(e).includes("Failed to fetch") && (+sessionStorage.k || 0) < 8 ? ((sessionStorage.k = (+sessionStorage.k || 0) + 1), setTimeout(() => location.reload(), 400)) : fetch("/log", { method: "POST", body: "ERREUR " + (e.stack || e) }));</script></body></html>
