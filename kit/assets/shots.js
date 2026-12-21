@@ -1,98 +1,95 @@
-// « PRICELESS » — format vertical 9:16. Un plan par ligne : s("phrase dite", "décor lumière cadre:cibles options", (t, d) => { mise en scène }, caméra, réglages)
+// « ONE DAY » — format vertical 9:16. Un plan par ligne : s("phrase dite", "décor lumière cadre:cibles options", (t, d) => { mise en scène }, caméra, réglages)
 export default function (s, K) {
 const { p, C, P, conc, beast, glow, door, sheet, clock, feu, lerp, seg, eio, eout, sin, PI, kids, loin, cls, torche } = K;
-const { heros, maman, mamie, facteur, maitresse, agent, maman2, kid1, kid2, kid3, ob1, ob2, ob3, rival, maire, papa, voisin, pyj1, pyj2, pyj3 } = C;
-const T = (c, v, k, o) => K.tag(c, v, k, o), $ = (v) => K.money(v);
-const VAL = { maman: "$80,000", maman2: "$62,000", facteur: "$45,000", maitresse: "$70,000", agent: "$95,000", voisin: "$38,000", pyj1: "$51,000", pyj2: "$66,000", pyj3: "$47,000", kid1: "$9,000", kid2: "$12,500", kid3: "$8,200", ob1: "$7,400", ob2: "$6,900", ob3: "$11,000", rival: "$500,000", mamie: "$33,000" };
-const tg = (...l) => l.forEach((k) => T(k, VAL[k], "w"));
-const zero = (o) => T(heros, "$0", "z", o), vingt = (o) => T(papa, "$20", "z", o), mil = (c = heros, o) => T(c, "$1,000,000", "g", o), mairT = (o) => T(maire, "$40,000,000", "g", o);
-// valeur qui grimpe (ou descend) de façon exponentielle entre a et b
-const roll = (u, a, b) => a <= 0 ? b * Math.pow(u, 4) : a * Math.pow(b / a, u);
-const flick = (t) => "$" + Math.floor(Math.abs(sin(t * 91.7) * 1e6) % 999999).toLocaleString("en-US");
-// caméras : TC = visage + étiquette, TT = étiquette en grand au-dessus du visage (x, z du perso, enfant ?, hauteur du sol)
+const { heros, maman, mamie, facteur, maitresse, agent, maman2, kid1, kid2, kid3, soeur, papa, voisin, pyj1, pyj2, pyj3 } = C;
+const T = (c, v, k, o) => K.tag(c, v, k, o), N = (v) => K.num(v);
+const VAL = { mamie: "2,030", facteur: "9,140", maman: "14,260", papa: "13,870", kid1: "21,550", kid2: "24,310", voisin: "6,420", maman2: "15,900", agent: "11,300", pyj1: "8,750", pyj2: "19,020", pyj3: "12,640", maitresse: "10,480" };
+const tg = (...l) => l.forEach((k) => T(k, VAL[k], "d"));
+const moi = (o) => T(heros, "60,000", "d", o), un = (c = soeur, o) => T(c, "1", "r", o);
+const roll = (u, a, b) => a * Math.pow(b / a, u);
+const flick = (t) => N(Math.floor(Math.abs(sin(t * 91.7) * 1e5) % 99999));
+const pulse = (t) => 1 + 0.6 * Math.abs(sin(t * 5));
+// caméras : TC = visage + compteur, TT = compteur en grand au-dessus du visage
 const TC = (x, z, kid = 0, g = 0, d, yaw = 0, f = 40) => { const yl = g + (kid ? 4.2 : 5.3), dd = d ?? (kid ? 5.8 : 6.6); return [x + Math.sin(yaw) * dd, yl + 0.35, z + Math.cos(yaw) * dd, x, yl, z, f]; };
 const TT = (x, z, kid = 0, g = 0, d, yaw = 0, f = 42) => { const yt = g + (kid ? 5.23 : 6.54), dd = d ?? (kid ? 5.0 : 5.6); return [x + Math.sin(yaw) * dd, yt - 0.2, z + Math.cos(yaw) * dd, x, yt - 0.75, z, f]; };
-// élèves assis : kid1 (-8, 3.1), kid2 (0, 3.1), kid3 (8, 3.1), heros (-8, 9.1), rival (0, 9.1), tous tournés vers le tableau (z = -12)
-const CLASSE = [-4, 8.2, -4.5, -4, 3.4, 7.5, 54];
-const foule = (t, f = "smirk", a = "fige") => { p(voisin, -6.6, 7.6, PI + 0.2, a, f); p(pyj1, -4.2, 9.0, PI + 0.1, a, f); p(facteur, -1.2, 8.4, PI, a, f); p(pyj2, 1.8, 9.4, PI - 0.1, a, f); p(agent, 4.4, 8.0, PI - 0.2, a, f); p(maitresse, 6.8, 9.6, PI - 0.25, a, f); p(rival, -2.8, 6.4, PI + 0.05, a, f); tg("voisin", "pyj1", "facteur", "pyj2", "agent", "maitresse", "rival"); };
-const table = () => { P.gateau.visible = true; };
-const HZ = -3.6; // le héros derrière la table d'anniversaire
+const HZ = -3.6; // derrière la table de la cuisine
+const LIT = [-1.6, 9.4, 1.2, -4, 4.6, -5.6, 50]; // vue plongeante sur le lit
+const nuit = (k = 1) => glow(0.6, 5, -5, 18 * k, "#ffd9a0");
+const noir = () => glow(-3, 6, 0, 5, "#6f86ff");
 
-// ---------- 1. le monde des étiquettes ----------
-s("In this world, everyone is born with a price tag above their head.", "street day x fx=whoosh", (t) => { p(maman2, -2.6 + t * 0.7, 2.6, PI / 2 - 0.4, "walk", "ok"); p(facteur, 2.4 - t * 0.6, 1.4, -PI / 2 + 0.4, "walk", "grin"); p(kid1, 0.2, 3.6, 0.1, "idle", "rire"); p(agent, 4.2, 0.6, -0.4, "idle", "ok"); p(mamie, -4.4, 0.8, 0.5, "idle", "doux"); tg("maman2", "facteur", "kid1", "agent", "mamie"); }, [0, 5.6, 13.0, 0, 5.0, 1.6, 50]);
-s("It shows exactly how much you're worth.", "street day x fx=pop", (t) => { p(facteur, 2, 1.6, 0, "idle", "o", { nx: -0.2 }); tg("facteur"); }, TC(2, 1.6, 0, 0.3));
-s("My mom's says eighty thousand dollars.", "house day x", (t) => { p(maman, 10.6, -2.6, 0, "hips", "doux"); tg("maman"); }, TC(10.6, -2.6, 0, 0));
-s("The mayor's says forty million.", "street day x fx=ding", (t) => { p(maire, 0, 1.8, 0, "show", "smirk"); P.cash.visible = true; mairT(); }, [0, 4.6, 10.2, 0, 5.4, 1.8, 44]);
-s("People with big numbers get everything.", "street day x fx=bravo", (t) => { p(maire, 0, 0.6, 0, "wave", "grin"); P.cash.visible = true; mairT(); p(maman2, -2.4, 3.6, PI - 0.9, "wave", "grin"); p(voisin, 2.5, 3.8, PI + 0.9, "wave", "grin"); p(pyj2, -3.6, 1.0, PI / 2 + 0.2, "wave", "rire"); p(agent, 3.2, 1.2, -PI / 2 - 0.2, "idle", "grin"); tg("maman2", "voisin", "pyj2", "agent"); }, [0, 5.2, 13.5, 0, 4.8, 1.4, 50]);
-s("And mine?", "street day x fx=pop@0.35", (t) => { p(heros, -8, 1.8, 0, "idle", "o", { nx: -0.2 }); if (t > 0.35) zero({ s: eout(seg(t, 0.35, 0.2)) }); }, TC(-8, 1.8, 1, 0.3));
-s("Mine has always said zero.", "street day x fx=souffle", (t) => { p(heros, -8, 1.8, 0, "idle", "triste", { nx: -0.15 }); zero(); }, TT(-8, 1.8, 1, 0.3));
-s("At school, they called me Free Milo.", "class day x fx=rire", (t) => { cls(["heros"], "triste"); zero(); p(rival, -5.4, 7.6, PI + 0.7, "point", "rire"); p(kid1, -10.6, 7.4, PI - 0.7, "point", "rire"); p(kid2, -9.6, 5.0, PI - 0.3, "idle", "rire"); tg("rival", "kid1", "kid2"); }, [-3.0, 7.6, -1.5, -6.5, 3.8, 7.5, 52]);
-s("«Nobody would pay a cent for you,» Jake laughed.", "class day x fx=rire", (t) => { p(rival, -5.4, 7.6, PI + 0.7, "point", "rire"); tg("rival"); }, TC(-5.4, 7.6, 1, 0, 5.4, PI + 0.4));
-s("Even my teacher never picked me.", "class day x", (t) => { cls(["kid1", "kid2", "kid3", "rival"], "ok"); cls(["heros"], "triste"); p(maitresse, -3.2, -5.4, 0.7, "point", "grin"); tg("kid1", "kid2", "kid3", "rival", "maitresse"); zero(); }, [-0.6, 5.2, 0.6, -3.2, 4.8, -5.4, 48]);
+// ---------- 1. le monde des compteurs ----------
+s("In this world, everyone has a number floating above their head.", "street day x fx=whoosh", (t) => { p(maman2, -2.6 + t * 0.7, 2.6, PI / 2 - 0.4, "walk", "ok"); p(facteur, 2.4 - t * 0.6, 1.4, -PI / 2 + 0.4, "walk", "grin"); p(kid1, 0.2, 3.6, 0.1, "idle", "rire"); p(agent, 4.2, 0.6, -0.4, "idle", "ok"); p(mamie, -4.4, 0.8, 0.5, "idle", "doux"); tg("maman2", "facteur", "kid1", "agent", "mamie"); }, [0, 5.6, 13.0, 0, 5.0, 1.6, 50]);
+s("It counts the days you have left.", "street day x fx=tick", (t) => { p(agent, 2, 1.6, 0, "idle", "o", { nx: -0.2 }); tg("agent"); }, TC(2, 1.6, 0, 0.3));
+s("Grandma's says two thousand and thirty.", "street day x", (t) => { p(mamie, -4, 1.4, 0.15, "idle", "doux"); tg("mamie"); }, TC(-4, 1.4, 0, 0.3, 6.6, 0.15));
+s("The mailman's says nine thousand.", "street day x fx=pop", (t) => { p(facteur, 6, 1.8, -0.15, "wave", "grin"); tg("facteur"); }, TC(6, 1.8, 0, 0.3, 6.6, -0.15));
+s("Mine says sixty thousand. At least, that's what my friends tell me.", "street day x", (t) => { p(heros, 0, 2.0, 0, "idle", "grin"); moi(); p(kid1, -2.4, 3.0, 0.9, "point", "rire"); p(kid2, 2.4, 3.0, -0.9, "point", "grin"); tg("kid1", "kid2"); }, [0, 5.0, 10.5, 0, 4.4, 2.0, 48]);
+s("Because nobody can see their own number.", "street day x", (t) => { p(heros, 0, 2.0, 0, "idle", "pense", { nx: -0.35 }); moi(); }, TT(0, 2.0, 1, 0.3));
+s("Only everyone else's.", "street day x fx=whoosh", (t) => { p(heros, 0, 1.0, PI, "idle", "o"); moi(); for (const [c, x, z, r] of [[maman2, -4, 7.5, 0.3], [voisin, -1.2, 9, 0.1], [pyj1, 2.2, 7.8, -0.2], [pyj2, 5, 9.6, -0.3], [agent, -6.4, 10.4, 0.4]]) p(c, x, z, r, "idle", "ok"); tg("maman2", "voisin", "pyj1", "pyj2", "agent"); }, [1.4, 5.2, -2.4, 0, 4.6, 9, 52]);
+s("And nobody ever talks about it.", "street day x", (t) => { p(voisin, -3 + t * 1.2, 2.0, PI / 2, "walk", "blase", { nx: 0.3 }); p(maman2, 3 - t * 1.2, 1.4, -PI / 2, "walk", "blase", { nx: 0.3 }); tg("voisin", "maman2"); }, [0, 5.0, 11, 0, 4.6, 1.6, 48]);
+s("Because once you know your number, you can't stop counting.", "street day x fx=tick", (t) => { p(pyj3, 0, 1.6, 0.1, "idle", "triste", { nx: -0.3 }); tg("pyj3"); }, TC(0, 1.6, 0, 0.3, 6.6, 0.1));
 
-// ---------- 2. papa : 20 dollars ----------
-s("But my dad's tag was even worse.", "house day x", (t) => { p(papa, 8.6, -2.6, 0.2, "idle", "doux"); p(heros, 11.4, -1.2, -0.5, "idle", "ok"); vingt(); zero(); }, [9.8, 5.2, 8.2, 9.8, 4.8, -2.0, 50]);
-s("Twenty dollars.", "house day x fx=pop", (t) => { p(papa, 8.6, -2.6, 0, "idle", "doux", { nx: -0.15 }); vingt(); }, TT(8.6, -2.6, 0, 0));
-s("The lowest number in town.", "street day x fx=rire", (t) => { p(papa, 0, 0.4 + t * 0.8, 0, "walk", "triste", { nx: 0.25 }); vingt(); p(kid2, -2.4, 3.4, PI / 2 + 0.5, "point", "rire"); p(voisin, 2.6, 2.0, -PI / 2 - 0.3, "idle", "rire"); p(pyj1, 2.2, 4.6, -PI / 2 - 0.7, "point", "rire"); tg("kid2", "voisin", "pyj1"); }, [0, 5.4, 12.5, 0, 4.6, 1.8, 50]);
-s("And every year, on my birthday, he'd disappear all day.", "street morning x", (t) => { p(papa, 0.6 + t * 0.55, 2.4, PI / 2 + 0.5, "walk", "triste"); vingt(); p(heros, -2.6, -3.4, 0.4, "idle", "triste"); zero(); }, [-1.0, 5.0, 11.5, -0.4, 4.4, -0.6, 50]);
-s("He'd come back tired... and somehow cheaper.", "street night x fx=tick@1.2", (t) => { p(papa, -1.0, 1.8, 0.3, "idle", "triste", { nx: 0.3 }); T(papa, t < 1.2 ? "$25" : "$20", "z"); }, TC(-1.0, 1.8, 0, 0.3, 6.8));
-s("Mom always said numbers don't matter. But some nights, I heard her crying.", "house night x", (t) => { p(maman, 10.6, -2.6, 0.3, "cheek", "pleure", { nx: 0.3 }); tg("maman"); p(heros, 12.6, 2.6, PI - 0.45, "idle", "triste"); zero(); glow(10.6, 6, 0, 14, "#8aa0ff"); }, [13.4, 5.2, 6.4, 10.8, 4.4, -2.4, 50]);
+// ---------- 2. le matin ----------
+s("Until this morning.", "house morning x fx=tick", (t) => { p(maman, -1.6, -7.4, PI + 0.3, "idle", "ok"); tg("maman"); p(papa, 3.2, -2.6, -0.6, "idle", "ok"); tg("papa"); }, [0, 6.2, 7.5, 0.4, 4.2, -4.0, 50]);
+s("My little sister Lily came down for breakfast...", "house morning ms:soeur yaw=-0.5", (t) => { p(soeur, 12 - t * 1.4, -0.4, -PI / 2 + 0.3, "walk", "grin"); });
+s("and my mom dropped her coffee.", "house morning x shake fx=crash", (t) => { p(maman, -3.2, -2.6, 0.6, "open", "choc"); tg("maman"); }, TC(-3.2, -2.6, 0, 0, 6.4, 0.6));
+s("Lily's number said one.", "house morning x fx=boom", (t) => { p(soeur, 0, HZ, 0, "idle", "grin"); un(soeur, { k: pulse(t) }); }, TC(0, HZ, 1, 0, 5.8));
+s("One day.", "house morning x fx=heart", (t) => { p(soeur, 0, HZ, 0, "idle", "grin"); un(soeur, { k: pulse(t), s: 1.1 }); }, TT(0, HZ, 1, 0));
+s("She's seven years old.", "house morning x", (t) => { p(soeur, 0, HZ, 0, "wave", "rire"); un(); }, [0, 4.6, 3.4, 0, 4.0, HZ, 46]);
+s("«Why is everybody staring at me?» she giggled.", "house morning x fx=rire", (t) => { p(soeur, 0, HZ, 0, "idle", "rire"); un(); p(maman, -1.9, -2.0, 0.5, "idle", "choc"); p(papa, 1.9, -2.0, -0.5, "idle", "choc"); tg("maman", "papa"); }, [0, 6.6, 7.8, 0, 4.2, -2.8, 52]);
+s("Mom ran to the bathroom so Lily wouldn't see her cry.", "house morning ms:maman yaw=0.5", (t) => { p(maman, 12 - t * 1.6, 0.4, -PI / 2 + 0.3, "run", "pleure"); tg("maman"); });
+s("Dad checked the whole house. The stove. The windows. The locks.", "house morning ms:papa yaw=0.6", (t) => { p(papa, 8 + t * 0.8, 0.0, PI / 2, "walk", "decide"); tg("papa"); });
+s("Everything was fine.", "house morning x fx=souffle", (t) => { p(papa, 1.6, -6.6, 0.3, "hips", "blase"); tg("papa"); }, TC(1.6, -6.6, 0, 0, 6.6, 0.3));
+s("No fever. No danger. Nothing.", "house morning x", (t) => { p(papa, 1.6, -6.6, -0.2, "idle", "pense"); tg("papa"); p(soeur, -1.2, -4.6, 0.4, "idle", "grin"); T(soeur, "1", "r"); }, [0.4, 5.0, 3.6, 0.2, 4.2, -5.6, 50]);
+s("So I made a promise.", "house morning x", (t) => { p(heros, 10.6, 0.8, -0.3, "idle", "decide"); moi(); }, TC(10.6, 0.8, 1, 0, 5.8, -0.3));
+s("Whatever was coming for her today, it would have to get through me first.", "house morning x fx=whoosh", (t) => { p(heros, 10.4, 1.2, 0, "shield", "decide"); moi(); p(soeur, 11.4, -1.2, -0.2, "idle", "o"); un(); }, [10.8, 4.8, 9.0, 10.8, 4.0, 0, 48]);
 
-// ---------- 3. l'anniversaire ----------
-s("Then came my twelfth birthday.", "house night x fx=pop", (t) => { table(); P.bougies.visible = true; p(heros, 0, HZ, 0, "idle", "grin"); p(maman, -3.2, -2.6, 0.6, "idle", "grin"); p(papa, 3.2, -2.6, -0.6, "idle", "doux"); zero(); tg("maman"); vingt(); glow(0, 4, 0.5, 20, "#ffb03a"); }, [0, 8.8, 6.6, 0, 3.6, -2.6, 50]);
-s("I blew out the candles...", "house night x fx=souffle@0.3", (t) => { table(); P.bougies.visible = t < 0.7; p(heros, 0, HZ, 0, "idle", t < 0.7 ? "o" : "grin", { nx: 0.2 }); zero(); glow(0, 4, 0.5, t < 0.7 ? 20 : 6, "#ffb03a"); }, [0, 6.0, 3.0, 0, 4.3, HZ, 44]);
-s("and my mom screamed.", "house night x shake fx=cri", (t) => { table(); p(maman, -3.2, -2.6, 0.6, "mouth", "cri"); tg("maman"); }, TC(-3.2, -2.6, 0, 0, 6.4, 0.6));
-s("My tag was spinning.", "house night x fx=rewind", (t) => { table(); p(heros, 0, HZ, 0, "idle", "choc", { nx: -0.2 }); T(heros, flick(t), "w", { rot: sin(t * 30) * 0.06 }); }, [0, 6.2, 1.4, 0, 4.9, HZ, 42]);
-s("A hundred. Ten thousand. Half a million.", "house night x fx=tick", (t, d) => { table(); p(heros, 0, HZ, 0, "idle", "choc", { nx: -0.2 }); T(heros, $(roll(seg(t, 0, d), 100, 500000)), "w"); }, [0, 6.2, 1.4, 0, 4.9, HZ, 42]);
-s("One million dollars.", "house night x shake fx=boom", (t) => { table(); p(heros, 0, HZ, 0, "idle", "choc", { nx: -0.2 }); mil(heros, { k: 1 + 0.4 * sin(t * 8) }); glow(0, 5.5, -1.5, 30, "#ffc830"); }, [0, 6.6, 2.4, 0, 4.7, HZ, 46]);
-s("Dad went pale. «It's too early,» he whispered.", "house night x", (t) => { table(); p(papa, 3.2, -2.6, -0.6, "idle", "choc"); vingt(); }, TC(3.2, -2.6, 0, 0, 6.4, -0.6));
+// ---------- 3. le garde du corps ----------
+s("I didn't let her anywhere near the road.", "street day x fx=whoosh", (t) => { p(soeur, 0.6, 3.6, 0.2, "reach", "o"); un(); p(heros, -0.8, 2.6, 0.5, "reach", "peur"); moi(); }, [0, 4.6, 11.5, 0, 4.0, 3.0, 46], { touch: 1 });
+s("I cut her pancakes into tiny pieces.", "house day x", (t) => { K.pancakes(0, -0.4); p(soeur, 0, -2.6, 0, "idle", "grin"); un(); }, [0, 5.8, 2.6, 0, 2.9, -1.2, 44]);
+s("I held her hand everywhere we went.", "street day x", (t) => { p(heros, -2.4 + t * 1.1, 2.0, PI / 2 - 0.3, "walk", "decide"); moi(); p(soeur, -1.1 + t * 1.1, 2.6, PI / 2 - 0.3, "walk", "grin"); un(); }, [0.6, 4.6, 10.5, 0.2, 4.0, 2.2, 48], { touch: 1 });
+s("She thought it was a game.", "street day x", (t) => { p(soeur, 0, 2.2, 0.1, "wave", "rire"); un(); }, TC(0, 2.2, 1, 0.3, 5.8, 0.1));
+s("«You're the best bodyguard ever,» she laughed.", "street day x fx=rire", (t) => { p(soeur, 0.8, 2.2, -0.5, "hug", "rire"); un(); p(heros, -0.8, 2.0, 0.5, "idle", "grin"); moi(); }, [0, 4.8, 9.4, 0, 4.2, 2.0, 46], { touch: 1 });
+s("Every hour, I checked her number.", "house day x fx=tick", (t) => { p(soeur, 6.2, 3.8, 0.4, "sitg", "grin"); un(); p(heros, 8.6, 6.4, -2.39, "idle", "pense"); moi(); }, [10.6, 6.2, 9.6, 6.6, 3.4, 3.2, 48]);
+s("Noon. Still one. Six o'clock. Still one.", "house day x fx=heart", (t) => { p(soeur, 6.2, 3.8, 0.4, "sitg", "grin"); T(soeur, "1", "r", { k: 1 + 0.6 * Math.abs(sin(t * 5)) }); }, [6.9, 4.4, 8.3, 6.2, 3.9, 3.8, 42]);
 
-// ---------- 4. le garçon à un million ----------
-s("By morning, the whole town knew.", "street morning x fx=foule", (t) => { p(heros, -2.6 + t * 1.0, 2.0, PI / 2 - 0.3, "walk", "o"); mil(); p(voisin, -3.6, -3.6, 0.4, "fige", "o"); p(mamie, 2.4, -3.6, -0.3, "fige", "choc"); p(pyj3, 3.2, 4.2, -1.4, "fige", "o"); p(kid3, -3.0, 4.4, 1.8, "fige", "choc"); tg("voisin", "mamie", "pyj3", "kid3"); }, [0, 5.6, 13.5, 0, 4.4, 0.6, 50]);
-s("Kids who ignored me for years suddenly wanted to sit with me.", "class day x", (t) => { cls(["heros"], "grin"); mil(); p(kid1, -10.6, 7.4, PI - 0.7, "wave", "grin"); p(kid2, -5.4, 7.6, PI + 0.7, "idle", "grin"); p(kid3, -9.8, 5.0, PI - 0.3, "idle", "rire"); tg("kid1", "kid2", "kid3"); }, [-3.0, 7.6, -1.5, -6.5, 3.8, 7.5, 52]);
-s("Jake even gave me his skateboard.", "street day ms:rival,heros yaw=0.3", (t) => { p(rival, 0.4, 1.6, 0.7, "hold", "grin"); P.skateH.visible = true; p(heros, 3.4, 2.2, -0.9, "idle", "grin"); tg("rival"); mil(); });
-s("For one day, I felt rich.", "street day x fx=ding", (t) => { p(heros, -2 + t * 1.2, 2.2, PI / 2 - 0.3, "walk", "etoile"); mil(); }, [1.0, 1.8, 8.6, -0.8, 4.6, 2.2, 54]);
-s("Then I saw the posters.", "street day x fx=paper", (t) => { P.affiches.visible = true; p(heros, 4.2, 4.0, PI * 0.82, "idle", "o"); mil(); }, [2.2, 4.4, 9.6, 5.6, 4.0, 2.2, 50]);
-s("Reward. One million dollars. Bring us the million-dollar kid.", "street day x fx=heart", (t) => { P.affiches.visible = true; }, [6.5, 4.1, 7.6, 6.5, 4.0, 2.3, 42]);
-s("Signed by the mayor.", "street day x fx=rire", (t) => { p(maire, 12, 2.0, 0, "show", "smirk"); P.cash.visible = true; mairT(); }, TC(12, 2.0, 0, 0.3, 7.0));
-s("Nobody was being nice to me. They were hunting me.", "street day x fx=heart", (t) => { p(heros, 0, 2.2, PI, "idle", "peur"); mil(); foule(t, "smirk"); }, [1.4, 5.8, -2.4, 0, 4.4, 9, 54]);
+// ---------- 4. la nuit ----------
+s("At nine, she fell asleep.", "bed night x", (t) => { nuit(); p(soeur, 0, 0, 0, "lie", "dort"); un(soeur, { lie: 1 }); }, LIT);
+s("I sat next to her bed with every light on.", "bed night x", (t) => { nuit(1.6); p(soeur, 0, 0, 0, "lie", "dort"); un(soeur, { lie: 1 }); p(heros, 0.4, -2.4, -PI / 2, "sitg", "decide"); moi(); }, [5.0, 6.2, 4.5, -2.2, 3.0, -3.4, 50]);
+s("Eleven fifty-eight.", "bed night x fx=tick", () => { nuit(); clock("23:58", 0.2, 3.02, -6.1); }, [1.4, 4.4, -1.4, 0.2, 3.4, -6.1, 42]);
+s("Eleven fifty-nine.", "bed night x fx=tick", () => { nuit(); clock("23:59", 0.2, 3.02, -6.1); }, [1.4, 4.4, -1.4, 0.2, 3.4, -6.1, 42]);
+s("Then the lights went out.", "bed dark x fx=off", (t) => { if (t < 0.3) nuit(1.6); else noir(); p(soeur, 0, 0, 0, "lie", "dort"); un(soeur, { lie: 1 }); p(heros, 0.4, -2.4, -PI / 2, "sitg", t < 0.3 ? "decide" : "choc"); }, [5.0, 6.2, 4.5, -2.2, 3.0, -3.4, 50]);
+s("Something creaked in the hallway.", "bed dark x fx=creak", (t) => { noir(); glow(-8, 3, 4.6, 6, "#ffcf8a"); }, [0.5, 4.6, 6.0, -8.9, 3.6, 4.6, 46]);
+s("I jumped in front of her bed.", "bed dark x fx=whoosh", (t) => { noir(); p(heros, -5.4, lerp(6.6, 4.4, eio(seg(t, 0, 0.5))), -PI / 2, "shield", "peur"); p(soeur, 0, 0, 0, "lie", "dort"); un(soeur, { lie: 1 }); }, [1.5, 5.2, 7.6, -5.0, 3.6, 3.2, 50]);
+s("The door slowly opened...", "bed dark x fx=creak", (t) => { noir(); door(eio(seg(t, 0.2, 1.6)) * 1.2); glow(-8.6, 4, 4.6, 10 * seg(t, 0.4, 1), "#ffe2a8"); }, [0.5, 4.6, 6.0, -8.9, 3.6, 4.6, 46]);
+s("It was Mom. With a flashlight.", "bed dark x fx=souffle", (t) => { noir(); door(1.2); p(maman, -7.2, 4.6, PI / 2 + 0.2, "idle", "o"); torche("maman"); tg("maman"); }, TC(-7.2, 4.6, 0, 0, 6.2, PI / 2 + 0.2));
+s("«Power's out, sweetie.»", "bed dark x", (t) => { noir(); door(1.2); p(maman, -7.2, 4.6, PI / 2 + 0.2, "talk", "doux"); torche("maman"); tg("maman"); }, TC(-7.2, 4.6, 0, 0, 5.6, PI / 2 + 0.2));
+s("Midnight.", "bed dark x fx=bell", () => { noir(); glow(0.2, 4, -4, 10, "#ff4030"); clock("00:00", 0.2, 3.02, -6.1); }, [1.4, 4.4, -1.4, 0.2, 3.4, -6.1, 42]);
+s("I turned around and looked at Lily's number.", "bed dark x", (t) => { noir(); p(heros, -4, 4.4, lerp(-PI / 2, PI, eio(seg(t, 0.1, 0.8))), "idle", "o"); p(soeur, 0, 0, 0, "lie", "dort"); un(soeur, { lie: 1 }); }, LIT);
+s("It was spinning.", "bed dark x fx=rewind", (t) => { noir(); p(soeur, 0, 0, 0, "lie", "dort"); T(soeur, flick(t), "v", { lie: 1, rot: sin(t * 30) * 0.06 }); }, [-3.0, 8.4, -1.2, -4, 5.4, -5.8, 44]);
+s("Thirty thousand days.", "bed dark x fx=choeur", (t) => { noir(); glow(-4, 6, -4, 20, "#30ff7a"); p(soeur, 0, 0, 0, "lie", "dort"); T(soeur, "30,000", "v", { lie: 1, k: 1.4 }); }, [-3.0, 8.4, -1.2, -4, 5.4, -5.8, 44]);
+s("I almost cried.", "bed dark x", (t) => { noir(); glow(-4, 6, 2, 14, "#30ff7a"); p(heros, -4, 4.4, 0, "idle", "larme"); }, [-3.6, 4.4, 8.0, -4, 4.0, 4.4, 44]);
+s("She was going to grow up. Go to school. Have a whole life.", "bed dark x", (t) => { noir(); glow(-4, 6, -4, 16, "#30ff7a"); p(soeur, 0, 0, 0, "lie", "dort"); T(soeur, "30,000", "v", { lie: 1 }); }, LIT);
+s("Then Lily woke up and looked at me.", "bed dark x", (t) => { noir(); p(soeur, 0, 0, 0, "lie", t < 0.6 ? "dort" : "ok"); T(soeur, "30,000", "v", { lie: 1 }); }, [-3.0, 7.8, -1.6, -4, 4.6, -5.8, 40]);
+s("And her smile disappeared.", "bed dark x", (t) => { noir(); p(soeur, 0, 0, 0, "lie", t < 0.5 ? "grin" : "choc"); T(soeur, "30,000", "v", { lie: 1 }); }, [-3.0, 7.8, -1.6, -4, 4.6, -5.8, 40]);
+s("«Why does yours say one?»", "bed dark x shake fx=boom", (t) => { noir(); glow(-4, 6, 2, 30, "#ff2a20"); p(heros, -4, 4.4, 0, "idle", "choc"); un(heros, { k: pulse(t), s: 1.1 }); }, TT(-4, 4.4, 1, 0, 3.6, 0));
+s("Mom dropped the flashlight.", "bed dark x fx=crash", (t) => { noir(); door(1.2); p(maman, -7.2, 4.6, PI / 2 + 0.2, "open", "choc"); tg("maman"); glow(-6, 1, 4, 10, "#ffe2a8"); }, TC(-7.2, 4.6, 0, 0, 6.2, PI / 2 + 0.2));
+s("Grandma came in, slowly.", "bed dark x fx=creak", (t) => { noir(); door(1.2); p(mamie, -8.6 + t * 1.0, 4.6, PI / 2, "walk", "triste"); tg("mamie"); glow(-6, 5, 4, 12, "#ffe2a8"); }, [-2.0, 4.8, 6.2, -6.8, 4.2, 4.4, 48]);
+s("«I've only seen this once before,» she whispered.", "bed dark x", (t) => { noir(); p(mamie, -6.4, 4.4, PI / 2 + 0.3, "talk", "triste"); tg("mamie"); glow(-5, 5, 4, 12, "#ffe2a8"); }, TC(-6.4, 4.4, 0, 0, 6.2, PI / 2 + 0.3));
+s("«When your grandpa stood in front of my last day.»", "street day x old fx=memoire", (t) => { p(voisin, 0, 2.4, 0, "shield", "decide"); tg("voisin"); p(mamie, 0.4, 0.2, 0.2, "idle", "peur"); un(mamie); }, [0.2, 5.4, 11.5, 0.2, 4.8, 1.4, 48]);
+s("«If you love someone enough... their last day becomes yours.»", "street day x old", (t) => { p(voisin, 0, 2.4, 0, "idle", "doux"); un(voisin, { k: pulse(t) }); p(mamie, 0.4, 0.2, 0.2, "idle", "pleure"); T(mamie, "18,000", "v"); }, [0.2, 5.4, 11.5, 0.2, 4.8, 1.4, 48]);
+s("I had one day left.", "bed dark x fx=heart", (t) => { noir(); glow(-4, 6, 2, 24, "#ff2a20"); p(heros, -4, 4.4, 0, "idle", "larme", { nx: 0.15 }); un(heros, { k: pulse(t) }); }, TT(-4, 4.4, 1, 0, 3.6, 0));
+s("One day to say everything I never said.", "bed dark x", (t) => { noir(); glow(-4, 6, 2, 20, "#ff2a20"); p(heros, -4, 4.4, 0, "idle", "pleure", { nx: 0.25 }); }, [-3.6, 4.4, 8.0, -4, 4.0, 4.4, 44]);
 
-// ---------- 5. la course ----------
-s("I ran.", "street day x fx=whoosh", (t) => { p(heros, -3 + t * 4, 12, PI / 2, "run", "peur"); mil(); }, [4.0, 4.0, 21.5, -0.5, 4.0, 12, 54]);
-s("Jake grabbed my hoodie.", "street day x fx=coup@0.4", (t) => { p(heros, -2 + t * 3, 12, PI / 2, "run", "cri"); mil(); p(rival, -5 + t * 3, 12.4, PI / 2, "run+reach", "colere"); tg("rival"); }, [4.5, 4.4, 19.5, -2.0, 4.2, 12, 50]);
-s("Then the mailman. Then my neighbors.", "street day x", (t) => { for (const [c, dx, dz] of [[facteur, 0, 0], [voisin, -2.6, 1.2], [pyj1, -4.4, -1.0], [pyj2, -6.4, 0.6]]) p(c, -2 + dx + t * 4, 12 + dz, PI / 2, "run", "colere"); tg("facteur", "voisin", "pyj1", "pyj2"); }, [7.5, 4.8, 18, -2, 4.4, 12, 52]);
-s("Half the town was chasing me.", "street day x fx=foule", (t) => { const h = -4 + t * 5; p(heros, h, 12, PI / 2, "run", "cri"); mil(); [[rival, -3, 0.6], [facteur, -5, -1.2], [voisin, -6.5, 1.4], [pyj1, -8.4, -0.4], [pyj2, -10, 1.8], [agent, -11.6, -1.6], [maitresse, -13, 0.6], [pyj3, -14.6, 2.2]].forEach(([c, dx, dz]) => p(c, h + dx, 12 + dz, PI / 2, "run", "colere")); tg("rival", "facteur", "voisin", "pyj1", "pyj2", "agent", "maitresse", "pyj3"); }, [14, 5.2, 13.5, -6, 3.8, 12, 46]);
-s("I made it home and slammed the door.", "street day x fx=slam@1.3", (t) => { if (t < 1.3) { p(heros, -2.6, lerp(3.0, -3.8, eio(seg(t, 0, 1.3))), PI, "run", "cri"); mil(); } }, [-2.6, 5.0, 12, -2.6, 4.2, -4.0, 46]);
-
-// ---------- 6. la vérité ----------
-s("Dad was already waiting.", "house night x", (t) => { p(papa, 8.6, -2.6, 0.3, "idle", "decide"); vingt(); }, [10.4, 5.0, 6.0, 8.8, 4.5, -2.6, 50]);
-s("«I'm sorry, buddy. I couldn't hide it anymore.»", "house night x", (t) => { p(papa, 8.6, -2.6, 0.3, "talk", "triste"); vingt(); }, TC(8.6, -2.6, 0, 0, 6.4, 0.3));
-s("Hide it?", "house night x", (t) => { p(heros, 10.8, 1.2, PI - 0.4, "idle", "o"); mil(); }, TC(10.8, 1.2, 1, 0, 5.8, PI - 0.4));
-s("He showed me an old photo of the day I was born.", "house day x old fx=memoire", (t) => { p(papa, 8.6, -2.6, 0, "hold", "rire"); P.bebe.visible = true; mil(papa); p(maman, 11.6, -2.2, -0.4, "idle", "pleureR"); tg("maman"); }, [10.0, 5.2, 7.4, 10.0, 4.8, -2.4, 50]);
-s("Back then, Dad's tag said one million dollars.", "house day x old", (t) => { p(papa, 8.6, -2.6, 0, "hold", "rire"); P.bebe.visible = true; mil(papa); }, TT(8.6, -2.6, 0, 0));
-s("And so did mine.", "house day x old fx=ding", (t) => { p(papa, 8.6, -2.6, 0, "hold", "doux", { nx: 0.3 }); P.bebe.visible = true; }, [8.6, 4.7, 4.6, 8.6, 4.3, -1.2, 46]);
-s("In this town, the mayor buys every kid with a big number.", "street day x old", (t) => { p(maire, 1.0, 1.8, -0.5, "point", "smirk"); P.cash.visible = true; mairT(); p(maman2, -2.6, 1.0, 0.7, "hug", "pleure"); p(kid2, -1.6, 2.2, 0.6, "idle", "peur"); T(kid2, "$750,000", "g"); }, [-0.6, 5.4, 12, -0.6, 4.6, 1.4, 50]);
-s("So every year, Dad went to the Tag Office...", "street morning x old", (t) => { p(papa, -2 + t * 1.0, 1.8, PI / 2 - 0.3, "walk", "decide"); T(papa, "$900,000", "g"); }, [0, 5.4, 11.5, 0, 4.6, 1.8, 50]);
-s("and gave away part of his own number to keep mine at zero.", "street morning x old fx=rewind", (t, d) => { p(papa, -1.2, 1.8, 0, "idle", "triste", { nx: -0.15 }); const v = roll(seg(t, 0.3, d - 0.8), 900000, 20); T(papa, $(v), v > 5000 ? "w" : "z"); }, TC(-1.2, 1.8, 0, 0.3, 6.6));
-s("Twelve years. Until he had nothing left to give.", "house night x", (t) => { p(papa, 8.6, -2.6, 0.3, "idle", "triste", { nx: 0.35 }); vingt(); }, TC(8.6, -2.6, 0, 0, 6.8, 0.3));
-s("That's why his tag said twenty dollars.", "house night x fx=pop", (t) => { p(papa, 8.6, -2.6, 0.3, "idle", "triste", { nx: 0.2 }); vingt(); }, TT(8.6, -2.6, 0, 0, 5.6, 0.3));
-
-// ---------- 7. le maire à la porte ----------
-s("Then someone banged on our front door.", "house night x shake fx=thud@0.2,thud@0.5,thud@0.8", (t) => { p(papa, 8.6, -2.6, 0.9, "idle", "choc"); vingt(); p(heros, 10.8, 1.2, 1.4, "idle", "peur"); mil(); }, [6.0, 5.4, 8.4, 9.6, 4.2, -0.6, 52]);
-s("It was the mayor. And half the town behind him.", "street night x fx=foule", (t) => { p(maire, -2.6, 2.6, PI, "idle", "smirk"); P.cash.visible = true; mairT(); foule(t, "smirk"); glow(-2.6, 6, 4, 30, "#ffc070"); }, [-1.2, 5.6, -3.6, -2.4, 4.8, 6, 52]);
-s("«Everybody has a price,» he smiled.", "street night x", (t) => { p(maire, -2.6, 2.6, PI, "show", "smirk"); P.cash.visible = true; mairT(); glow(-2.6, 6, 0, 26, "#ffc070"); }, TC(-2.6, 2.6, 0, 0.3, 6.0, PI));
-s("Dad stepped in front of me.", "street night x fx=whoosh", (t) => { p(papa, -2.6, lerp(-3.4, -1.4, eio(seg(t, 0.1, 0.8))), 0, "walk", "decide"); vingt(); p(heros, -2.6, -4.4, 0, "idle", "peur"); mil(); glow(-2.6, 6, 0, 26, "#ffc070"); }, [0.4, 5.2, 5.6, -2.6, 4.6, -2.8, 50]);
-s("«Not my son,» he said.", "street night x", (t) => { p(papa, -2.6, -1.4, 0, "shield", "decide"); vingt(); glow(-2.6, 6, 2, 26, "#ffc070"); }, TC(-2.6, -1.4, 0, 0, 6.4));
-s("«He's not for sale.»", "street night x", (t) => { p(papa, -2.6, -1.4, 0, "shield", "colere"); vingt(); glow(-2.6, 6, 2, 26, "#ffc070"); }, TC(-2.6, -1.4, 0, 0, 5.6, 0.15));
-s("And my tag started spinning again.", "street night x fx=rewind", (t) => { p(heros, -2.6, -4.4, 0, "idle", "o", { nx: -0.2 }); T(heros, flick(t), "g", { rot: sin(t * 30) * 0.06 }); glow(-2.6, 6, -1, 26, "#ffc830"); }, TT(-2.6, -4.4, 1, 0.85));
-s("Ten million. A billion.", "street night x fx=tick", (t, d) => { p(heros, -2.6, -4.4, 0, "idle", "choc", { nx: -0.2 }); T(heros, $(roll(seg(t, 0, d), 1e7, 1e9)), "g", { k: 1.5 }); glow(-2.6, 6, -1, 34, "#ffc830"); }, TT(-2.6, -4.4, 1, 0.85));
-s("Then the numbers broke.", "street night x shake fx=crash", (t) => { p(heros, -2.6, -4.4, 0, "idle", "choc", { nx: -0.2 }); T(heros, ["$#!?%", "$ERR0R", "$9?9?9", "$∞?!"][Math.floor(t * 12) % 4], "g", { rot: sin(t * 50) * 0.12, k: 2 }); glow(-2.6, 6, -1, 40, "#ffffff"); }, TT(-2.6, -4.4, 1, 0.85));
-s("And one word lit up above my head.", "street night x fx=magie1", (t) => { p(heros, -2.6, -4.4, 0, "idle", "o", { nx: -0.3 }); T(heros, "PRICELESS", "p", { s: 1.1, k: eio(seg(t, 0.2, 1.0)) * 1.6 }); p(papa, -5.0, -2.2, 0.9, "idle", "o"); vingt(); glow(-2.6, 7, -2, 60, "#ffe08a"); }, [-2.6, 4.6, 5.0, -2.6, 5.0, -4.4, 52]);
-s("Priceless.", "street night x fx=choeur", (t) => { p(heros, -2.6, -4.4, 0, "idle", "etoile", { nx: -0.2 }); T(heros, "PRICELESS", "p", { s: 1.1, k: 1.6 }); glow(-2.6, 7, -2, 60, "#ffe08a"); }, TT(-2.6, -4.4, 1, 0.85, 5.4));
-
-// ---------- 8. la fin ----------
-s("The mayor's smile disappeared.", "street night x", (t) => { p(maire, -2.6, 2.6, PI, "idle", t < 0.5 ? "smirk" : "choc"); mairT(); glow(-2.6, 6, 0, 30, "#ffe08a"); }, TC(-2.6, 2.6, 0, 0.3, 6.0, PI));
-s("Nobody can buy something priceless.", "street night x fx=souffle", (t) => { for (const [c, x, z] of [[maire, -2.6, 3.4], [voisin, -6.6, 8.6], [pyj1, -4.2, 10.0], [facteur, -1.2, 9.4], [pyj2, 1.8, 10.4], [agent, 4.4, 9.0], [rival, -2.8, 7.4]]) p(c, x, z + t * 1.2, 0, "walk", "triste"); mairT(); tg("voisin", "pyj1", "facteur", "pyj2", "agent", "rival"); glow(-2.6, 7, -2, 40, "#ffe08a"); }, [-2.6, 7.2, -3.2, -2.4, 4.0, 9, 54]);
-s("Dad's tag still says twenty dollars.", "street night x", (t) => { p(papa, -3.5, -3.6, PI / 2 - 0.25, "hug", "pleureR"); vingt(); p(heros, -1.7, -3.6, -PI / 2 + 0.25, "hug", "pleureR"); T(heros, "PRICELESS", "p", { k: 1.2 }); glow(-2.6, 7, -1, 40, "#ffe08a"); }, [-2.6, 5.6, 4.6, -2.6, 5.2, -3.6, 48], { touch: 1 });
-s("But to me, he's worth more than this whole town.", "street night x fx=choeur", (t) => { p(papa, -3.5, -3.6, PI / 2 - 0.25, "hug", "pleureR"); vingt(); p(heros, -1.7, -3.6, -PI / 2 + 0.25, "hug", "pleureR"); T(heros, "PRICELESS", "p", { k: 1.2 }); glow(-2.6, 7, -1, 40, "#ffe08a"); }, [-2.6, 6.4, 11.5, -2.6, 5.0, -3.6, 46], { touch: 1 });
+// ---------- 5. la moitié ----------
+s("Lily didn't say a word.", "bed dark x", (t) => { noir(); p(soeur, 3.4, 2.4, -PI / 2 + 0.3, "idle", "triste"); T(soeur, "30,000", "v", { s: 0.8 }); p(heros, 1.2, 2.4, PI / 2 - 0.3, "idle", "larme"); un(heros, { s: 0.8 }); }, [7.2, 5.6, 6.6, 2.3, 4.7, 2.4, 46]);
+s("She just climbed out of bed and hugged me.", "bed dark x fx=souffle", (t) => { noir(); p(soeur, 3.0, 2.4, -PI / 2, "hug", "pleure"); T(soeur, "30,000", "v", { s: 0.8 }); p(heros, 1.6, 2.4, PI / 2, "hug", "larme"); un(heros, { s: 0.8 }); }, [7.2, 5.6, 6.6, 2.3, 4.7, 2.4, 46], { touch: 1 });
+s("And held on.", "bed dark x", (t) => { noir(); p(soeur, 3.0, 2.4, -PI / 2, "hug", "pleure"); T(soeur, "30,000", "v", { s: 0.8 }); p(heros, 1.6, 2.4, PI / 2, "hug", "pleure"); un(heros, { s: 0.8 }); }, [6.0, 5.2, 5.4, 2.0, 4.6, 2.4, 44], { touch: 1 });
+s("Then my number started moving.", "bed dark x fx=rewind", (t) => { noir(); glow(2.3, 6, 3, 20, "#30ff7a"); p(heros, 1.6, 2.4, PI / 2 - 0.5, "hug", "o"); T(heros, t < 0.5 ? "1" : flick(t), t < 0.5 ? "r" : "v", { rot: sin(t * 30) * 0.05 }); }, [5.0, 6.8, 5.6, 1.6, 4.8, 2.4, 42]);
+s("Two. Ten. A thousand.", "bed dark x fx=tick", (t, d) => { noir(); glow(2.3, 6, 3, 20, "#30ff7a"); p(heros, 1.6, 2.4, PI / 2 - 0.5, "hug", "o"); T(heros, N(roll(seg(t, 0, d), 2, 1000)), "v"); }, [5.0, 6.8, 5.6, 1.6, 4.8, 2.4, 42]);
+s("Fifteen thousand.", "bed dark x fx=choeur", (t) => { noir(); glow(2.3, 6, 3, 30, "#30ff7a"); p(heros, 1.6, 2.4, PI / 2 - 0.5, "hug", "pleureR"); T(heros, "15,000", "v", { k: 1.4 }); }, [5.0, 6.8, 5.6, 1.6, 4.8, 2.4, 42]);
+s("And hers dropped to fifteen thousand too.", "bed dark x", (t, d) => { noir(); glow(2.3, 6, 3, 20, "#30ff7a"); p(soeur, 3.0, 2.4, -0.7, "hug", "pleureR"); T(soeur, N(roll(seg(t, 0.2, d - 0.6), 30000, 15000)), "v"); }, [0.4, 6.8, 6.0, 3.0, 4.8, 2.4, 42]);
+s("She had given me half.", "bed dark x", (t) => { noir(); glow(2.3, 6, 3, 24, "#30ff7a"); p(soeur, 3.0, 2.4, -PI / 2, "hug", "pleureR"); T(soeur, "15,000", "v", { s: 0.8 }); p(heros, 1.6, 2.4, PI / 2, "hug", "pleureR"); T(heros, "15,000", "v", { s: 0.8 }); }, [7.2, 5.6, 6.6, 2.3, 4.7, 2.4, 46], { touch: 1 });
+s("«Now we're even,» she whispered.", "bed dark x", (t) => { noir(); glow(2.3, 6, 3, 20, "#30ff7a"); p(soeur, 3.0, 2.4, -0.7, "hug", "pleureR"); T(soeur, "15,000", "v"); }, TC(3.0, 2.4, 1, 0, 4.0, -0.7));
+s("Mom and Grandma were crying in the doorway.", "bed dark x", (t) => { noir(); door(1.2); p(maman, -7.0, 4.2, PI / 2 + 0.4, "cheek", "pleureR"); tg("maman"); p(mamie, -7.4, 6.2, PI / 2 + 0.2, "idle", "pleureR"); tg("mamie"); glow(-5, 5, 5, 14, "#ffe2a8"); }, [-1.2, 4.8, 3.2, -7.2, 4.2, 5.2, 50]);
+s("Fifteen thousand days. Together.", "bed night x fx=choeur", (t) => { nuit(1.4); glow(-3, 6, 4, 16, "#30ff7a"); p(soeur, 3.0, 2.4, -PI / 2, "hug", "pleureR"); T(soeur, "15,000", "v", { s: 0.8 }); p(heros, 1.6, 2.4, PI / 2, "hug", "pleureR"); T(heros, "15,000", "v", { s: 0.8 }); }, [6.4, 5.4, 5.8, 2.3, 4.7, 2.4, 44], { touch: 1 });
 }
