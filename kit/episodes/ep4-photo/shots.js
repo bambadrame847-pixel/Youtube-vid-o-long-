@@ -1,0 +1,223 @@
+// « What if every photo you took showed tomorrow? » — un plan par ligne.
+export default function (s, K) {
+const { p, C, P, beast, glow, door, lerp, seg, eio, eout, sin, PI, feu, clock, cls } = K; const cos = Math.cos;
+const { heros, maman, mamie, soeur, papa, facteur, maitresse, papi } = C;
+const nu = (t, d) => eio(seg(t, 0, d));
+// papa : grand et large
+const Pa = (x, z, ry, act = "idle", face = "ok", o = {}) => { const c = p(papa, x, z, ry, act, face, o), q = o.s ?? 1.15; c.root.scale.set(q * 1.22, q * 1.08, q * 1.18); c.scale = q * 1.1; return c; };
+// papi, avec son chapeau
+const Gp = (x, z, ry, act = "idle", face = "ok", o = {}) => { const c = p(papi, x, z, ry, act, face, o), q = o.s ?? 1.1; c.root.scale.set(q * 1.1, q * 1.08, q * 1.1); c.scale = q * 1.05; P.chapP.visible = o.chap ?? true; return c; };
+// l'homme au flash : papi, la lampe-flash devant le visage
+const HY = 6.3;
+const FM = (x, z, ry, act = "walk", on = 1, o = {}) => { Gp(x, z, ry, act, "ok", o); K.flash(x + sin(ry) * 1.0, o.hy ?? HY, z + cos(ry) * 1.0, ry, on); };
+const assis = (c, x, z, ry, face = "ok", y = 2.3, act = "idle") => { p(c, x, z, ry, act, face); const q = c.scale; c.legs[0].rotation.x = c.legs[1].rotation.x = -PI / 2; c.root.position.y = y + 0.47 * q - 2 * q; return c; };
+const BW = (v = 0.45) => K.bw(0, v);
+const fige = (c, x, z, ry, face = "ok", act = "fige") => p(c, x, z, ry, act, face);
+// la rue figée de demain matin
+const figee = () => { fige(maman, -4.5, -2.6, 0.3, "o", "up"); fige(facteur, 8, 2.4, -0.4, "cri", "hold"); K.para(8.9, 7.9, 1.5, 0.12); beast("pigeon", 3, 3.2, 0.8, 0.4); };
+// ---------- 0:00 OUVERTURE : dans la photo ----------
+s("I'm standing in the middle of my street. And nothing is moving.", "street day x fx=souffle", (t) => { BW(); p(heros, 1.5, 6, 0.2, "idle", "peur"); figee(); }, [6, 5.5, 22, 1, 3.6, 3, 48]);
+s("Not the birds. Not the clouds. Not Mr. Park, frozen in the middle of a sneeze.", "street day x", (t) => { BW(); figee(); }, [4.5, 5.2, 9, 8, 5.2, 2.4, 40]);
+s("And everything is black and white.", "street day ms:heros yaw=0.4", (t) => { BW(); p(heros, 1.5, 6, 0.2, "show", "choc"); });
+s("Because I'm not really in my street. I'm inside a photo of it.", "street day x fx=memoire", (t) => { BW(0.6); p(heros, 1.5, 6, PI - 0.3, "idle", "o"); figee(); }, [8, 9, 28, 1.5, 3.5, 2, 52]);
+s("And somewhere in this photo, the only other thing that moves is walking toward me.", "street day x fx=heart", (t) => { BW(); FM(-30 + t * 1.2, 9, PI / 2, "walk", 1); glow(-28, 7, 10, 18, "#ffffff"); }, [8, 4.2, 12, -24, 5.5, 9, 30]);
+s("A tall man, in a long coat. And where his face should be, there's a bright white flash.", "street day x fx=whoosh", (t) => { BW(); FM(-14, 9, PI / 2, "idle", 1); glow(-12.5, HY, 9, 30, "#ffffff"); }, [-4, 5.8, 14, -14, 5.6, 9, 36]);
+s("In four minutes, this photo finishes developing.", "street day x fx=tick", (t) => { BW(); p(heros, 1.5, 6, 0.3, "hold", "peur"); clock("4:00", 2.6, 3.6, 7.0); }, [3.4, 5.0, 11.5, 2.2, 4.4, 6.5, 38]);
+s("When it does, I stay inside it. Forever.", "street day mcu:heros yaw=-0.3 fx=heart", (t) => { BW(0.7); p(heros, 1.5, 6, 0.3, "idle", "triste"); });
+s("So, quick question. Would you take a picture of yourself, with a camera that shows tomorrow?", "street day ms:heros yaw=0.3", (t) => { BW(); p(heros, 1.5, 6, 0, "talk", "pense"); K.appH(1); });
+s("Because I did. And this is how it happened.", "street day x fx=rewind", (t) => { BW(); p(heros, 1.5, 6, 0, "idle", "triste"); FM(-6, 9, PI / 2, "walk", 1); }, [7, 4.6, 16, -1, 4.6, 7, 46]);
+// ---------- 0:25 LA RÈGLE : l'appareil de demain ----------
+s("A week ago, I found Nana's old camera in her darkroom.", "labo couloir x fx=tiroir", (t) => { p(heros, 6.4, -3.2, PI, "reach", "o"); K.app(6.6, lerp(2.6, 3.9, nu(t, 1.5)), -4.2, 0.4, 1.1, 10); glow(0, 7, 2, 30, "#ff5a40"); }, [2, 5.5, 3, 6.4, 3.6, -4.2, 44]);
+s("It's an instant camera. You click, and the photo slides right out.", "labo couloir x fx=clic", (t) => { K.app(0, 4.6, 0, 0.3 + t * 0.1, 1.6, 10); K.pols([[0.1, lerp(4.0, 3.2, nu(t, 1.2)), 0.9, 0.3, -0.3, 0, 0.9]]); glow(1, 6, 3, 30, "#fff0d8"); }, [1.8, 5.6, 5, 0, 4.4, 0, 30]);
+s("But this one has a little problem.", "labo couloir mcu:heros yaw=0.3", (t) => { p(heros, 0, 2, 0, "talk", "smirk"); K.appH(10); });
+s("It doesn't take pictures of today. It takes pictures of tomorrow.", "labo couloir ms:heros yaw=-0.3 fx=magie1", (t) => { p(heros, 0, 2, 0, "show", "etoile"); K.polH(); });
+s("Same place. Same time. Just one day later.", "labo couloir x", (t) => { K.pols([[-1.2, 4.6, 1, 0.2, 0, 0, 1.4], [0.4, 4.7, 1, -0.1, 0, 1, 1.4], [2, 4.6, 1, -0.3, 0, 2, 1.4]]); glow(0, 6, 4, 30, "#fff0d8"); }, [0.4, 4.9, 6.5, 0.4, 4.6, 1, 34]);
+s("So I took a picture of our kitchen.", "house day x fx=clic", (t) => { p(heros, 2, 4, PI - 0.3, "hold", "grin"); K.appH(9); glow(0, 7, -4, seg(t, 0.6, 0.15) * 60, "#ffffff"); }, [6, 6, 8, -2, 4, -6, 46]);
+s("In the photo, there was a pancake, stuck to the ceiling.", "house day x fx=pop", (t) => { BW(0.5); Pa(-6, -6.5, 0, "point", "choc"); K.crepe(-6, 11.7, -5.5, 0, 0); FM(-10.5, -8.6, 0.4, "idle", 1); }, [-1, 6.5, 6, -7, 7.5, -6, 46]);
+s("The next morning, Dad flipped a pancake. Way too hard.", "house day x fx=whoosh", (t) => { Pa(-6, -6.5, 0, "up", "choc"); K.crepe(-6, lerp(5, 11.7, nu(t, 0.7)), -5.5, t * 8, 0); }, [0, 6.5, 6, -6, 7, -6, 46]);
+s("It's still up there.", "house day x", (t) => { Pa(-6, -6.5, 0, "idle", "blase"); papa.neck.rotation.x = -0.4; K.crepe(-6, 11.7, -5.5, 0, 0); }, [-2, 4.6, 2, -6, 8.4, -6, 52]);
+s("Mom says it's art now.", "house day ms:maman yaw=0.3 fx=rires", (t) => { p(maman, -3, -4, -0.3, "hips", "smirk"); maman.neck.rotation.x = -0.3; });
+s("I took a picture of my classroom.", "class day x fx=clic", (t) => { p(heros, 2, 7, PI + 0.3, "hold", "grin"); K.appH(8); }, [6, 6, 10.5, 0, 4.5, -6, 50]);
+s("In the photo, the board said, surprise math test.", "class day x fx=paper", (t) => { BW(0.5); p(maitresse, 6, -9, -0.4, "point", "smirk"); }, [1.5, 6.5, -1, 0, 6.2, -12, 44]);
+s("So I studied all night. I got the only A in the whole class.", "class day x fx=bravo", (t) => { cls(["kid1", "kid2", "kid3", "rival"], "blase"); p(heros, 3, -3.5, 0, "show", "rire"); }, [3, 5, 4, 3, 4.6, -3.5, 40]);
+s("My teacher still doesn't know how.", "class day mcu:maitresse yaw=0.3", (t) => { p(maitresse, 4, -7, -0.3, "cheek", "pense"); });
+s("Every morning, I take a picture of the sky for Mr. Park, our mailman.", "street morning x fx=clic,oiseaux", (t) => { p(heros, 2, 3, 0.5, "hold", "grin"); K.appH(7); p(facteur, 5, 3, -0.6, "wave", "grin"); }, [3.5, 4.5, 13, 3.5, 4.5, 3, 44]);
+s("If tomorrow's sky is grey, he brings his umbrella.", "street morning ms:facteur yaw=0.3", (t) => { p(facteur, 5, 3, 0, "hold", "smirk"); K.para(6.2, 7.9, 3.6, -0.12); });
+s("He hasn't been wet in a week. Best. Camera. Ever.", "street day x fx=rires", (t) => { p(facteur, 5, 3, -0.2, "hold", "grin"); K.para(6.2, 7.9, 3.6, -0.12); p(heros, 1.5, 3, 0.3, "hips", "rire"); }, [3, 4.6, 14, 3, 4.4, 3, 46]);
+// ---------- 1:15 L'INTERDIT ----------
+s("Except it has one rule. Nana wrote it on the bottom, in red letters.", "labo couloir x", (t) => { p(mamie, -1, 1, 0.2, "point", "decide"); p(heros, 2, 1.5, -0.6, "idle", "o"); K.app(0.4, 4.4, 2.2, PI, 1.2, 7, PI - 0.6); }, [3, 5.2, 8, 0.4, 4.4, 1.5, 40]);
+s("Never point it at yourself.", "bed night dessin:regle fx=heart", () => {});
+s("Because if you take a picture of yourself, the camera doesn't show you tomorrow.", "labo noir ms:mamie yaw=0.3", (t) => { p(mamie, -1, 1, 0.2, "talk", "triste"); glow(0, 7, 1, 30, "#ff3020"); });
+s("It takes you there. Inside the picture.", "labo noir x fx=souffle", (t) => { p(mamie, -1, 1, 0.3, "show", "peur"); p(heros, 2, 1.5, -0.6, "idle", "peur"); glow(0, 7, 1, 30, "#ff3020"); }, [1, 4.8, 8.5, 0.5, 4.4, 1, 44]);
+s("And you only have four minutes to get out, before the picture finishes developing.", "labo noir mcu:mamie yaw=-0.2 fx=tick", (t) => { p(mamie, -1, 1, 0.2, "talk", "triste"); glow(0, 7, 1, 30, "#ff3020"); });
+s("Only one person ever did it.", "labo noir mcu:heros yaw=0.3", (t) => { p(heros, 2, 1.5, -0.6, "idle", "o"); glow(0, 7, 1, 30, "#ff3020"); });
+s("My grandpa. Thirty years ago.", "house night x old fx=memoire", (t) => { Gp(1, 2, 0.1, "idle", "doux"); }, [1, 6.2, 10, 1, 5.4, 2, 36]);
+s("It was their anniversary. He wanted to see if they'd still be dancing together tomorrow.", "house night x old fx=choeur", (t) => { Gp(0, 2, PI / 2 - 0.6 + sin(t * 1.5) * 0.15, "hug", "rire"); p(mamie, 1.8, 2, -PI / 2 + 0.6 + sin(t * 1.5) * 0.15, "hug", "rire"); }, [0.9, 5.2, 9.5, 0.9, 4.6, 2, 42], { touch: 1 });
+s("So he held the camera out, turned it around, and. Click.", "house night x old fx=clic", (t) => { Gp(0, 2, 0, "show", "grin"); K.app(0, 5.0, 3.8, PI, 1, 9); glow(0, 5, 4, seg(t, 1.2, 0.2) * 90, "#ffffff"); }, [5, 5.6, 5.5, 0, 5.2, 2.6, 40]);
+s("He was gone. Just like that.", "house night x old fx=slow", (t) => { K.app(0, 0.6, 6.5, 0.6, 1, 9, 0.3); K.pols([[1.2, 0.05, 6.8, 0.4, -PI / 2, 0, 1]]); }, [3, 3.2, 10, 0.4, 0.6, 6.5, 36]);
+s("Nana never threw the camera away. And she never moved Grandpa's hat.", "labo couloir x", (t) => { K.chap(-8.55, 6.15, -1, 0, 1); glow(-5, 7, 0, 25, "#ffb07a"); }, [-4.5, 6.6, 1.5, -8.6, 6.0, -1, 34]);
+s("It's still on the hook in her darkroom, right where he left it.", "labo couloir x", (t) => { K.chap(-8.55, 6.15, -1, 0, 1); p(mamie, -6.6, 1.2, -PI / 2 - 0.6, "reach", "triste"); }, [-0.5, 5.2, 6.5, -7, 4.6, -0.2, 46]);
+s("And every night at dinner, there's one extra chair. Just in case.", "house night x fx=plate", (t) => { assis(maman, 0, -3.7, 0, "doux"); assis(soeur, -5.6, 0, PI / 2, "ok"); assis(mamie, 0, 3.7, PI, "triste"); P.assiette4.visible = true; }, [-8, 7, 7, 0, 3, 0, 44]);
+// ---------- 2:00 PREMIER APPEL ----------
+s("Quick thing before we go on. If you'd want this camera, hit the like button. And subscribe, because this story gets really emotional.", "labo couloir ms:heros yaw=0.3 fx=ding", (t) => { p(heros, 0, 2, 0, "talk+point", "grin"); K.appH(6); });
+// ---------- LES INDICES ----------
+s("Then, on Monday, I noticed something in my photos.", "bed day x fx=paper", (t) => { p(heros, 4.6, 1.2, -0.5, "hold", "pense"); K.pols([[3.2, 4.2, 2.4, -0.6, 0, 0, 1.2], [4.6, 4.4, 2.6, -0.3, 0, 1, 1.2]]); }, [6.5, 5.4, 6.4, 4, 4.4, 1.6, 40]);
+s("Clue one. In the background of the sky photo, there was a man.", "street day x fx=heart", (t) => { BW(0.5); FM(-22, 6, 0.3, "idle", 1); }, [3, 4.2, 16, -10, 5.4, 4, 36]);
+s("Tall. A long coat. A hat.", "street day x", (t) => { BW(0.5); FM(-22, 6, 0.2, "idle", 1); }, [-16, 4.2, 14, -22, 4.5, 6, 30]);
+s("And instead of a face, that bright white flash.", "street day x fx=magie3", (t) => { BW(0.6); FM(-22, 6, 0.2, "idle", 1); glow(-21.8, HY, 7.5, 24, "#ffffff"); }, [-19.5, 6.4, 13, -22, 6.2, 6, 30]);
+s("On Tuesday, he was in my classroom photo. In the back of the room.", "class day x fx=heart", (t) => { BW(0.5); cls(["kid1", "kid2", "kid3", "rival"], "ok"); FM(-10, -8.5, 0.5, "idle", 1); }, [6, 6.5, 9, -6, 5.6, -5, 44]);
+s("On Wednesday, he was in our street. Right in front of our house.", "street day x fx=souffle", (t) => { BW(0.6); FM(-2, 1.5, 0.1, "idle", 1); }, [3, 4.6, 14, -1, 5, 1, 40]);
+s("Did you spot him in the pancake photo? Look again. He was standing in the kitchen. I didn't see him either.", "house day x fx=rewind", (t) => { BW(0.5); Pa(-6, -6.5, 0, "point", "choc"); K.crepe(-6, 11.7, -5.5, 0, 0); FM(-10.5, -8.6, 0.4, "idle", 1); glow(-10, 6, -7.4, 16, "#ffffff"); }, [-4, 6.2, 1.5, -10.4, 5.6, -8.6, 34]);
+s("Clue two. Every photo came out of the camera cold. Like it had been outside all night.", "bed day ms:heros yaw=0.3 fx=vent", (t) => { p(heros, 1, 1, 0, "hold", "peur"); K.polH(); heros.root.rotation.z = sin(t * 30) * 0.015; });
+s("Clue three. The little counter on top of the camera.", "labo couloir x fx=tick", (t) => { K.app(0, 4.4, 0, 0.2, 2.2, 5); glow(0, 7, 2, 25, "#fff0d8"); }, [0.4, 7.4, 2.4, -0.7, 5.8, 0.2, 26]);
+s("Ten pictures left. Then five. Then three.", "labo couloir x fx=tick", (t) => { K.app(0, 4.4, 0, 0.2, 2.2, t < 0.9 ? 10 : t < 1.8 ? 5 : 3); glow(0, 7, 2, 25, "#fff0d8"); }, [0.2, 7.0, 1.8, -0.8, 5.8, 0.2, 18]);
+s("Then one.", "labo noir x fx=heart", (t) => { K.app(0, 4.4, 0, 0.2, 2.2, 1); glow(0, 7, 2, 30, "#ff3020"); }, [0.2, 6.9, 1.7, -0.8, 5.8, 0.2, 16]);
+s("And clue four. On Thursday, I took a picture of our breakfast table.", "house day x fx=clic", (t) => { p(heros, -5, 7.5, 2.55, "hold", "pense"); K.appH(2); glow(0, 7, 0, seg(t, 1, 0.15) * 60, "#ffffff"); }, [-8, 6.5, 10.5, 0, 3.4, 0, 46]);
+s("Everybody was there. Mom. Dad. Lulu. Nana.", "house day x fx=plate", (t) => { BW(0.5); assis(maman, 0, -3.7, 0, "ok"); assis(soeur, -5.6, 0, PI / 2, "grin"); assis(mamie, 5.6, 0, -PI / 2, "doux"); Pa(-3, -6.2, 0.2, "idle", "ok"); }, [0, 8, 10.5, 0, 3.4, -1, 50]);
+s("But my chair was empty.", "house day x fx=slow", (t) => { BW(0.6); assis(maman, 0, -3.7, 0, "ok"); }, [0, 5.4, 8.5, 0, 2.6, 3.7, 34]);
+s("And the man with the flash was standing right behind it.", "house day x fx=magie3", (t) => { BW(0.7); assis(maman, 0, -3.7, 0, "ok"); FM(0, 6, PI, "idle", 1); glow(0, HY, 4.8, 24, "#ffffff"); }, [0, 4.6, -1, 0, 4.8, 4.5, 44]);
+s("Tomorrow, I won't be at breakfast.", "bed day mcu:heros yaw=0.3 fx=heart", (t) => { p(heros, 1, 1, 0, "idle", "larme"); K.polH(); });
+s("So where will I be?", "bed night x", (t) => { p(heros, 1, 1, 0.3, "idle", "peur"); glow(1, 6, 3, 18, "#8fb4ff"); }, [2.6, 3.6, 7, 1, 4.6, 1, 40]);
+// ---------- 3:30 L'ÉNIGME ----------
+s("That night, I went down to Nana's darkroom.", "labo noir x fx=creak", (t) => { p(heros, lerp(6.5, 3, nu(t, 2.2)), 4, -PI / 2, "walk", "peur"); glow(0, 7, 0, 35, "#ff3020"); }, [-3, 5.2, 5.5, 4, 4.2, 3, 46]);
+s("Red light. Photos hanging everywhere, like laundry.", "labo noir x", (t) => { glow(0, 7, 0, 40, "#ff3020"); }, [-3, 6, 3, 0, 5.4, -3.8, 50]);
+s("In a drawer under the table, I found an old photo.", "labo noir x fx=tiroir", (t) => { p(heros, 6.6, -2.6, PI, "reach", "o"); K.pols([[6.6, lerp(2.7, 4.4, nu(t, 1.6)), -3.8, PI - 0.3, -0.2, 0, 1.2]]); glow(4, 7, 0, 35, "#ff3020"); }, [3.2, 5.6, 2, 6.6, 3.8, -4, 40]);
+s("The very first one. The one Grandpa took of himself.", "bed night dessin:rue fx=memoire", () => {});
+s("It showed our street. In black and white. Empty.", "street day x", (t) => { BW(0.55); }, [8, 5, 22, -4, 4, -2, 50]);
+s("And on the back, in shaky handwriting, someone had written a riddle.", "labo noir ms:heros yaw=0.3", (t) => { p(heros, 1, 1.5, 0, "hold", "o"); K.pols([[0.35, 4.3, 2.4, PI, 0, 0, 1.0]]); glow(0, 7, 1, 30, "#ff3020"); });
+s("I'm white. I go all the way around.", "bed night dessin:devinette fx=paper", () => {});
+s("Everything is inside me. But I'm never in the picture.", "bed night dessin:devinette", () => {});
+s("Find me, and you can leave.", "bed night dessin:devinette fx=heart", () => {});
+s("I read it again. And again. And again.", "labo noir mcu:heros yaw=0.4 fx=paper", (t) => { p(heros, 1, 1.5, 0, "hold", "pense"); K.pols([[0.35, 4.3, 2.4, PI, 0, 0, 1.0]]); glow(0, 7, 1, 30, "#ff3020"); });
+s("Wait. Grandpa's handwriting? On a photo that came out after he was gone?", "labo noir mcu:heros yaw=-0.3", (t) => { p(heros, 1, 1.5, 0, "hold", "choc"); K.pols([[0.35, 4.3, 2.4, PI, 0, 0, 1.0]]); glow(0, 7, 1, 30, "#ff3020"); });
+s("Somebody had written it from the inside.", "labo noir x fx=souffle", (t) => { p(heros, 1, 1.5, 0.2, "idle", "peur"); glow(0, 7, 1, 30, "#ff3020"); }, [3.5, 4.4, 6.5, 1, 4.6, 1.5, 34]);
+s("Do you know the answer? You've seen it a hundred times in this video.", "labo noir ms:heros yaw=0.2", (t) => { p(heros, 1, 1.5, 0, "talk+point", "pense"); glow(0, 7, 1, 30, "#ff3020"); });
+s("I didn't. Not yet.", "labo noir mcu:heros yaw=0.3", (t) => { p(heros, 1, 1.5, 0, "idle", "triste"); glow(0, 7, 1, 30, "#ff3020"); });
+s("Then, in the dark, the camera clicked. All by itself.", "labo noir x fx=clic", (t) => { K.app(-1, 3.95, -5.2, 0.3, 1.1, 1); glow(-1, 4.6, -4, seg(t, 0.8, 0.2) * 80, "#ffffff"); glow(0, 7, 1, 25, "#ff3020"); }, [0.5, 5, -1, -1, 4, -5.2, 30]);
+s("A photo slid out.", "labo noir x fx=paper", (t) => { K.app(-1, 3.95, -5.2, 0.3, 1.1, 0); K.pols([[-0.8, 3.4, lerp(-4.7, -4.2, nu(t, 1)), 0.3, -1.2, 0, 1]]); glow(0, 7, 1, 30, "#ff3020"); }, [0.4, 5, -1.6, -0.9, 3.6, -4.8, 28]);
+s("It showed this room. Tomorrow.", "labo couloir x", (t) => { BW(0.5); }, [0, 6, 6.5, -1, 4, -5, 50]);
+s("And the man with the flash was standing exactly where I was standing.", "labo couloir x fx=magie3", (t) => { BW(0.65); FM(1, 1.5, 0, "idle", 1); glow(1, HY, 3, 22, "#ffffff"); }, [1, 5.2, 6.6, 1, 5.2, 1, 46]);
+// ---------- 4:00 DEUXIÈME APPEL ----------
+s("Real quick. Where do you think the flash man came from? Write your guess in the comments. And if you're enjoying this, a like really helps.", "labo noir ms:heros yaw=-0.3 fx=ding", (t) => { p(heros, 1, 1.5, 0, "talk", "pense"); glow(0, 7, 1, 30, "#ff3020"); });
+// ---------- 4:30 LE TÉMOIN ----------
+s("I ran upstairs to Nana.", "house night x fx=court", (t) => { p(heros, lerp(-9, -3, nu(t, 1.4)), 6, PI / 2, "run", "peur"); }, [4, 5, 9.5, -5, 4, 5, 46]);
+s("She was watching TV. I showed her everything.", "house night x fx=paper", (t) => { assis(mamie, 6.2, 3.4, PI / 2, "o", 1.9); p(heros, 9.6, 5.4, -PI / 2 - 0.4, "show", "peur"); K.pols([[8.6, 4.6, 5.1, -PI / 2, 0, 0, 1.1], [8.6, 4.2, 4.2, -PI / 2, 0, 1, 1.1]]); }, [12.5, 4.6, 2.4, 7, 3.4, 4.4, 46]);
+s("The man with the flash. The empty chair. The counter, on one.", "house night x", (t) => { assis(mamie, 6.2, 3.4, PI / 2, "pense", 1.9); K.pols([[7.6, 3.9, 3.4, -PI / 2, -0.5, 0, 1.2], [7.6, 3.9, 4.5, -PI / 2, -0.5, 1, 1.2]]); K.app(7.8, 3.9, 5.6, -PI / 2, 1, 1); }, [11, 6.8, 2.2, 7.4, 3.6, 4.4, 38]);
+s("Nana looked at the photos for a long time.", "house night mcu:mamie yaw=0.2 fx=tick", (t) => { assis(mamie, 6.2, 3.4, PI / 2, "triste", 1.9); });
+s("Then she whispered, sweetie, I think he's coming for you.", "house night mcu:mamie yaw=-0.2 fx=heart", (t) => { assis(mamie, 6.2, 3.4, PI / 2, "larme", 1.9); });
+s("Tomorrow morning, you'll be in that picture. And he'll be out here.", "house night mcu:heros yaw=0 fx=souffle", (t) => { p(heros, 9.6, 5.4, -PI / 2 + 0.9, "idle", "peur"); });
+s("Somebody always has to stay inside.", "house night mcu:mamie yaw=0.2", (t) => { assis(mamie, 6.2, 3.4, PI / 2, "triste", 1.9); });
+s("Then she held my face in both hands. I already lost him, she said. I'm not losing you too.", "house night x fx=heart", (t) => { assis(mamie, 6.2, 3.4, PI / 2 + 0.5, "pleure", 1.9); assis(heros, 6.2, 5.4, PI / 2 - 0.5, "larme", 1.9); }, [12.5, 4.6, 4.4, 6, 3.6, 4.4, 34], { touch: 1 });
+s("Then she told me the part she never tells anyone.", "house night x", (t) => { assis(mamie, 6.2, 3.4, PI / 2, "triste", 1.9); assis(heros, 6.2, 5.4, PI / 2, "o", 1.9); }, [12.5, 4.6, 4.2, 6, 3.2, 4.2, 46]);
+s("The night Grandpa disappeared, she looked at his photo for four whole minutes.", "house night x old fx=memoire", (t) => { p(mamie, 0, 2, 0, "hold", "pleure"); K.pols([[0, 4.3, 3.0, 0, -0.3, 0, 1.3]]); }, [1.5, 5.6, 9, 0, 4.8, 2, 36]);
+s("She could see him in it. Tiny. Running. Looking for a way out.", "street day x old fx=court", (t) => { BW(0.4); Gp(-20 + t * 3, 6, PI / 2, "run", "peur"); }, [8, 5, 22, -12, 4, 4, 40]);
+s("Then the picture finished developing. And she never saw him move again.", "house night x old fx=slow", (t) => { p(mamie, 0, 2, 0, "idle", "pleure"); K.pols([[0, 4.3, 3.0, 0, -0.3, 0, 1.3]]); }, [0.8, 5.0, 7, 0, 4.4, 2.5, 30]);
+s("For thirty years, every anniversary, she danced alone in the kitchen. One song. Just in case he could see her.", "house night x fx=choeur", (t) => { p(mamie, -6 + sin(t) * 0.6, -6.5, sin(t * 1.4) * 0.6, "hug", "larme"); }, [-1, 5.2, 0.5, -6, 4.4, -6.5, 42]);
+s("I asked, Nana, who is the man with the flash?", "house night mcu:heros yaw=-0.3", (t) => { assis(heros, 6.2, 5.4, PI / 2, "pense", 1.9); });
+s("She didn't answer. She just looked down the stairs, toward Grandpa's hat.", "house night mcu:mamie yaw=0.4 fx=heart", (t) => { assis(mamie, 6.2, 3.4, PI / 2 - 0.6, "larme", 1.9); });
+// ---------- 5:15 LE PASSAGE ----------
+s("So, what would you do? Hide under your blanket and wait for the morning?", "bed night x", (t) => { p(heros, 0, 0, 0, "lie", "peur"); glow(-4, 5, -1, 14, "#8fb4ff"); }, [-1.0, 10.5, -1.0, -4, 4.4, -6.0, 40]);
+s("I couldn't. If somebody had to go into that picture tonight, it was going to be me. On purpose. With a plan.", "bed night ms:heros yaw=0.3 fx=whoosh", (t) => { p(heros, 1, 1, 0, "talk+hips", "decide"); });
+s("One photo left. Four minutes. And one riddle.", "bed night x fx=tick", (t) => { K.app(5.4, 3.3, 2.4, -0.5, 1.4, 1); K.pols([[6.8, 3.0, 2.6, -0.4, -PI / 2, 0, 1.2]]); clock("4:00", 7.6, 3.0, 1.8); }, [5.4, 6.6, 6.2, 6.6, 3.2, 2.2, 32]);
+s("I packed my backpack. A flashlight. Nana's alarm clock. And the camera.", "bed night ms:heros yaw=-0.4 fx=tiroir", (t) => { p(heros, 1, 1, 0, "hold", "decide"); K.appH(1); });
+s("I left a note on Lulu's pillow. If I'm not back for breakfast, give Nana a hug for me.", "bed night x fx=paper", (t) => { p(soeur, 0, 0, 0, "lie", "dort"); p(heros, -1.6, -2.2, -PI / 2 - 0.4, "reach", "triste"); }, [-1.0, 10.5, -1.0, -4, 4.4, -5, 40]);
+s("At eleven fifty-nine, I went out into the street.", "street night x fx=vent", (t) => { p(heros, lerp(0, 2, nu(t, 2.4)), lerp(-1, 4, nu(t, 2.4)), 0.3, "walk", "decide"); glow(0, 6, 4, 20, "#8fb4ff"); }, [6, 4.6, 15, 1, 4, 2, 46]);
+s("I took one last look at our house. My window. And Nana's light, still on.", "street night x fx=vent", (t) => { p(heros, 2, 4, PI, "idle", "triste"); glow(0, 8, -6, 20, "#ffd27a"); }, [4, 4, 12, -1, 6, -6, 46]);
+s("I held the camera out at arm's length.", "street night ms:heros yaw=0.3", (t) => { p(heros, 2, 4, 0, "point", "peur"); K.appH(1, PI / 2 + PI); });
+s("I turned it around, and I looked right into the lens.", "street night mcu:heros yaw=0.25 fx=heart", (t) => { p(heros, 2, 4, 0, "point", "decide"); K.appH(1, PI / 2 + PI); });
+s("Click.", "street night ms:heros yaw=0.5 fx=clic", (t) => { p(heros, 2, 4, 0, "point", "decide"); K.appH(0, PI / 2 + PI); glow(2, 5.4, 6, seg(t, 0.15, 0.2) * 120, "#ffffff"); K.blanc(seg(t, 0.15, 0.3) * 0.6); });
+s("Everything went white.", "street day x fx=magie5", (t) => { K.bw(0, 0); K.blanc(1); }, [2, 6, 16, 2, 5, 2, 50]);
+s("Then grey.", "street day x fx=souffle", (t) => { K.bw(0, 0.2); K.blanc(lerp(1, 0.15, nu(t, 1.4))); }, [2, 6, 16, 2, 5, 2, 50]);
+s("Then I was standing in my street, in the morning, in black and white.", "street day x fx=memoire", (t) => { BW(); p(heros, 1.5, 6, 0.2, "idle", "choc"); figee(); }, [6, 5.5, 22, 1, 3.6, 3, 48]);
+s("Tomorrow's street.", "street day ws:heros yaw=-0.6", (t) => { BW(); p(heros, 1.5, 6, PI, "idle", "o"); figee(); });
+s("I set Nana's alarm clock. Four minutes.", "street day x fx=tick", (t) => { BW(); p(heros, 1.5, 6, 0.3, "hold", "decide"); clock("4:00", 2.6, 3.6, 7.0); }, [3.4, 5.0, 11.5, 2.2, 4.4, 6.5, 38]);
+// ---------- 6:00 TROISIÈME APPEL ----------
+s("If your heart is beating fast right now, mine too. Smash that like button, and let's find out what happens.", "street day mcu:heros yaw=0.3 fx=heart", (t) => { BW(); p(heros, 1.5, 6, 0, "talk", "peur"); });
+// ---------- L'ANTAGONISTE ----------
+s("Everything was frozen. Mom, on the porch, in the middle of a yawn.", "street day x", (t) => { BW(); fige(maman, -4.5, -2.6, 0.3, "o", "up"); }, [-1.5, 5.2, 5, -4.5, 5.6, -2.6, 40]);
+s("A pigeon, stuck in the middle of a hop.", "street day x", (t) => { BW(); beast("pigeon", 3, 3.2, 0.8, 0.4); }, [4.5, 2.2, 6.5, 3, 1.2, 3.2, 34]);
+s("Mr. Park under his umbrella, in the middle of that sneeze.", "street day ms:facteur yaw=0.3", (t) => { BW(); fige(facteur, 8, 2.4, -0.4, "cri", "hold"); K.para(8.9, 7.9, 1.5, 0.12); });
+s("Then I heard it. Footsteps.", "street day x fx=marche", (t) => { BW(); p(heros, 1.5, 6, -0.8, "idle", "peur"); }, [4, 4.2, 10.5, 1.5, 4.6, 6, 34]);
+s("The only footsteps in the whole world.", "street day x fx=marche", (t) => { BW(); FM(-24 + t * 1.5, 9, PI / 2, "walk", 0.2); }, [-10, 1.2, 12, -22, 1, 9, 34]);
+s("Down the street, a light flashed.", "street day x fx=magie3", (t) => { BW(); FM(-18, 9, PI / 2, "idle", 1); glow(-16.8, HY, 9, seg(t, 0.4, 0.2) * 40, "#ffffff"); }, [6, 4.4, 14, -14, 5.5, 9, 28]);
+s("Then again. Closer.", "street day x fx=magie3", (t) => { BW(); FM(-10, 9, PI / 2, "idle", 1); glow(-8.8, HY, 9, seg(t, 0.3, 0.2) * 40, "#ffffff"); }, [6, 4.4, 14, -8, 5.5, 9, 34]);
+s("I hid behind Mr. Park's umbrella.", "street day x fx=court", (t) => { BW(); fige(facteur, 8, 2.4, -0.4, "cri", "hold"); K.para(8.9, 7.9, 1.5, 0.12); p(heros, lerp(3, 9.6, nu(t, 1.2)), lerp(6, 0.8, nu(t, 1.2)), 0.6, "run", "peur"); }, [14, 5, 11, 7, 3.8, 2, 46]);
+s("The flash stopped, right on the other side.", "street day x fx=souffle", (t) => { BW(); fige(facteur, 8, 2.4, -0.4, "cri", "hold"); K.para(8.9, 7.9, 1.5, 0.12); p(heros, 9.6, 0.8, 0.6, "wall", "peur"); FM(6, 6.5, PI / 2 + 0.4, "idle", 1); }, [14, 4.2, 7, 8, 4.4, 3, 46]);
+s("I could see his shoes. Old brown shoes.", "street day x", (t) => { BW(); FM(6, 6.5, PI / 2 + 0.4, "idle", 1); }, [9.5, 1.2, 9.5, 6, 0.6, 6.5, 34]);
+s("Three minutes.", "street day x fx=tick", (t) => { BW(0.55); clock("3:00", 9.9, 3.6, 1.9); p(heros, 9.6, 0.8, 0.6, "hold", "peur"); }, [11, 4.6, 4.2, 9.9, 3.8, 1.9, 30]);
+s("I thought about the riddle. White. All the way around. Everything inside.", "street day mcu:heros yaw=0.4", (t) => { BW(0.55); p(heros, 9.6, 0.8, 0.6, "wall", "pense"); });
+s("A fence? A wall? The moon?", "street day mcu:heros yaw=-0.3", (t) => { BW(0.55); p(heros, 9.6, 0.8, 0.6, "cheek", "pense"); });
+s("Then the flash went off right in my face.", "street day x fx=magie5", (t) => { BW(0.55); FM(9.6, 4.2, PI, "idle", 1); p(heros, 9.6, 0.8, 0, "shield", "cri"); glow(9.6, HY, 2.5, 90 * seg(t, 0, 0.2), "#ffffff"); }, [12.5, 5, -1, 9.6, 5, 2.5, 46]);
+s("I ran.", "street day x fx=court", (t) => { BW(0.55); p(heros, lerp(9.6, 18, nu(t, 1)), lerp(0.8, 8, nu(t, 1)), 0.9, "run", "cri"); }, [8, 4.6, 16, 14, 4, 4, 46]);
+s("Past Mom, frozen. Past the pigeon. Past our house.", "street day x fx=whoosh", (t) => { BW(0.6); p(heros, lerp(-6, 16, nu(t, 3)), 8, PI / 2, "run", "cri"); fige(maman, -4.5, -2.6, 0.3, "o", "up"); beast("pigeon", 3, 3.2, 0.8, 0.4); }, [5, 5, 22, 5, 3.6, 7, 54]);
+s("He was right behind me. And he was fast.", "street day x fx=marche", (t) => { BW(0.6); p(heros, lerp(24, 34, nu(t, 2.5)), 9, PI / 2, "run", "cri"); FM(lerp(15, 27, nu(t, 2.5)), 9, PI / 2, "run", 1); }, [42, 4.6, 17, 28, 4.6, 9, 46]);
+s("Two minutes.", "street day x fx=tick", (t) => { BW(0.65); clock("2:00", 38.6, 4.4, 10.2); p(heros, 37.5, 9, PI / 2, "hold", "peur"); }, [40.5, 5.4, 14, 38.6, 4.4, 10.2, 30]);
+s("My legs were burning. And the street just kept going.", "street day x fx=court", (t) => { BW(0.65); p(heros, 37.5, 9, PI / 2, "run", "cri"); }, [44, 3, 12, 37, 4.4, 9, 40]);
+s("Which brings us back to now. A frozen street, a photo that's almost done, and a man with a flash for a face.", "street day x fx=rewind", (t) => { BW(0.7); p(heros, 40, 9, PI / 2, "run", "cri"); FM(32, 9, PI / 2, "run", 1); }, [50, 5.5, 18, 36, 4.6, 9, 44]);
+s("And then, he caught my backpack.", "street day x fx=thud", (t) => { BW(0.7); p(heros, 42, 9, PI / 2 + 0.3, "brace", "cri"); FM(39.6, 9, PI / 2, "reach", 1); }, [42, 4.6, 15, 41, 4.6, 9, 40]);
+s("I fell. He leaned over me.", "street day x fx=thud", (t) => { BW(0.75); p(heros, 43, 9, -PI / 2 - 0.2, "sitg", "cri"); FM(39.8, 9, PI / 2, "idle", 1, { hy: 5.6 }); }, [45.5, 3.2, 14, 41.5, 4.4, 9, 44]);
+s("And slowly, he lowered the flash.", "street day x fx=slow", (t) => { BW(0.75); Gp(39.8, 9, PI / 2, "idle", "triste"); K.flash(40.9, lerp(5.6, 3.6, nu(t, 1.5)), 9, PI / 2, lerp(1, 0.2, nu(t, 1.5))); }, [44.5, 5.6, 12.5, 39.8, 5.8, 9, 34]);
+// ---------- 7:00 LE DOUBLE RETOURNEMENT ----------
+s("Behind it, there was a face. An old, kind, tired face.", "street day mcu:papi yaw=0.5 fx=memoire", (t) => { BW(0.75); Gp(39.8, 9, PI / 2, "idle", "doux"); });
+s("Don't be scared, he said. I was trying to stop you.", "street day ms:papi yaw=0.4", (t) => { BW(0.75); Gp(39.8, 9, PI / 2, "talk", "triste"); K.flash(40.6, 3.4, 9.3, PI / 2, 0.1); });
+s("For a week, I walked into every photo you took. I waved. I pointed. But all you could see was the flash.", "street day x", (t) => { BW(0.75); Gp(39.8, 9, PI / 2, "talk+show", "triste"); p(heros, 43, 9, -PI / 2 - 0.2, "sitg", "o"); }, [44, 5, 15, 41.4, 4.6, 9, 40]);
+s("I didn't want you in here. Not like me.", "street day mcu:papi yaw=-0.4 fx=heart", (t) => { BW(0.75); Gp(39.8, 9, PI / 2, "idle", "larme"); });
+s("He wasn't coming to take my place. He was trying to keep me out.", "street day mcu:heros yaw=-0.4", (t) => { BW(0.75); p(heros, 43, 9, -PI / 2 - 0.2, "sitg", "triste"); });
+s("Then I saw his hat. Grey, with a little red feather.", "street day mcu:papi yaw=0.9", (t) => { BW(0.4); Gp(39.8, 9, PI / 2, "idle", "doux"); });
+s("The same hat that hangs on the hook in Nana's darkroom.", "labo couloir x fx=memoire", (t) => { K.chap(-8.55, 6.15, -1, 0, 1); glow(-5, 7, 0, 25, "#ffb07a"); }, [-6, 6.4, 0.6, -8.6, 6.0, -1, 30]);
+s("Grandpa? I whispered.", "street day mcu:heros yaw=0.4 fx=heart", (t) => { BW(0.75); p(heros, 43, 9, -PI / 2 - 0.2, "sitg", "larme"); });
+s("He looked at me like he'd been waiting thirty years to hear that word.", "street day mcu:papi yaw=0.3", (t) => { BW(0.75); Gp(39.8, 9, PI / 2, "idle", "pleureR"); });
+s("You must be Bambs, he said. You have your grandma's eyes.", "street day mcu:papi yaw=0.7", (t) => { BW(0.75); Gp(39.8, 9, PI / 2, "talk", "doux"); });
+s("He'd seen me in Nana's photos. Every year, on their anniversary, she took one picture. And he ran to it, every time, just to see her.", "street day x fx=choeur", (t) => { BW(0.75); Gp(39.8, 9, PI / 2, "talk", "larme"); p(heros, 43, 9, -PI / 2 - 0.2, "sitg", "larme"); }, [46, 5, 12, 41.4, 4.8, 9, 40]);
+s("She never knew he was there. Waving. Right in front of her.", "house night x old fx=memoire", (t) => { p(mamie, -2, 1, 0.3, "hold", "triste"); K.app(-1.7, 5.2, 2.2, 0.3, 1, 3); }, [1.5, 5.6, 9, -1.6, 5, 1, 38]);
+s("On his first day in here, he found the riddle carved on a lamppost. He wrote it on his photo, hoping someone outside would solve it.", "street day ms:papi yaw=-0.5", (t) => { BW(0.75); Gp(39.8, 9, PI / 2, "talk+point", "pense"); });
+s("He never could.", "street day mcu:papi yaw=0.2", (t) => { BW(0.75); Gp(39.8, 9, PI / 2, "idle", "triste"); });
+s("Thirty years. Alone. In a street where nothing ever moves. Can you imagine that?", "street day x fx=vent", (t) => { BW(0.8); Gp(39.8, 9, PI / 2, "idle", "triste"); }, [30, 6, 24, 40, 4, 9, 40]);
+s("One minute.", "street day x fx=tick", (t) => { BW(0.85); clock("1:00", 43.4, 3.2, 10.4); p(heros, 43, 9, -PI / 2 - 0.2, "sitg", "peur"); }, [45.2, 4.4, 14, 43.4, 3.2, 10.4, 30]);
+s("The edges of the picture were getting darker. The photo was almost done.", "street day x fx=souffle", (t) => { K.bw(0, lerp(0.85, 1.2, nu(t, 2))); Gp(39.8, 9, PI / 2, "idle", "peur"); p(heros, 43, 9, -PI / 2, "sitg", "peur"); }, [41.4, 6, 20, 41.4, 4, 9, 50]);
+// ---------- 8:00 LA SORTIE ----------
+s("White. All the way around. Everything's inside, but it's never in the picture.", "street day mcu:heros yaw=-0.4 fx=heart", (t) => { K.bw(0, 1.1); p(heros, 43, 9, -PI / 2, "sitg", "pense"); });
+s("And then I got it.", "street day mcu:heros yaw=0.3 fx=magie1", (t) => { K.bw(0, 1.1); p(heros, 43, 9, -PI / 2, "sitg", "etoile"); });
+s("Did you get it? The border! The white border around the photo!", "labo couloir x fx=ding", (t) => { K.pols([[0, 4.8, 1, 0, 0, 0, 3.2]]); glow(0, 6, 4, 30, "#fff0d8"); }, [0, 4.9, 6.2, 0, 4.8, 1, 36]);
+s("Every instant photo has one. And nothing is ever in it.", "labo couloir x", (t) => { K.pols([[-1.5, 4.6, 1, 0.2, 0, 0, 1.6], [0.2, 4.7, 1, 0, 0, 1, 1.6], [1.9, 4.6, 1, -0.2, 0, 2, 1.6]]); glow(0, 6, 4, 30, "#fff0d8"); }, [0.2, 4.9, 7, 0.2, 4.6, 1, 34]);
+s("Grandpa, I said. Where does the street end?", "street day ms:heros yaw=0.3", (t) => { K.bw(0, 1.1); p(heros, 43, 9, -PI / 2, "talk+point", "decide"); });
+s("He said, nobody goes to the end of the street. It's just white out there.", "street day x", (t) => { K.bw(0, 1.1); Gp(39.8, 9, PI / 2, "talk", "pense"); p(heros, 43, 9.4, -PI / 2, "idle", "o"); }, [46, 5.6, 11.5, 40.6, 5.6, 9, 34]);
+s("Exactly.", "street day x fx=whoosh", (t) => { K.bw(0, 1.1); p(heros, 43, 9.4, -PI / 2 + 0.3, "idle", "smirk"); }, [40.8, 4.4, 12.4, 43, 4.0, 9.4, 34]);
+s("His photo had finished developing thirty years ago. His door was closed. But mine was still open. Just a little.", "street day x fx=tick", (t) => { K.bw(0, 1.1); Gp(39.8, 9, PI / 2, "idle", "o"); p(heros, 43, 9.4, -PI / 2, "reach", "decide"); }, [46, 5.2, 12.5, 41.4, 4.8, 9, 40]);
+s("I grabbed his hand. And we ran.", "street day x fx=court", (t) => { K.bw(0, 1.1); p(heros, lerp(43, 50, nu(t, 1.6)), 9, PI / 2, "run", "decide"); Gp(lerp(41, 48, nu(t, 1.6)), 9.2, PI / 2, "run", "peur"); }, [48, 4.6, 19, 47, 4.4, 9, 46], { touch: 1 });
+s("Past the last house. Past the last lamppost. To the very end of the street.", "street day x fx=whoosh", (t) => { K.bw(0, 1.15); K.bord(70); p(heros, lerp(52, 60, nu(t, 2.6)), 9, PI / 2, "run", "decide"); Gp(lerp(50, 58, nu(t, 2.6)), 9.4, PI / 2, "run", "peur"); }, [44, 5, 13, 66, 5, 9, 46], { touch: 1 });
+s("And there it was. A giant white wall. The edge of the picture.", "street day x fx=magie1", (t) => { K.bw(0, 1.15); K.bord(70); p(heros, 62, 9, PI / 2, "idle", "choc"); Gp(60.4, 9.6, PI / 2, "idle", "o"); }, [52, 6, 12, 70, 8, 9, 50]);
+s("Ten seconds.", "street day x fx=tick", (t) => { K.bw(0, 1.2); K.bord(70); clock("0:10", 63.2, 4.2, 10.2); p(heros, 62, 9, PI / 2, "hold", "peur"); }, [60, 5, 14, 63.2, 4.2, 10.2, 30]);
+s("Grandpa stopped. What if it doesn't work?", "street day mcu:papi yaw=0.5", (t) => { K.bw(0, 1.2); K.bord(70); Gp(60.4, 9.6, PI / 2, "talk", "peur"); });
+s("I said, Nana's still waiting for you. There's an extra chair.", "street day mcu:heros yaw=-0.5 fx=heart", (t) => { K.bw(0, 1.2); K.bord(70); p(heros, 62, 9, -PI / 2 + 0.4, "talk+reach", "larme"); });
+s("He squeezed my hand. Then he smiled. Okay, kiddo. Together.", "street day ms:papi yaw=0.4", (t) => { K.bw(0, 1.2); K.bord(70); Gp(60.4, 9.6, PI / 2, "reach", "doux"); });
+s("And we jumped.", "street day x fx=whoosh", (t) => { K.bw(0, 1.2); K.bord(70); p(heros, lerp(63, 70, nu(t, 1)), 9, PI / 2, "fly", "cri", { y: sin(nu(t, 1) * PI) * 2 }); Gp(lerp(61.4, 68.4, nu(t, 1)), 9.6, PI / 2, "fly", "cri", { y: sin(nu(t, 1) * PI) * 2 }); }, [58, 5, 16, 68, 5, 9, 46], { touch: 1 });
+s("Everything went white.", "street day x fx=magie5", (t) => { K.bw(0, 0); K.blanc(1); }, [2, 6, 16, 2, 5, 2, 50]);
+s("I landed on the sidewalk. In color. In the real street. At sunrise.", "street morning x fx=thud,oiseaux", (t) => { p(heros, 1, 3, 0.3, "sitg", "choc"); }, [5, 4, 14, 1, 2.6, 3, 44]);
+s("And next to me, somebody was laughing.", "street morning ms:papi yaw=0.4 fx=rires", (t) => { Gp(-1.5, 3.4, 0.5, "sitg", "rire"); });
+s("Grandpa. In color. Exactly as old as the day he left.", "street morning x", (t) => { Gp(-1.5, 3.4, 0.5, "sitg", "pleureR"); p(heros, 1, 3, -0.4, "sitg", "grin"); }, [0, 4, 10, -0.2, 2.6, 3.2, 40]);
+s("Then the front door opened.", "street morning x fx=door", (t) => { p(mamie, 0, lerp(-5, -2.5, nu(t, 1.4)), 0, "walk", "o"); }, [2, 4.6, 8, 0, 4.6, -4, 40]);
+s("Nana stepped out in her slippers.", "street morning fs:mamie yaw=0.3", (t) => { p(mamie, 0, -2, 0, "idle", "o"); });
+s("She looked at him. And he looked at her.", "street morning x fx=heart", (t) => { p(mamie, 0, -1.6, 0.2, "idle", "larme"); Gp(1.6, 2.6, PI + 0.4, "idle", "larme"); }, [-4, 5, 4.5, 0.8, 4.6, 0.6, 40]);
+s("He took off his hat, and he said, sorry I'm late.", "street morning mcu:papi yaw=0.5", (t) => { Gp(1.6, 2.6, PI + 0.4, "talk", "doux", { chap: false }); K.chap(2.4, 4.4, 3.2, 0, 1); });
+s("Nana laughed so hard, she cried.", "street morning mcu:mamie yaw=-0.3 fx=rires", (t) => { p(mamie, 0, -1.6, 0.2, "cheek", "pleureR"); });
+s("Then they hugged. Like they were never going to let go again.", "street morning x fx=choeur", (t) => { p(mamie, 0.6, 0.6, PI / 2, "hug", "pleureR"); Gp(1.9, 0.6, -PI / 2, "hug", "pleureR"); }, [6, 4.6, 7, 1.2, 4.6, 0.6, 40], { touch: 1 });
+s("Then Mom came running out. She was eight the last time she saw her dad.", "street morning x fx=court", (t) => { p(maman, lerp(-6, -1.6, nu(t, 1.4)), lerp(-3, 0.6, nu(t, 1.4)), 0.8, "run", "pleure"); Gp(1.9, 0.6, -PI / 2 + 0.5, "idle", "choc"); }, [3, 4.6, 10, -1, 4.4, 0, 44]);
+s("She hugged him like a little girl.", "street morning x", (t) => { p(maman, 0.6, 0.6, PI / 2, "hug", "pleureR"); Gp(1.9, 0.6, -PI / 2, "hug", "pleureR"); }, [5.5, 5.2, 6.5, 1.2, 4.8, 0.6, 38], { touch: 1 });
+s("I watched them, and I cried too. Not because I was sad.", "street morning mcu:heros yaw=0.3 fx=heart", (t) => { p(heros, 4, 3, -0.4, "idle", "pleureR"); });
+s("I was crying because, for the first time ever, our whole family was here.", "street morning x fx=choeur", (t) => { p(heros, 4, 3, -0.4, "idle", "pleureR"); p(maman, 0.6, 0.6, PI / 2, "hug", "pleureR"); Gp(1.9, 0.6, -PI / 2, "hug", "pleureR"); p(mamie, -0.6, -1.0, 0.4, "cheek", "pleureR"); }, [7, 5.2, 9, 1.8, 4.4, 1, 44], { touch: 1 });
+// ---------- 8:45 L'ÉMOTION ET LA RÉOUVERTURE ----------
+s("That morning, there was breakfast for everybody.", "house day x fx=plate", (t) => { assis(maman, 0, -3.7, 0, "grin"); assis(soeur, -5.6, 0, PI / 2, "rire"); assis(mamie, 5.6, 0, -PI / 2, "pleureR"); assis(heros, 0, 3.7, PI, "grin"); }, [9.5, 6.5, 6, 0, 3.4, 0, 46]);
+s("Every chair was full. Even the extra one.", "house day x", (t) => { assis(mamie, 5.6, 0, -PI / 2, "doux"); assis(papi, 5.6, 2.6, -PI / 2, "rire"); papi.root.scale.setScalar(1.1); P.chapP.visible = true; }, [2.5, 6.5, 5, 5.6, 4, 1.2, 42]);
+s("Grandpa put his hands flat on the table, like he wanted to make sure it was real.", "house day mcu:papi yaw=0.3", (t) => { assis(papi, 5.6, 2.6, -PI / 2, "pleureR", 2.3, "reach"); papi.root.scale.setScalar(1.1); P.chapP.visible = true; });
+s("Dad flipped a pancake, way too hard. And Grandpa caught it.", "house day x fx=whoosh,bravo", (t) => { Pa(-6, -6.5, 0.3, "up", "choc"); Gp(-2.6, -6, -0.3, "up", "rire"); K.crepe(lerp(-6, -2.6, nu(t, 1.2)), 5 + sin(nu(t, 1.2) * PI) * 4 + 2.8 * nu(t, 1.2), -5.8, t * 6, 0); }, [-2, 6.5, 6, -4.3, 7, -6, 46]);
+s("Lulu got a grandpa. Dad got someone who laughs at his jokes. And Nana got her dance partner back.", "house day x fx=rires", (t) => { assis(soeur, -5.6, 0, PI / 2, "rire"); assis(papi, 5.6, 2.6, -PI / 2, "rire"); papi.root.scale.setScalar(1.1); P.chapP.visible = true; assis(mamie, 5.6, -0.4, -PI / 2, "rire"); }, [0, 8.5, 10.5, 0, 3.4, 0, 48]);
+s("That night, for their anniversary, Nana and Grandpa danced in the kitchen. Together this time.", "house night x fx=choeur", (t) => { Gp(-6, -6.3, PI / 2 - 0.6 + sin(t * 1.5) * 0.15, "hug", "rire"); p(mamie, -4.2, -6.3, -PI / 2 + 0.6 + sin(t * 1.5) * 0.15, "hug", "pleureR"); }, [-5.1, 5.2, -0.8, -5.1, 4.6, -6.3, 42], { touch: 1 });
+s("And the camera? The counter said zero.", "labo couloir x fx=tick", (t) => { K.app(0, 4.4, 0, 0.2, 2.2, 0); glow(0, 7, 2, 25, "#fff0d8"); }, [0.4, 7.4, 2.4, -0.7, 5.8, 0.2, 26]);
+s("Nana put it back in the drawer. For good.", "labo couloir x fx=tiroir", (t) => { p(mamie, 6.6, -2.6, PI, "reach", "doux"); K.app(6.6, lerp(4.2, 2.7, nu(t, 1.4)), -4.0, 0.2, 1.1, 0); K.chap(-8.55, 6.15, -1, 0, 1); }, [2.4, 5.6, 3, 6.6, 3.6, -4, 44]);
+s("Well. Almost for good.", "labo noir mcu:heros yaw=0.3", (t) => { p(heros, 3, 0, 0, "idle", "smirk"); glow(0, 7, 1, 25, "#ff3020"); });
+s("The next morning, the counter said ten again.", "labo noir x fx=magie3", (t) => { K.app(0, 4.4, 0, 0.2, 2.2, 10); glow(0, 7, 2, 30, "#ff3020"); }, [0.2, 7.0, 1.8, -0.8, 5.8, 0.2, 18]);
+s("And Lulu was holding it.", "bed day fs:soeur yaw=0.3 fx=souffle", (t) => { p(soeur, 1, 1, 0, "hold", "smirk"); K.app(1, 3.2, 2.2, 0, 0.9, 10); });
+s("She smiled. And she turned it around.", "bed day x fx=clic", (t) => { p(soeur, 1, 1, 0, "point", "grin"); K.app(1, 3.6, 3, PI, 0.9, 10); glow(1, 4, 4, seg(t, 1.2, 0.2) * 100, "#ffffff"); }, [1.4, 4.0, 6, 1, 3.6, 1, 40]);
+s("So, would you take a picture of tomorrow? Tell me in the comments. And subscribe, so you don't miss the next story.", "street morning x fx=oiseaux", (t) => { p(heros, 1, 3, 0, "wave", "grin"); Gp(-1.6, 2, 0.4, "wave", "rire"); p(mamie, 3.4, 2, -0.3, "wave", "rire"); p(maman, -4, 1.5, 0.4, "wave", "grin"); Pa(5.8, 1.5, -0.4, "wave", "grin"); }, [0.6, 5, 15, 0.6, 4.4, 2, 46]);
+}
