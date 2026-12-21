@@ -57,11 +57,11 @@ MINIATURES_ = [
     dict(sortie="miniature-2", scene="oubliee", perso="soeur", lignes=[("TOUT LE MONDE", BLANC, .76), ("L'A OUBLIÉE", JAUNE, 1.1)], cx=940, y=985, taille=200, force=0, halo=(60, 120, 255), hf=.55, flou=5, fond=.8, efface=850),
     dict(sortie="miniature-3", scene="couloir", perso="heros-soeur", conc=True, lignes=[("NE TE", BLANC, .78), ("RETOURNE PAS", JAUNE, 1)], cx=940, y=985, taille=206),
 ]
-# RED DOOR — couvertures verticales 1080x1920 (Shorts / TikTok)
+# PRICELESS — couvertures verticales 1080x1920 (Shorts / TikTok)
 MINIATURES = [
-    dict(sortie="miniature-1", scene="rouge", perso="heros", lignes=[("MY DOOR", BLANC, 1), ("TURNED RED", ROUGE, 1.0)], cx=540, y=1700, taille=150, rot=3, centre=(760, 640), rayon=(255, 60, 40), force=80, halo=(255, 30, 20), hf=.8, flou=2.4, fond=.9),
-    dict(sortie="miniature-2", scene="papa", perso="papa", lignes=[("THEY", BLANC, 1), ("FOUND ME...", JAUNE, 1.0)], cx=540, y=1700, taille=160, rot=2.5, force=40, centre=(540, 500), rayon=(255, 90, 60), halo=(80, 140, 255), hf=.6, flou=3.5, fond=.85),
-    dict(sortie="miniature-3", scene="voisins", perso="mamie", lignes=[("DON'T", BLANC, 1), ("KNOCK.", ROUGE, 1.15)], cx=540, y=1720, taille=190, rot=3, centre=(560, 640), rayon=(255, 50, 40), force=90, halo=(255, 40, 30), hf=.5, flou=1.8, fond=.95),
+    dict(sortie="miniature-1", scene="million", perso="heros", lignes=[("THEY WANT", BLANC, 1), ("TO BUY ME", JAUNE, 1.0)], cx=540, y=1700, taille=170, rot=3, centre=(540, 520), rayon=(255, 210, 80), force=70, halo=(255, 190, 40), hf=.7, flou=2.6, fond=.9),
+    dict(sortie="miniature-2", scene="priceless", perso="heros", lignes=[("MY TAG SAID", BLANC, .9), ("PRICELESS", JAUNE, 1.05)], cx=540, y=1700, taille=165, rot=2.5, centre=(540, 460), rayon=(255, 230, 120), force=85, halo=(255, 220, 90), hf=.8, flou=2.2, fond=.9),
+    dict(sortie="miniature-3", scene="papa", perso="papa", lignes=[("MY DAD IS", BLANC, 1), ("WORTH $20", ROUGE, 1.1)], cx=540, y=1700, taille=170, rot=3, force=40, centre=(540, 520), rayon=(255, 120, 90), halo=(80, 140, 255), hf=.6, flou=3.5, fond=.88),
 ]
 if __name__ == "__main__":
     L = [miniature(**m) for m in MINIATURES]; P = Image.new("RGB", (1100, 700), (24, 24, 24))

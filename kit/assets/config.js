@@ -2,7 +2,7 @@
 export const CFG = {
   LANGUE: "en",            // code Whisper : fr, en, es, pt, de, it...
   CHAINE: "Roblox Story",
-  HEROS: "Leo",            // prénom du héros (narrateur à la 1re personne : jamais prononcé)
+  HEROS: "Milo",            // prénom du héros (narrateur à la 1re personne : jamais prononcé)
   // apparence du héros : la même dans TOUTES les vidéos de la chaîne
   // hair : curly | spiky | short | long | pigtails | bun | slick
   LOOK: { skin: "#c98f63", hair: "spiky", hairColor: "#2a1810", shirtColor: "#2f7de1", hood: "#2468c4", pants: "#2b3550", shoes: "#ffffff" },
