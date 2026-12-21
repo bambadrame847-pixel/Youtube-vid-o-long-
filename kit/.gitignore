@@ -1,0 +1,5 @@
+frames/
+build/
+test/
+vo/vo.wav
+__pycache__/
