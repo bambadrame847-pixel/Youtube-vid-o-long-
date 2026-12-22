@@ -1,4 +1,7 @@
-// CE QUI EST PROPRE À L'ÉPISODE « What if your dog could talk for one day? »
+// CE QUI EST PROPRE À L'ÉPISODE « What if you could give your memories to Grandma? »
+// (repris de l'épisode 5 : Biscuit, le parc, la cravate...) + le bocal à souvenirs, la lumière-souvenir,
+// les crêpes dinosaures, la cabane en couvertures, la télécommande, la boîte en bois, le livre « Our stories ».
+// ÉPISODE 5 :
 // Biscuit, le vieux chien de la famille, parle pendant une journée (mâchoire, langue, sourcils, larmes, assis, couché).
 // Le parc au bout de la rue (banc, arbres, étang), la cravate et le téléphone de papa, la guitare vendue,
 // la tirelire de Bambs, le skateboard d'anniversaire, la lettre, le carton du vœu.
@@ -100,4 +103,55 @@ export default async function (E) {
     const s = w / 768; g.fillStyle = "#1d1f24"; g.fillRect(0, 0, w, hh); g.fillStyle = "#eef3fa"; g.beginPath(); g.roundRect(w * 0.3, hh * 0.04, w * 0.4, hh * 0.92, 24 * s); g.fill();
     g.textAlign = "left"; ["Application: NOT SELECTED", "Application: NOT SELECTED", "Application: NOT SELECTED", "Interview: Saturday 10:00", "Application: NOT SELECTED"].forEach((t, i) => { g.fillStyle = i === 3 ? "#d8f0d8" : "#ffe0e0"; g.fillRect(w * 0.32, hh * (0.1 + i * 0.17), w * 0.36, hh * 0.13); g.fillStyle = i === 3 ? "#1d7a3a" : "#c0303a"; g.font = `bold ${19 * s}px Arial`; g.fillText(t, w * 0.335, hh * (0.18 + i * 0.17)); });
   };
+
+  // ---------- 6. ÉPISODE 6 : le bocal à souvenirs ----------
+  const verre = new THREE.MeshPhysicalMaterial({ color: "#d8ecff", transparent: true, opacity: 0.32, roughness: 0.05, metalness: 0, depthWrite: false });
+  const lumi = (c, k = 2.2) => lum(c, k);
+  const bocal = () => {
+    const g = new THREE.Group(); const v = cy(0.55, 0.55, 1.25, verre, 24); v.position.y = 0.62; g.add(v);
+    at(g, cy(0.6, 0.6, 0.2, M("#c8a050", "metal", { metalness: 0.7, roughness: 0.3 }), 24), 0, 1.33, 0);
+    at(g, cy(0.57, 0.57, 0.06, M("#9a7a3a", "metal", { metalness: 0.6 }), 24), 0, 0.03, 0);
+    const tg = plane(0.42, 0.3, std(tx(96, 64, (c, w, hh) => { c.fillStyle = "#e9d9b0"; c.fillRect(0, 0, w, hh); c.strokeStyle = "#7a5a2a"; c.lineWidth = 3; c.strokeRect(3, 3, w - 6, hh - 6); c.fillStyle = "#6a4a2a"; c.fillRect(14, 22, 68, 5); c.fillRect(14, 36, 50, 5); })));
+    tg.position.set(0.25, 0.75, 0.57); tg.rotation.z = -0.15; g.add(tg);
+    const o = sp(0.3, lumi("#ffd98a", 2.6), 18); o.position.y = 0.62; g.add(o); g.orbe = o;
+    g.traverse((m) => { if (m.isMesh && m !== v) m.castShadow = true; }); return g;
+  };
+  add("bocal", bocal()); add("bocalH", bocal(), C.heros.arms[1]); P.bocalH.position.set(0, -2.05, 0.75); P.bocalH.rotation.x = 1.25; P.bocalH.scale.setScalar(0.9);
+  const allume = (g, v) => { g.orbe.visible = v > 0.01; g.orbe.scale.setScalar(Math.max(0.01, v) * (1 + Math.sin(performance.now() * 0.004) * 0.04)); };
+  // bocal posé : K.bocal(x, y, z, lumière 0..1, taille) ; bocal tenu par Bambs (action « hold ») : K.bocalH(lumière)
+  K.bocal = (x, y, z, v = 0, s = 1) => { const g = P.bocal; g.visible = true; g.position.set(W(K.cur()) + x, y, z); g.scale.setScalar(s); allume(g, v); return g; };
+  K.bocalH = (v = 0) => { P.bocalH.visible = true; allume(P.bocalH, v); return P.bocalH; };
+  // la lumière-souvenir : K.orbe(x, y, z, taille) ; K.vol(u, de, vers) entre deux objets ou points [x, y, z] (coordonnées du décor)
+  add("orbe", (() => { const g = new THREE.Group(); g.add(sp(0.26, lumi("#fff1b8", 3), 16)); const h2 = sp(0.5, new THREE.MeshBasicMaterial({ color: "#ffd98a", transparent: true, opacity: 0.25, depthWrite: false }), 16); g.add(h2); return g; })());
+  K.orbe = (x, y, z, s = 1) => { const g = P.orbe; g.visible = true; g.position.set(W(K.cur()) + x, y, z); g.scale.setScalar(s); return g; };
+  const pt = (a) => { if (Array.isArray(a)) return new THREE.Vector3(W(K.cur()) + a[0], a[1], a[2]); a.updateWorldMatrix(true, true); return a.getWorldPosition(new THREE.Vector3()); };
+  K.tete = (c) => { c.root.updateMatrixWorld(true); return c.head; };
+  K.vol = (u, a, b, s = 1, arc = 1.2) => { const A = pt(a), B = pt(b), q = A.lerp(B, u); q.y += Math.sin(u * PI) * arc; const g = P.orbe; g.visible = u > 0 && u < 1; g.position.copy(q); g.scale.setScalar(s); return q; };
+  // crêpes dinosaures dans une assiette
+  { const g = new THREE.Group(), pa = M("#d9993f", "plastic", { roughness: 0.6 }), ch = M("#3a2010", "plastic");
+    at(g, cy(1.25, 1.1, 0.1, M("#ffffff", "plastic", { roughness: 0.2 }), 28), 0, 0.05, 0);
+    for (let k = 0; k < 3; k++) { const d = new THREE.Group(); const b = cy(0.62, 0.62, 0.1, pa, 20); b.scale.set(1.3, 1, 0.9); d.add(b); at(d, cy(0.28, 0.28, 0.1, pa, 14), 0.85, 0, -0.35); at(d, rb(0.5, 0.1, 0.2, pa, 0.05), -0.95, 0, 0.1, 0.4); for (const q of [-0.3, 0.1, 0.5]) at(d, cy(0.12, 0.12, 0.1, pa, 8), q, 0, -0.62); at(d, sp(0.06, ch, 6), 0.92, 0.07, -0.42); d.position.y = 0.16 + k * 0.11; d.rotation.y = k * 0.5; g.add(d); }
+    add("crepes", g); }
+  K.crepes = (x, y, z, ry = 0) => { const g = P.crepes; g.visible = true; g.position.set(W(K.cur()) + x, y, z); g.rotation.y = ry; };
+  // cabane en couvertures (x, z, angle) : 5 de long, ouverte devant (+z)
+  { const g = new THREE.Group(); const t1 = std(tx(128, 128, (c, w, hh) => { for (let i = 0; i < 8; i++) { c.fillStyle = ["#e94f64", "#ffd23f", "#4aa8e0", "#7bd389"][i % 4]; c.fillRect(0, i * 16, w, 16); } }));
+    t1.side = THREE.DoubleSide; for (const q of [-1, 1]) { const m = plane(3.4, 5, t1); m.rotation.set(-PI / 2, q * 0.62, 0, "ZYX"); m.rotation.order = "YXZ"; m.rotation.set(-PI / 2 + 0.0, 0, q * 0.0); const p2 = new THREE.Group(); p2.add(m); m.rotation.set(0, 0, 0); m.position.set(0, 0, 0); p2.rotation.set(0, 0, q * 0.95); p2.position.set(q * 1.15, 1.45, 0); const mm = plane(3.4, 5, t1); mm.rotation.x = -PI / 2; p2.remove(m); p2.add(mm); g.add(p2); }
+    const fond = plane(4.2, 3.0, t1); fond.position.set(0, 1.4, -2.5); g.add(fond); add("fort", g); }
+  K.fort = (x, z, ry = 0) => { const g = P.fort; g.visible = true; g.position.set(W(K.cur()) + x, 0, z); g.rotation.y = ry; };
+  // télécommande dans la main de Nana
+  { const g = new THREE.Group(); at(g, rb(0.32, 0.9, 0.12, M("#1d1f24", "plastic", { roughness: 0.3 }), 0.05), 0, 0, 0); at(g, sp(0.07, lumi("#ff3b30", 1.5), 8), 0, 0.3, 0.07); add("remote", g, C.mamie.arms[1]); g.position.set(0, -2.0, 0.4); g.rotation.x = -0.6; }
+  K.remote = () => { P.remote.visible = true; };
+  // la vieille boîte en bois
+  { const g = new THREE.Group(), b = M("#7a4a26", "wood", { roughness: 0.6 }); at(g, rb(1.6, 0.7, 1.1, b, 0.06), 0, 0.35, 0); const c2 = rb(1.6, 0.12, 1.1, b, 0.05); c2.position.set(0, 0.75, -0.6); c2.rotation.x = -1.2; c2.geometry.translate(0, 0, 0.55); g.add(c2); add("boite", g); }
+  K.boite = (x, y, z, ry = 0) => { const g = P.boite; g.visible = true; g.position.set(W(K.cur()) + x, y, z); g.rotation.y = ry; };
+  // le livre « Our stories » tenu par Bambs : tenir("livre")
+  DESSINS.etiquette = (g, w, hh) => { const s = w / 768; g.fillStyle = "#3a2a1a"; g.fillRect(0, 0, w, hh); g.fillStyle = "#e9d9b0"; g.beginPath(); g.moveTo(w * 0.14, hh * 0.12); g.lineTo(w * 0.86, hh * 0.12); g.lineTo(w * 0.86, hh * 0.88); g.lineTo(w * 0.14, hh * 0.88); g.lineTo(w * 0.06, hh * 0.5); g.closePath(); g.fill(); g.fillStyle = "#3a2a1a"; g.beginPath(); g.arc(w * 0.13, hh * 0.5, 14 * s, 0, 7); g.fill();
+    ecrit(g, "One memory a night.", w * 0.52, hh * 0.34, 46 * s, "#5a3a1a", "Georgia, serif"); ecrit(g, "Give it with love.", w * 0.52, hh * 0.52, 46 * s, "#5a3a1a", "Georgia, serif"); ecrit(g, "What you give away,", w * 0.52, hh * 0.7, 38 * s, "#8a2a1a", "Georgia, serif"); ecrit(g, "you keep no more.", w * 0.52, hh * 0.82, 38 * s, "#8a2a1a", "Georgia, serif"); };
+  DESSINS.livre = (g, w, hh) => { const s = w / 768; g.fillStyle = "#2f6fbf"; g.fillRect(0, 0, w, hh); g.fillStyle = "#ffd23f"; g.fillRect(24 * s, 24 * s, w - 48 * s, hh - 48 * s); g.fillStyle = "#2f6fbf"; g.fillRect(34 * s, 34 * s, w - 68 * s, hh - 68 * s);
+    ecrit(g, "OUR STORIES", w / 2, hh * 0.24, 72 * s, "#ffffff"); ecrit(g, "by Bambs & Nana", w / 2, hh * 0.36, 34 * s, "#ffe9a0");
+    g.fillStyle = "#d9993f"; g.beginPath(); g.ellipse(w * 0.25, hh * 0.65, 70 * s, 45 * s, 0, 0, 7); g.fill(); g.beginPath(); g.arc(w * 0.33, hh * 0.56, 24 * s, 0, 7); g.fill(); g.fillStyle = "#3a2010"; g.beginPath(); g.arc(w * 0.34, hh * 0.55, 5 * s, 0, 7); g.fill();
+    for (let i = 0; i < 4; i++) { g.fillStyle = ["#e94f64", "#ffd23f", "#7bd389", "#ffffff"][i]; g.beginPath(); g.moveTo(w * (0.43 + i * 0.03), hh * 0.8); g.lineTo(w * 0.5, hh * 0.5); g.lineTo(w * (0.58 - i * 0.0), hh * 0.8); g.fill(); }
+    g.fillStyle = "#fff6c0"; g.beginPath(); g.arc(w * 0.76, hh * 0.64, 60 * s, 0, 7); g.fill(); g.fillStyle = "#2f6fbf"; g.beginPath(); g.arc(w * 0.8, hh * 0.6, 52 * s, 0, 7); g.fill(); };
+  DESSINS.note = (g, w, hh) => { const s = w / 768; g.fillStyle = "#3a2a1a"; g.fillRect(0, 0, w, hh); g.fillStyle = "#fbf3dc"; g.fillRect(w * 0.12, hh * 0.16, w * 0.76, hh * 0.68);
+    ecrit(g, "Memories are", w / 2, hh * 0.38, 70 * s, "#2a3a8a"); ecrit(g, "for sharing.", w / 2, hh * 0.55, 70 * s, "#2a3a8a"); ecrit(g, "Love, Nana", w * 0.64, hh * 0.74, 40 * s, "#8a2a4a"); };
 }

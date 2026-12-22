@@ -58,9 +58,9 @@ def simple(sortie, scene, lignes, cx, y, taille, rot=2.5, sat=1.3, lum=1.0):
 # ===================== À ADAPTER À CHAQUE ÉPISODE =====================
 # lignes = [(texte, couleur, échelle)], cx / y = centre et bas du texte (image de 1920x1080), laisser libre le coin bas droit (durée YouTube)
 MINIATURES = [
-    dict(fn="simple", sortie="miniature-1", scene="minuit", lignes=[("2 MINUTES", JAUNE, 1.15), ("LEFT...", BLANC, .9)], cx=1380, y=300, taille=150, rot=-3),
-    dict(fn="simple", sortie="miniature-2", scene="banc", lignes=[("DAD LIED", BLANC, 1.0), ("TO ME...", ROUGE, 1.0)], cx=560, y=330, taille=150, rot=2),
-    dict(fn="simple", sortie="miniature-3", scene="chien", lignes=[("HE KNEW", BLANC, .95), ("THE TRUTH", JAUNE, 1.1)], cx=1400, y=320, taille=145, rot=-3),
+    dict(fn="simple", sortie="miniature-1", scene="bocal", lignes=[("MY LAST", BLANC, .95), ("MEMORY...", JAUNE, 1.1)], cx=1420, y=300, taille=150, rot=-3),
+    dict(fn="simple", sortie="miniature-2", scene="qui", lignes=[("WHO ARE", BLANC, 1.0), ("YOU?", ROUGE, 1.2)], cx=1440, y=320, taille=160, rot=2),
+    dict(fn="simple", sortie="miniature-3", scene="orbe", lignes=[("I GAVE HER", BLANC, .9), ("EVERYTHING", JAUNE, 1.05)], cx=960, y=930, taille=140, rot=-3),
 ]
 if __name__ == "__main__":
     L = [simple(**{k: v for k, v in m.items() if k != 'fn'}) if m.get('fn') == 'simple' else miniature(**m) for m in MINIATURES]; P = Image.new("RGB", (1300, 480), (24, 24, 24))
