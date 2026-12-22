@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:"Baloo 2";font-weight:800;src:url(/node_modules/@fontsource/baloo-2/files/baloo-2-latin-800-normal.woff2)}
+@font-face{font-family:"Patrick Hand";font-weight:400;src:url(/node_modules/@fontsource/patrick-hand/files/patrick-hand-latin-400-normal.woff2)}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+await Promise.all([document.fonts.load('800 40px "Baloo 2"'),document.fonts.load('400 40px "Patrick Hand"')]);
+const D=await import('/decors/modeles.js'); const {GLTFExporter}=await import('three/addons/exporters/GLTFExporter.js'); const THREE=await import('three');
+const nettoie=(o)=>{const z=[];o.traverse(m=>{if(m.isLight||m.material?.userData?.outline||m.material?.side===THREE.BackSide)z.push(m)});z.forEach(m=>m.removeFromParent());return o};
+window.glb=async n=>{let o;if(n==='rue')o=D.street();if(n==='chambre'){o=D.bedroom();o.blanket.removeFromParent();o.clock.removeFromParent()}if(n==='classe_tableau')o=D.classroom(false);if(n==='classe_fond')o=D.classroom(true);if(n==='sdb')o=D.bathroom();if(n==='bus')o=D.bus();if(o.clouds)o.clouds.removeFromParent();o.background=null;nettoie(o);
+const b=new Uint8Array(await new GLTFExporter().parseAsync(o,{binary:true,maxTextureSize:2048}));let s='';for(let i=0;i<b.length;i+=32768)s+=String.fromCharCode(...b.subarray(i,i+32768));return btoa(s)};window.ready=1;
+</script>

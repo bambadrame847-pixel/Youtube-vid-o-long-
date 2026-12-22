@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>Aperçu</title>
+<style>
+@font-face{font-family:"Baloo 2";font-weight:800;src:url(/node_modules/@fontsource/baloo-2/files/baloo-2-latin-800-normal.woff2)}
+@font-face{font-family:"Patrick Hand";font-weight:400;src:url(/node_modules/@fontsource/patrick-hand/files/patrick-hand-latin-400-normal.woff2)}
+body{margin:0;background:#111}canvas{max-width:100vw}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+<canvas id="out"></canvas>
+<script type="module">
+await Promise.all([document.fonts.load('800 40px "Baloo 2"'),document.fonts.load('400 40px "Patrick Hand"')]);
+const q=new URLSearchParams(location.search), M=await import(q.get('film')||'/src/pilote.js'), {Film}=await import('/src/film.js');
+window.film=new Film(document.getElementById('out'),M,+q.get('w')||1920); await window.film.charge(); window.ready=true;
+if(!q.has('render')){let t0=performance.now();const l=()=>{window.film.draw(((performance.now()-t0)/1000+(+q.get('t')||0))%M.DUREE);requestAnimationFrame(l)};l()}
+</script>

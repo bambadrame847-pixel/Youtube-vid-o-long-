@@ -1,0 +1,14 @@
+{
+  "name": "youtube-video-longue",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "preview": "node tools/render.mjs --still",
+    "render": "node tools/render.mjs"
+  },
+  "dependencies": {
+    "@fontsource/baloo-2": "^5.3.1",
+    "@fontsource/patrick-hand": "^5.3.1",
+    "three": "^0.188.0"
+  }
+}
