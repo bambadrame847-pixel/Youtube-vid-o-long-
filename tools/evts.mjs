@@ -1,0 +1,9 @@
+// node tools/evts.mjs sommeil → episodes/sommeil/evts.json : bruitages [temps, nom] et débuts de plans, pour tools/son_episode.py
+import { createRequire } from 'node:module'; import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
+const require = createRequire(import.meta.url), { chromium } = require('playwright'), root = path.resolve(import.meta.dirname, '..'), film = process.argv[2] || 'sommeil';
+const srv = http.createServer((q, r) => { const f = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(root + path.sep) || !fs.existsSync(f)) { r.statusCode = 404; return r.end(); } r.setHeader('content-type', { '.js': 'text/javascript', '.html': 'text/html' }[path.extname(f)] || 'application/octet-stream'); r.end(fs.readFileSync(f)); }).listen(0, '127.0.0.1');
+await new Promise(r => srv.on('listening', r));
+const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await b.newPage(); await p.goto(`http://127.0.0.1:${srv.address().port}/src/index.html?render&film=/src/${film}.js&w=320`); await p.waitForFunction('window.ready', null, { timeout: 90000 });
+const L = await p.evaluate(() => window.film.shots.map(s => ({ t: s.t, a: s.a, s: s.s || '' }))); await b.close(); srv.close();
+const ev = []; for (const { t, s } of L) for (const m of String(s).split(' ').filter(Boolean)) { const [n, d] = m.split('@'); ev.push([+(t + (+d || 0)).toFixed(3), n]); } ev.sort((a, b) => a[0] - b[0]);
+fs.writeFileSync(path.join(root, 'episodes', film, 'evts.json'), JSON.stringify({ evts: ev, plans: L.map(s => [+s.t.toFixed(3), s.a]) })); console.log(L.length, 'plans', ev.length, 'bruitages'); const c = {}; for (const [, n] of ev) c[n] = (c[n] || 0) + 1; console.log(Object.entries(c).sort((a, b) => b[1] - a[1]).map(([n, k]) => n + ':' + k).join(' '));

@@ -10,12 +10,12 @@ const prof = h => { for (let i = 1; i < PROFIL.length; i++) if (h <= PROFIL[i][0
 const TH = .425; // hauteur du torse
 /* mains : +Y doigts, +Z paume, +X pouce */
 const MAIN = {
-  relax: { f: [.75, .85, .95], th: [.052, .066, .05] }, poing: { f: [1.75, 1.75, 1.75], th: [.028, .078, .078] }, ouvert: { f: [.05, 0, .05], th: [.108, .058, 0], sp: 1.55 }, joue: { f: [.15, .1, .15], th: [.07, .085, .01], sp: 1.05 },
+  pouce: { f: [1.75, 1.75, 1.75], th: [.15, .062, .012] }, relax: { f: [.75, .85, .95], th: [.052, .066, .05] }, poing: { f: [1.75, 1.75, 1.75], th: [.028, .078, .078] }, ouvert: { f: [.05, 0, .05], th: [.108, .058, 0], sp: 1.55 }, joue: { f: [.15, .1, .15], th: [.07, .085, .01], sp: 1.05 },
   index: { f: [0, 1.85, 1.85], th: [.018, .075, .075] }, tient: { f: [1.15, 1.15, 1.15], th: [.048, .088, .085] }, clac1: { f: [.35, .85, 1.75], th: [.03, .128, .085] }, clac2: { f: [.1, 1.9, 1.75], th: [.07, .135, .02] }, plat: { f: [.1, .1, .1], th: [.085, .06, .0], sp: 1.1 },
 };
 const doigts = n => { const p = MAIN[n], r = [.036, 0, -.036].map((x, i) => { const c = p.f[i], L = i === 1 ? .088 : .08, sx = x * (p.sp || 1), m = [lerp(x, sx, .7), .08 + L * .55 * cos(c * .45), L * .75 * sin(c * .6)]; return [[x * .9, .066, 0], m, [sx * 1.25, m[1] + L * .55 * cos(c * 1.35), m[2] + L * .6 * sin(Math.min(c * 1.35, 2.4))]]; }); r.push([[.036, .018, .012], [.078, .046, p.th[2] * .5], p.th]); return r; };
 
-export const NEUTRE = { oeil: 'n', ouv: 1, pau: 0, lx: 0, ly: 0, sour: 0, sour2: 0, inc: 0, bouche: 'coin', bh: 1, sueur: 0, larme: 0, joue: 0, ride: 0, colS: null };
+export const NEUTRE = { oeil: 'n', ouv: 1, pau: 0, lx: 0, ly: 0, sour: 0, sour2: 0, inc: 0, cerne: 0, bouche: 'coin', bh: 1, sueur: 0, larme: 0, joue: 0, ride: 0, colS: null };
 
 export class Perso {
   constructor(o = HEROS) { this.o = { haut: 'pull', col: '#5a8fe0', colS: '#3b68b0', bas: '#3d4470', basS: '#2a2f52', chau: '#ffffff', chauS: '#c9c9d8', cheveux: null, cc: '#4a2c1a', ccS: '#2e1a10', ech: 1, ...o }; }
@@ -198,6 +198,7 @@ export class Perso {
       if (f.ride) trait(x, el(m, cx, cy - .12, .2, .14, 8, PI * 1.2, PI * 1.8), .016 * R, 'rgba(26,20,40,.5)');
       if (gl) { x.fillStyle = 'rgba(255,255,255,.22)'; x.fill(P2([pl(cx + .14, cy - .26), pl(cx + .2, cy - .26), pl(cx + .33, cy + .22), pl(cx + .27, cy + .22)])); x.restore(); }
       if (f.larme) { x.fillStyle = '#69c6ff'; const q = (f.larme % 1) * .25; for (const y of [-.36 - q, -.62 - q]) { const w = el(sph, k * .47, y, .045, .07); part(x, P2(w), { fill: '#7fd0ff', lw: li * .4, ink: '#2b7fc4' }); } }
+      if (f.cerne) for (const j of [0, 1]) { x.save(); x.beginPath(); const q = el(m, cx, cy - .05 - j * .035, .19 - j * .02, .2, 14, PI * 1.12, PI * 1.88); x.globalAlpha = f.cerne * (j ? .5 : .8); trait(x, q, .05 * R, j ? '#a493c4' : '#7a66a8'); x.restore(); }
       // sourcils effilés
       const b = .285 + (f.sour + (k > 0 ? f.sour2 : 0)) * .13, inc = f.inc * .11, s1 = [], s2 = []; for (let i = 0; i <= 10; i++) { const u = i / 10, a = k * lerp(.17, .7, u), y = b - .1 * 0 + lerp(-inc, inc * .9, u) + .075 * sin(u * PI) * (1 - Math.min(.8, Math.abs(f.inc) * .5)), e = .047 * Math.sqrt(sin(clamp(u * .9 + .12) * PI)); s1.push(sph(a, y + e * .6)); s2.unshift(sph(a, y - e * .6)); } x.fillStyle = f.colS || o.sourc || INK; const sp = P2([...s1, ...s2]); x.fill(sp); x.lineWidth = .014 * R; x.strokeStyle = x.fillStyle; x.stroke(sp);
     }
@@ -220,6 +221,7 @@ export class Perso {
     if (f.barbe > .02 && vers(0, -.45, .85) > .05) this.barbe(x, { sph, pj, R, li, lw, C, vers }, f.barbe);
     if (f.soleil && fz > 0) { for (const k of [-1, 1]) if (voit(k)) part(x, this['v' + k], { fill: '#1c1826', lw: li, det: d => { d.fillStyle = 'rgba(255,255,255,.3)'; d.fill(P2([pl(k * ex - .2, -.4), pl(k * ex - .08, -.4), pl(k * ex + .1, .05), pl(k * ex - .02, .05)])); } }); }
     if (f.sueur) { const g = (a, b, r, q) => { const c0 = pj(V(a, b, .35)), y = c0.y + ((f.sueur * .9 + q) % 1) * R * .22, w = new Path2D(); w.moveTo(c0.x, y - r * R * 1.6); w.quadraticCurveTo(c0.x + r * R * 1.25, y + r * R * .2, c0.x, y + r * R); w.quadraticCurveTo(c0.x - r * R * 1.25, y + r * R * .2, c0.x, y - r * R * 1.6); part(x, w, { fill: '#7fd0ff', lw: li * .6, ink: '#2b7fc4', det: d => { d.fillStyle = 'rgba(255,255,255,.7)'; d.beginPath(); d.arc(c0.x - r * R * .25, y + r * R * .2, r * R * .22, 0, 7); d.fill(); } }); }; g(.78, .5, .115, 0); if (f.sueur2) { g(-.82, .42, .09, .5); g(.6, .72, .07, .3); } }
+    if (o.chapeau) o.chapeau(x, { C, R, lw, li, a: Math.atan2(pj(V(0, 1, 0)).x - C.x, C.y - pj(V(0, 1, 0)).y), fx, fz, pj, sph });
     x.restore();
   }
   barbe(x, c, k) {

@@ -9,5 +9,5 @@ body{margin:0;background:#111}canvas{max-width:100vw}</style>
 await Promise.all([document.fonts.load('800 40px "Baloo 2"'),document.fonts.load('400 40px "Patrick Hand"')]);
 const q=new URLSearchParams(location.search), M=await import(q.get('film')||'/src/pilote.js'), {Film}=await import('/src/film.js');
 window.film=new Film(document.getElementById('out'),M,+q.get('w')||1920); await window.film.charge(); window.ready=true;
-if(!q.has('render')){let t0=performance.now();const l=()=>{window.film.draw(((performance.now()-t0)/1000+(+q.get('t')||0))%M.DUREE);requestAnimationFrame(l)};l()}
+if(!q.has('render')){let t0=performance.now();const l=async()=>{const t=((performance.now()-t0)/1000+(+q.get('t')||0))%M.DUREE;await window.film.rend(t);requestAnimationFrame(l)};l()}
 </script>

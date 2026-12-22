@@ -1,0 +1,217 @@
+# ligne = une idée visuelle.  "N|" narrateur, "M|" la Lune.  "~x" en fin de ligne = silence ajouté après (secondes)
+## ch01 Hook
+N|It's three seventeen in the morning.~0.3
+N|The whole city is asleep.
+N|Your neighbor is asleep. Your dog is asleep. Even the pigeons are asleep.
+N|But you? You're wide awake.~0.3
+N|You were awake yesterday. And the night before.
+N|In fact, you haven't closed your eyes in a thousand nights.~0.3
+N|No naps. No yawns. No dreams.
+N|And the craziest part? You asked for this.~0.3
+N|So what would really happen... if you never slept again?~4.4
+## ch02 The wish
+N|Three years earlier. Seven fifty-nine in the morning.
+N|Your alarm is screaming. Your bus leaves in one minute.
+N|And you're glued to your bed like cheese on a burger.
+N|You miss the bus. Again.
+N|You run to school, you sit down, and by nine fifteen... you're drooling on your math book.
+N|Your teacher is not amused.~0.3
+N|So that evening, you do some math. For once.
+N|Eight hours of sleep a night. That's a third of your day.
+N|And a third of every day is a third of your life.
+N|If you live to be seventy-nine, you'll spend about twenty-six years... lying down, with your mouth open.~0.3
+N|Twenty-six years! You could build a rocket.
+N|You could learn every language on Earth.
+N|You could finally finish your homework.
+N|So that night, you open your window. You look up at the moon.
+N|And you say the dumbest sentence of your life.
+N|I wish I never had to sleep again.~0.8
+N|And the moon... answers.~0.6
+M|Never? Like... never, never?
+N|You look left. You look right. Yep. The moon is talking to you.
+N|Never, never, you say.
+N|She shrugs. Well, as much as a moon can shrug.
+M|Deal. But one day... I'll come back with the bill.~0.4
+N|A little silver light floats down, and lands right on your forehead.~0.6
+N|And just like that, the tiredness is gone.
+N|Not coffee awake. Not Monday awake. Gone. Like someone deleted it.~1.2
+## ch03 First night
+N|Night one. Eleven p.m. Everyone goes to bed.
+N|You lie down too, out of habit. You count sheep.
+N|By sheep number two thousand, even the sheep are exhausted.
+N|So you get up. And you realize something beautiful.
+N|The night... belongs to you.~0.6
+N|Midnight. You eat cereal straight from the box. Nobody can stop you.
+N|One a.m. You finish the video game you started three years ago.
+N|Two a.m. You clean your room. Voluntarily. Scientists are still confused.~0.4
+N|Three a.m. You do your homework. And tomorrow's homework. And Tom's homework.
+N|Four a.m. You ride your bike right down the middle of the main street, because there isn't a single car.~1.6
+N|Five a.m. You walk into the bakery, and you get the very first croissant of the day. It's so fresh, it's basically still breathing.
+N|Six a.m. You climb onto the roof, and you watch the sun come up over the whole city.~1.4
+N|And at seven fifty-nine, when the alarm finally rings... you're already on the bus.
+N|You're even driving it.
+N|Okay, no. But you could.~0.3
+N|Let's do the math again. Eight extra hours a day, every day.
+N|That's about one hundred and twenty-two extra days, every single year.
+N|While everyone else gets twelve months... you get sixteen.~0.8
+## ch04 Superpower
+N|And you use them.
+N|In one month, you learn the guitar. Your neighbors learn patience.
+N|In three months, you speak Japanese.
+N|In six months, you beat your grandpa at chess. He's been playing for sixty years. He takes it very well.~0.4
+N|At school, you become a machine.
+N|Math? A plus. History? A plus.
+N|Gym class? You did two hundred push-ups at four in the morning. A plus.
+N|Your teacher asks for your secret. You tell her: I don't sleep.
+N|She laughs. You don't.~0.4
+N|And at night, you start working.
+N|From eleven to two, you guard the museum. The dinosaur is great company.
+N|From two to five, you help the baker.
+N|From five to seven, you deliver the newspapers.
+N|Three jobs. Zero yawns. And the money piles up.
+N|At seventeen, you buy your first car. You can't drive it yet. But it looks great in front of the house.
+N|Then one day, a reporter notices something strange.
+N|The museum knows you. The baker knows you. The whole night knows you.
+N|And that same evening... you're on live TV.
+N|Ladies and gentlemen... the boy who never sleeps!~0.6
+N|The crowd goes wild. You sign autographs. You're a legend.
+N|But backstage, there's a scientist looking at you. And she isn't clapping.~0.8
+## ch05 Science
+N|Because according to science... you should be dead.~0.5
+N|Here's what happens to a normal human.
+N|After twenty-four hours without sleep, on some tests, your brain performs like you're drunk.
+N|You drop things. You forget words. You put the milk in the closet, and your shoes in the fridge.
+N|After two days, your brain starts to cheat. It switches off for a few seconds, without asking you. It's called a microsleep.
+N|Your eyes can even stay open. But nobody's home.
+N|Which is a problem... if you're driving.~0.5
+N|After three days, some people start to see things that aren't there. Shadows. Spiders. A guy named Kevin.~0.4
+N|In nineteen sixty-four, a seventeen-year-old named Randy Gardner set the most famous record. For a science fair.
+N|He stayed awake for eleven days. Two hundred and sixty-four hours.
+N|He got moody. He got clumsy. He started losing his memory.
+N|And then he slept for fourteen hours, and he woke up feeling... almost normal.
+N|Today, Guinness doesn't even accept that record anymore. It's considered too dangerous.
+N|And in the nineteen eighties, scientists kept a group of rats awake. Within about a month... every single one of them was dead, or dying.~0.6
+N|So how are you still standing?
+N|The scientist puts you in a scanner. She checks your heart. She checks your blood. She checks behind your ears.
+N|And your body... is perfect. The moon kept her promise.
+N|But then, she looks at your brain. And she goes very, very quiet.~0.9
+## ch06 Brain
+N|Imagine your brain is an office.
+N|All day long, tiny workers run around. They carry faces, songs, smells, phone numbers.
+N|Normally, at night, the office closes. And the night shift arrives.
+N|The night shift sorts your memories. Your first bike? We keep it. The smell of grandma's kitchen? We keep it.
+N|What you had for lunch last Tuesday? Trash.
+N|Then the cleaning crew washes the floors. And that part is almost literal.
+N|While you sleep, fluid flows through your brain. And scientists think it helps rinse away the waste.~0.4
+N|But in your brain... the office never closes.
+N|The night shift has been waiting outside for two years.
+N|So the files pile up. The trash piles up. Somebody dropped a sandwich in your childhood memories.
+N|And your dreams? There used to be a whole movie theater up there. About two hours of movies, every single night.
+N|Now the screen is dark. There's just one little guy left, eating very old popcorn.~0.6
+N|The scientist turns to you.
+N|You don't need sleep to survive anymore, she says. But you need it... to be you.
+N|You laugh. You're eighteen, you're rich, and you're famous. What could possibly go wrong?~0.9
+## ch07 Cracks
+N|It starts small.
+N|You walk into a room, and you forget why. Okay. Everybody does that.
+N|Then you forget your best friend's birthday.
+N|Then you forget... your best friend's name.
+N|One morning, you call your mom Gary.~0.4
+N|Then come the emotions. Because without sleep, the alarm system in your brain goes crazy.
+N|You get furious at a spoon.
+N|You cry for an hour because of a toothpaste commercial. It was a really good commercial.~0.4
+N|And then, there's the silence.~0.5
+N|In the beginning, the night was a playground. But after a thousand nights, you know every street.
+N|You've seen every movie. You've finished every game.
+N|You even finished the internet. The last page just says: go to bed.~0.5
+N|And every evening, at eleven o'clock, it's the same thing. One by one, the lights go out.
+N|Good night, says your mom. Good night, says Tom. Good night, says Léa.
+N|And then, it's just you. For eight hours. Every. Single. Night.~0.8
+N|Your dog used to sleep at your feet. So he tries to stay awake with you. He really, really tries.
+N|He lasts eleven minutes.~1.2
+N|In the morning, your friends talk about their dreams.
+N|Léa was flying over the ocean.
+N|Tom was being chased by a giant pizza.
+N|And you? You smile. And you say nothing.
+N|Because you can't remember what a dream feels like.~0.5
+N|You've gained four months a year. And you have never felt so alone.~1.2
+## ch08 World
+N|And that's when someone has an idea. A terrible idea.
+N|A businessman knocks on your door. He has very white teeth, and a very shiny suit.
+N|Kid, he says, people would pay anything for what you've got.
+N|He takes one drop of your blood. And six months later... it's everywhere.
+N|Zero Sleep! One pill, and you're free! Forever!~0.3
+N|On the first day, a million people take it. By the end of the month... a billion.
+N|And at first, it's amazing.
+N|There are concerts at four in the morning. There are soccer games at five.
+N|The library is open all night. And people actually go.~0.3
+N|But then, the bosses do some math, too.
+N|If you don't need to sleep... then you can work.
+N|Eight hours a day becomes twelve. Twelve becomes sixteen. Sixteen becomes: wait, why did you go home?
+N|School ends at eleven p.m. Then there's night school. Then there's morning school. It's the same school.
+N|The mattress stores close. The pajama factory closes. Hotels are now just very expensive chairs.
+N|Nobody reads bedtime stories anymore. Because there is no bedtime.~0.5
+N|The cities never turn off their lights. And one by one... the stars disappear.~0.6
+N|And since nobody sleeps, everybody starts to forget.
+N|Pilots forget where they're going.
+N|Chefs forget what they're cooking.
+N|Surgeons... okay, let's not talk about the surgeons.~0.3
+N|People get angry. They fight over parking spots. They fight over sandwiches. They fight over nothing.
+N|Eight billion people, wide awake. And nobody is really there.~1.2
+## ch09 Dreams leak
+N|And then comes night four thousand.
+N|You're walking home, when you see a fish.
+N|A big one. Swimming between the buildings.
+N|You rub your eyes. The fish waves at you.~0.5
+N|Because here's the thing about dreams. You can't just delete them.
+N|Four thousand nights of dreams have been waiting behind a door. And tonight... the door breaks.~2.0
+N|The street bends like a noodle. The clocks run backwards.
+N|Your old math teacher rides past you on a giant chicken. She reminds you that there's a test tomorrow.
+N|Your dog turns around, and speaks perfect English. He says: dude... go to sleep.~0.5
+N|You run. But in a dream, you never run fast enough.
+N|You fall. And you keep falling. Past your birthdays. Past your summers. Past everything you forgot.~1.4
+N|And at the very bottom, there's a kid. It's you. Eleven years ago.
+N|He looks at you, and he asks: did we have fun, at least?~0.7
+N|And you don't know what to say.~0.8
+N|You can't tell what's real anymore. And neither can anyone else.
+N|So you do the one thing you haven't tried in eleven years.
+N|You ask for help.~1.0
+## ch10 The bill
+N|You climb up to the highest roof in the city.
+N|And she's still there. Smaller than you remember. Nobody looks at the moon anymore.
+M|Wow. You look terrible.
+N|I want to sleep, you say. Please. I want to give it back.
+N|The moon pulls out a very, very, very long piece of paper.
+M|Four thousand nights. Eight hours each. That's thirty-two thousand hours of sleep.
+M|If you pay it all at once... you will sleep for three years and eight months.~0.5
+N|Three birthdays. Three summers. You would miss everything.
+N|You look down at the city. At all those lights. At all those empty faces.
+N|What about them? you ask.
+M|If you pay... they sleep too. One good night. On the house.~0.4
+N|You think about it for one second. One single second.
+N|And you sign.~0.8
+N|And then, it comes back. That feeling. You had forgotten it even existed.
+N|Your arms get heavy. Your head gets heavy. And you do something you haven't done in eleven years.
+N|You yawn.~2.6
+N|And the yawn spreads. To the street. To the city. To the entire planet.~1.8
+N|One by one, the lights go out.~1.8
+N|And one by one... the stars come back.~2.0
+N|You put your head on your pillow. Your dog jumps on your feet.
+N|And finally... finally... you close your eyes.~1.6
+N|And you dream.~6.0
+## ch11 Ending
+N|Three years and eight months later...~0.4
+N|No, wait.~0.8
+N|Seven fifty-nine in the morning.
+N|You open one eye. Same room. Same poster. Same alarm clock.
+N|You're fifteen. There's drool on your pillow. And it was all... just a dream.
+N|The bus leaves in one minute.
+N|You look at the clock. You look at the window.
+N|And up in the blue morning sky, the moon is still there. And she winks at you.~0.8
+N|So you do the smartest thing you've ever done in your life.
+N|You turn off the alarm. And you say the five most beautiful words in the world.
+N|Just five more minutes, please.~2.2
+N|Now tell me in the comments: how many hours did you sleep last night?
+N|And if you're watching this in bed, at three in the morning...
+N|Put. The phone. Down.~0.4
+M|I'm watching you.~3.5

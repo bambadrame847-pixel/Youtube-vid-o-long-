@@ -4,8 +4,11 @@
 <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
 <script type="module">
 await Promise.all([document.fonts.load('800 40px "Baloo 2"'),document.fonts.load('400 40px "Patrick Hand"')]);
-const D=await import('/decors/modeles.js'); const {GLTFExporter}=await import('three/addons/exporters/GLTFExporter.js'); const THREE=await import('three');
+const D=await import('/decors/modeles.js'), D2=await import('/decors/modeles2.js'); const {GLTFExporter}=await import('three/addons/exporters/GLTFExporter.js'); const THREE=await import('three');
 const nettoie=(o)=>{const z=[];o.traverse(m=>{if(m.isLight||m.material?.userData?.outline||m.material?.side===THREE.BackSide)z.push(m)});z.forEach(m=>m.removeFromParent());return o};
-window.glb=async n=>{let o;if(n==='rue')o=D.street();if(n==='chambre'){o=D.bedroom();o.blanket.removeFromParent();o.clock.removeFromParent()}if(n==='classe_tableau')o=D.classroom(false);if(n==='classe_fond')o=D.classroom(true);if(n==='sdb')o=D.bathroom();if(n==='bus')o=D.bus();if(o.clouds)o.clouds.removeFromParent();o.background=null;nettoie(o);
+const N={rue:()=>D.street(),rue_nuit:()=>D.street(false,true),chambre:()=>{const o=D.bedroom();o.blanket.removeFromParent();o.clock.removeFromParent();return o},classe_tableau:()=>D.classroom(false),classe_quiz:()=>D.classroom(false,'POP QUIZ!','sin² + cos² = ?'),classe_fond_nuit:()=>D.classroom(true,'','',true),classe_fond:()=>D.classroom(true),sdb:()=>D.bathroom(),bus:()=>D.bus(),bus_en:()=>D.bus('SCHOOL BUS'),
+ville_nuit:()=>D2.ville('nuit'),ville_zero:()=>D2.ville('zero'),ville_eteinte:()=>D2.ville('eteinte'),cerveau:()=>D2.cerveau(false),cerveau_bazar:()=>D2.cerveau(true),cinema:()=>D2.cinema(false),cinema_ecran:()=>D2.cinema(true)};
+for(const k of ['chambre2','facade','affiche','toit','cuisine','salon','boulangerie','musee','plateau','coulisses','labo','bureau','commerces','biblio','cockpit','reve','couloir','usine','gymnase','stade','concert','busInt','voiture'])N[k]=()=>D2[k]();
+window.noms=Object.keys(N);window.glb=async n=>{let o=N[n]();if(o.clouds)o.clouds.removeFromParent();o.background=null;nettoie(o);
 const b=new Uint8Array(await new GLTFExporter().parseAsync(o,{binary:true,maxTextureSize:2048}));let s='';for(let i=0;i<b.length;i+=32768)s+=String.fromCharCode(...b.subarray(i,i+32768));return btoa(s)};window.ready=1;
 </script>

@@ -1,0 +1,63 @@
+{
+  "task": "youtube_thumbnail",
+  "video_title": "What If You Never Slept Again?",
+  "format": {
+    "aspect_ratio": "16:9",
+    "resolution": "1920x1080",
+    "quality": "ultra sharp, high detail"
+  },
+  "reference_image": "Use the attached character sheet as the ONLY reference for the main character. Keep the exact same head, glasses, jacket, pants and shoes.",
+  "style": {
+    "look": "2D cartoon character with thick dark ink outline and flat cel shading, placed in a softly lit 3D rendered cartoon background (Pixar-like lighting, rounded shapes)",
+    "outline": "bold clean dark navy outline (#1a1428) around the character",
+    "mood": "funny, dramatic, instantly readable on a small phone screen",
+    "avoid_look": "not a 3D character, not realistic, not anime"
+  },
+  "main_character": {
+    "head": "big perfectly round smooth white head, no hair, no ears, no nose",
+    "glasses": "thin dark grey rectangular glasses with lightly tinted lenses",
+    "eyes": "huge wide-open exhausted eyes with tiny black pupils, small red veins, heavy purple dark circles under the glasses, eyelids held open with two small strips of yellow tape",
+    "eyebrows": "thick black eyebrows raised in panic",
+    "mouth": "wobbly nervous grin with clenched teeth",
+    "outfit": "red bomber jacket with black shoulder panels, white zipper, black ribbed cuffs, dark grey cargo pants, red and white high-top sneakers",
+    "hands": "white cartoon hands, one hand gripping a giant steaming coffee mug, the other hand pulling his cheek down",
+    "pose": "sitting upright in bed, chest-up close shot, leaning toward the camera",
+    "size_and_position": "fills 75% of the image height and about 50% of the width, placed on the right side, face fully visible"
+  },
+  "background": {
+    "scene": "messy cartoon bedroom at night, blue moonlight on the left, warm orange lamp light behind the character",
+    "elements": [
+      "big window on the left with a giant full moon that has a mischievous smiling face looking at him",
+      "red digital alarm clock on the nightstand showing 03:17 in glowing red digits",
+      "wall behind him covered with hundreds of white tally marks counting the nights",
+      "pile of empty coffee cups at the bottom"
+    ],
+    "depth_of_field": "background slightly blurred so the character pops out"
+  },
+  "text_on_image": {
+    "content": "NIGHT 4,000",
+    "language": "English, spell it exactly as written",
+    "position": "upper left, two lines: 'NIGHT' small on top, '4,000' gigantic below",
+    "font": "extra bold rounded sans-serif, slightly tilted (-5 degrees)",
+    "color": "'NIGHT' in white, '4,000' in bright yellow (#FFD23E)",
+    "effects": "thick dark navy outline and small drop shadow",
+    "max_height": "35% of the image"
+  },
+  "lighting": {
+    "key_light": "cold blue moonlight from the left",
+    "rim_light": "warm orange rim light around the character",
+    "contrast": "very high contrast between character and background"
+  },
+  "color_palette": [
+    "#C9202A red jacket",
+    "#FFD23E yellow text",
+    "#1B2A6B night blue",
+    "#FF9D55 warm orange",
+    "#FFFFFF white head"
+  ],
+  "composition": {
+    "rule": "one clear focal point: the character's huge eyes",
+    "empty_zone": "keep the bottom right corner free of important details (YouTube duration label)"
+  },
+  "negative_prompt": "extra fingers, extra characters, hair on the main character, nose, realistic skin, blurry face, wrong spelling, extra text, watermark, logo, signature, low contrast, cluttered composition, cropped head"
+}

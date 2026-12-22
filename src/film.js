@@ -6,7 +6,7 @@ export class Film {
   async charge() {
     this.vues = await (await fetch('/decors/vues.json')).json(); this.cams = {}; for (const n in this.vues) this.cams[n] = new Cam(this.vues[n]);
     await Promise.all((this.M.IMAGES || []).map(async n => { const i = new Image(); i.src = `/assets/decors/${n}.webp`; try { await i.decode(); this.img[n] = i; } catch { console.warn('décor manquant : ' + n); this.img[n] = cv(192, 108); } }));
-    this.nuages = this.fabNuages(); this.shots = this.M.plans(this);
+    this.nuages = this.fabNuages(); this.lru = []; this.shots = this.M.plans(this);
     const v = this.vig = cv(this.w, this.h), c = v.getContext('2d'), g = c.createRadialGradient(this.w / 2, this.h * .48, this.h * .55, this.w / 2, this.h / 2, this.h * 1.1); g.addColorStop(0, 'rgba(20,8,50,0)'); g.addColorStop(1, 'rgba(20,8,50,.5)'); c.fillStyle = g; c.fillRect(0, 0, this.w, this.h);
   }
   fabNuages() { const c = cv(2600, 520), x = c.getContext('2d'), r = rng(6); for (let i = 0; i < 9; i++) { const X = 130 + i * 290, Y = 110 + r() * 260, k = .6 + r() * .9; for (const [f, dy] of [['#dbeafc', 10], ['#ffffff', 0]]) { x.fillStyle = f; for (let j = 0; j < 6; j++) { x.beginPath(); x.ellipse(X + (j - 2.5) * 44 * k, Y + dy - (2.4 - Math.abs(j - 2.5)) * 15 * k, 46 * k, 33 * k, 0, 0, 7); x.fill(); } x.fillRect(X - 125 * k, Y + dy, 250 * k, 26 * k); } } return c; }
@@ -14,7 +14,7 @@ export class Film {
   vue(n, c = {}) { this.vn = n; this.cam = this.cams[n]; this.c = { x: .5, y: .5, z: 1, r: 0, ...c }; }
   tf(x, par = 1) { const { k, c } = this; const z = lerp(1, c.z, par), px = lerp(.5, c.x, par), py = lerp(.5, c.y, par); x.setTransform(k, 0, 0, k, 0, 0); x.translate(960, 540); x.rotate(c.r); x.scale(z, z); x.translate(-px * 1920, -py * 1080); }
   ciel(x, a, b, t = 0, nu = 1) { this.tf(x); const g = x.createLinearGradient(0, -100, 0, 760); g.addColorStop(0, a); g.addColorStop(1, b); x.fillStyle = g; x.fillRect(-960, -540, 3840, 2160); if (nu) { x.globalAlpha = nu; x.drawImage(this.nuages, -300 - t * 6, -60, 2600, 520); x.globalAlpha = 1; } }
-  decor(x, n = this.vn, o = {}) { this.tf(x, o.par || 1); const f = (o.flou || 0) * this.k; if (f > .3) x.filter = `blur(${f}px)`; const m = o.flou ? 14 : 0; x.drawImage(this.img[n], -m + (o.dx || 0), -m, 1920 + 2 * m, 1080 + 2 * m); x.filter = 'none'; }
+  decor(x, n = this.vn, o = {}) { this.tf(x, o.par || 1); const f = (o.flou || 0) * this.k; if (f > .3) x.filter = `blur(${f}px)`; const m = o.flou ? 14 : 0; x.drawImage(this.im(n), -m + (o.dx || 0), -m, 1920 + 2 * m, 1080 + 2 * m); x.filter = 'none'; }
   /** couche soumise au gel du temps ; g : {r rayon px écran, cx, cy} ou true (tout gelé) */
   couche(fn, g) {
     const a = this.A.getContext('2d'); a.setTransform(1, 0, 0, 1, 0, 0); a.clearRect(0, 0, this.w, this.h); fn(a); a.setTransform(1, 0, 0, 1, 0, 0); const x = this.x; x.setTransform(1, 0, 0, 1, 0, 0);
@@ -41,5 +41,11 @@ export class Film {
     for (let k = 0; k < n; k++) { const T = t + k / n * (.55 / 24); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.fillStyle = '#0d0a24'; x.fillRect(0, 0, this.w, this.h); this.t = T; s.f(x, T, clamp((T - s.t) / (fin - s.t)), T - s.t); if (n > 1) { const a = this.ac.getContext('2d'); a.globalAlpha = 1 / (k + 1); x.setTransform(1, 0, 0, 1, 0, 0); a.drawImage(this.out, 0, 0); } }
     x.setTransform(1, 0, 0, 1, 0, 0); if (n > 1) x.drawImage(this.ac, 0, 0); if (!s.brut) x.drawImage(this.vig, 0, 0); x.setTransform(this.k, 0, 0, this.k, 0, 0); s.o?.(x, t, t - s.t); x.setTransform(1, 0, 0, 1, 0, 0);
   }
-  jpeg(t) { this.draw(t); return this.out.toDataURL('image/jpeg', .95).slice(23); }
+  im(n) { const i = this.img[n]; if (!i) throw { manque: n }; return i; }
+  /** chargement à la demande des images du plan (épisodes longs) : 14 en mémoire au plus */
+  async pret(t, plus) { const { shots } = this; let i = shots.length - 1; while (i > 0 && t < shots[i].t - 1e-4) i--; for (const n of plus || shots[i].im || []) { if (this.img[n]) { const j = this.lru.indexOf(n); if (j >= 0) { this.lru.splice(j, 1); this.lru.push(n); } continue; } const m = new Image(); m.src = `/assets/decors/${n}.webp`; try { await m.decode(); this.img[n] = m; } catch { console.warn('décor manquant : ' + n); this.img[n] = cv(192, 108); } this.lru.push(n); while (this.lru.length > 14) delete this.img[this.lru.shift()]; } }
+  /** dessine en chargeant au besoin les décors manquants */
+  async rend(t) { await this.pret(t); for (let i = 0; i < 8; i++) try { this.x.filter = 'none'; this.x.globalAlpha = 1; return this.draw(t); } catch (e) { if (!e.manque) throw e; await this.pret(t, [e.manque]); this.out.width = this.w; this.P.width = this.w; } }
+  async jpeg(t) { await this.rend(t); return this.image(); }
+  image() { return this.out.toDataURL('image/jpeg', .95).slice(23); }
 }
