@@ -1,0 +1,5 @@
+- Crâne : "Skull", Vladimir Petkovic, Khronos glTF Sample Assets (CC0)
+- Emojis animés : Noto Emoji Animation, Google (CC BY 4.0)
+- Polices : League Gothic, Anton, Great Vibes, Syne, Fredoka, Unbounded (SIL OFL)
+- Voix : Fish Audio, voix publique "motivation stable"
+- Autres éléments 3D, animation et bruitages : créés pour cette vidéo (scripts dans src/)

@@ -1,0 +1,86 @@
+<!DOCTYPE html><meta charset=utf8><style>
+@font-face{font-family:LG;src:url(LeagueGothic.ttf);font-stretch:75% 100%}@font-face{font-family:An;src:url(Anton-Regular.ttf)}
+@font-face{font-family:GV;src:url(GreatVibes-Regular.ttf)}@font-face{font-family:Sy;src:url(Syne.ttf);font-weight:400 800}
+@font-face{font-family:Fr;src:url(Fredoka.ttf);font-weight:300 700}@font-face{font-family:Un;src:url(Unbounded.ttf);font-weight:200 900}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;background:#000}
+.s{position:absolute;inset:0;overflow:hidden;display:none}.s>*,.a{position:absolute}
+.bg{inset:0;width:1080px;height:1920px}.t{white-space:nowrap;line-height:1;transform-origin:50% 50%}
+.gold{background:linear-gradient(#3a2c10 12%,#8a6a1e 48%,#f0bf45 92%);-webkit-background-clip:text;color:transparent}
+.pink{background:linear-gradient(#ffd9cf 10%,#f2604f 55%,#b3121d 95%);-webkit-background-clip:text;color:transparent}
+#grain{position:absolute;inset:0;mix-blend-mode:overlay;opacity:.12;pointer-events:none}
+.pap{width:470px;height:690px;background:linear-gradient(160deg,#fff,#ece9e6);box-shadow:0 30px 50px #000b;text-align:center;font:700 76px Fr;color:#0b0b0b}
+</style><body>
+<div class=s id=s1><img class=bg src=plaster.png><div class="t gold" id=imp data-w=1000 style="font:300px LG">IMPRESSIONNE</div>
+<div class=t id=tal style="font:700 84px Sy;color:#8d1220">Le talent</div>
+<img id=sk src=skull.png style="width:1010px"><img id=c1 src=coin.png><img id=c2 src=coin.png><img id=c3 src=coin.png><img id=ch src=chain.png style="width:1500px"></div>
+<div class=s id=s2><svg class=bg id=dam viewBox="0 0 1080 1920"></svg><div class=a id=ln style="left:34px;width:3px;background:#ffffff70"></div>
+<div class="t pink" id=gag data-w=970 style="font:400px An">GAGNE</div><div class=t id=dis style="font:170px GV;color:#fff">La discipline</div>
+<img id=be src=bear.png style="width:1080px"><div class=bg style="background:linear-gradient(transparent 72%,#120003 100%)"></div></div>
+<div class=s id=s3><img class=bg src=dark.png><svg class=bg id=grid></svg><div id=cam style="inset:0"><svg id=rope class=a width=3200 height=700 style="left:-300px;top:0"><path d="M0 330 Q800 520 1600 430 T3200 330" stroke="#ddd" stroke-width=5 fill=none /></svg></div>
+<div class=bg style="background:radial-gradient(ellipse 760px 980px at 50% 40%,transparent 45%,#000d 100%)"></div></div>
+<div class=s id=s4><img class=bg src=paper.png><svg class=bg id=lines viewBox="0 0 1080 1920" fill=none stroke=#111 stroke-width=2.5></svg>
+<div class="t gold" id=d3 data-w=980 style="font:400px LG">LE DÉCLIC</div><div class="t gold" id=d2 data-w=980 style="font:400px LG">LE DÉCLIC</div><div class="t gold" id=d1 data-w=980 style="font:400px LG">LE DÉCLIC</div>
+<div class=t id=lp style="font:700 46px Un">LA PLUPART <span id=ab>ABANDONNENT</span></div><div class="t gold" id=ja style="font:150px LG">juste avant</div>
+<img id=ho src=hour.png style="width:850px"></div>
+<div class=s id=s5><img class=bg src=plaster.png><div class=bg id=beam style="background:linear-gradient(115deg,#fff6 0 35%,transparent 60%,#0003)"></div>
+<img id=ki src=king.png><div class=t id=toi style="font:800 110px Sy;color:#0c0c0c">Toi,</div><div class="t gold" id=co data-w=980 style="font:300px LG">CONTINUE</div>
+<div class=a id=fl style="left:0;right:0;bottom:0;height:300px;background:linear-gradient(#cfc8bd,#eee9e1);box-shadow:0 -3px 14px #0002"></div>
+<div class=a id=ps style="width:640px;height:90px;border-radius:50%;background:#1a1006"></div><img id=pa src=pawn.png></div>
+<img id=grain src=grain.png>
+<script>
+const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=(t,a,d)=>{const x=cl((t-a)/d);return x>=1?1:1-Math.pow(2,-9*x)},io=(t,a,d)=>{const x=cl((t-a)/d);return x<.5?4*x**3:1-(-2*x+2)**3/2},bk=(t,a,d)=>{const x=cl((t-a)/d)-1;return 1+2.4*x**3+1.4*x*x};
+const mix=(a,b,k)=>a+(b-a)*k;
+// place: centre x,y ; blur ; opacity ; extra filter
+function P(e,x,y,{s=1,sx=1,sy=1,r=0,b=0,o=1,f='',sk=0}={}){e=typeof e=='string'?$(e):e;e.style.left='0';e.style.top='0';const w=e.offsetWidth,h=e.offsetHeight;
+ e.style.transform=`translate(${x-w/2}px,${y-h/2}px) rotate(${r}deg) skewX(${sk}deg) scale(${s*sx*(e._k||1)},${s*sy})`;e.style.filter=(f+(b>.3?` blur(${b}px)`:''))||'none';e.style.opacity=o}
+// damask + grid + lines
+let h='<defs><radialGradient id=g cx=.75 cy=.35 r=.9><stop offset=0 stop-color="#8c0d1c"/><stop offset=.5 stop-color="#3d040c"/><stop offset=1 stop-color="#0c0103"/></radialGradient></defs><rect width=1080 height=1920 fill="url(#g)"/><g id=dg fill=none stroke="#ff4a4a" stroke-opacity=.13 stroke-width=26>';
+for(let j=-1;j<6;j++)for(let i=-1;i<4;i++){const x=i*380+(j%2?190:0),y=j*400;h+=`<path d="M${x} ${y} C${x+190} ${y+60} ${x+170} ${y+230} ${x+20} ${y+210} S${x-60} ${y+70} ${x+60} ${y+100} M${x} ${y} C${x-190} ${y+60} ${x-170} ${y+230} ${x-20} ${y+210}M${x} ${y+230} L${x+36} ${y+290} L${x} ${y+350} L${x-36} ${y+290}Z"/>`}
+$('dam').innerHTML=h+'</g>';h='';for(let i=1;i<7;i++)h+=`<path d="M${i*170} 0V1920" stroke="#ffffff16" stroke-width=2 />`;for(let i=1;i<12;i++)h+=`<path d="M0 ${i*170}H1080" stroke="#ffffff16" stroke-width=2 />`;$('grid').innerHTML=h;
+$('lines').innerHTML=['M250 -20Q360 420 640 1000T1100 1580','M-20 760Q500 940 1100 930','M-20 1420Q560 1180 1100 600'].map(d=>`<path pathLength=1 stroke-dasharray=1 d="${d}"/>`).join('');
+const L=[['1f971','Se lever.',3.72,-300,8,300,700],['1f624','Travailler.',4.68,0,0,0,0],['1f635_200d_1f4ab','Recommencer.',5.64,0,-9,0,0]];
+const ropeY=x=>{x+=300;const q=(a,b,c,t)=>(1-t)**2*a+2*t*(1-t)*b+t*t*c;return x<1600?q(330,520,430,x/1600):q(430,340,330,(x-1600)/1600)};
+L.forEach((l,i)=>{const d=document.createElement('div');d.className='a pap';d.id='p'+i;d.innerHTML=`<img class=a id=e${i} src="e_${l[0]}_0.png" style="left:85px;top:120px;width:300px"><div class=a id=w${i} style="left:0;right:0;top:${455}px;font-size:${i==2?64:88}px">${l[1]}</div>`;$('cam').append(d);
+ const p=new Image;p.src='pin.png';p.className='a';p.id='q'+i;p.style.width='150px';$('cam').append(p)});
+const em={};L.forEach(l=>{em[l[0]]=[...Array(48)].map((_,i)=>{const m=new Image;m.src=`e_${l[0]}_${i}.png`;return m})});
+const DS='drop-shadow(-34px 26px 22px #0006)';
+window.ready=(async()=>{await document.fonts.load('20px LG');for(const f of['An','GV','Sy','Fr','Un'])await document.fonts.load('700 20px '+f);await Promise.all([...document.images,...Object.values(em).flat()].map(i=>i.decode()));
+ document.querySelectorAll('.s').forEach(s=>s.style.display='block');document.querySelectorAll('[data-w]').forEach(e=>e._k=e.dataset.w/e.offsetWidth)})();
+const C=[0,1.98,3.60,7.06,9.86];
+window.render=t=>{let n=C.filter(c=>t>=c).length-1;for(let i=0;i<5;i++)$('s'+(i+1)).style.display=i==n?'block':'none';
+ $('grain').style.transform=`scale(1.3) translate(${(t*977%60)-30}px,${(t*1511%60)-30}px)`;
+ const u=t-C[n];
+ if(n==0){const k=eo(t,.02,.85),z=1+.035*t;
+  P('sk',540,mix(2300,1130,k),{s:z,r:mix(14,-3,k)+Math.sin(t)*1,b:(1-k)*10,f:DS});
+  P('tal',540,225,{s:mix(.7,1,bk(t,.14,.35)),o:eo(t,.14,.2),b:(1-eo(t,.14,.35))*16});
+  const a=eo(t,.68,.4);P('imp',540,mix(640,470,a),{sy:1.35,b:(1-a)*30,o:cl(a*1.6)});
+  const c=eo(t,0,.9);P('c1',mix(-150,80,c),110+t*22,{s:1.05,r:-20+t*16,b:11,f:'brightness(1.9)'});P('c2',mix(1250,1010,c),90+t*34,{s:.85,r:30-t*20,b:15,f:'brightness(1.9)'});P('c3',mix(1300,1030,c),1290+t*30,{s:.55,r:60+t*30,b:6,f:'brightness(1.9)'});
+  P('ch',540-t*28,mix(2150,1745,c),{b:9,r:-4});
+ }
+ if(n==1){const k=eo(u,0,.6);$('dg').setAttribute('transform',`translate(${-u*20} ${-u*30})`);
+  P('be',540,mix(2300,1380,k),{s:1.07+.03*u,b:(1-k)*12,f:'drop-shadow(-30px 20px 40px #000a)'});
+  P('dis',500,240,{o:eo(u,.0,.3),b:(1-eo(u,.03,.4))*18,r:-4,s:mix(1.25,1,eo(u,.03,.4))});
+  const a=eo(t,2.70,.4);P('gag',540,mix(680,520,a),{sy:1.08,b:(1-a)*34,o:cl(a*1.6)});$('ln').style.top='240px';$('ln').style.height=1500*eo(u,.05,.8)+'px';
+ }
+ if(n==2){const X=[540,1160,1780],m1=io(t,4.36,.42),m2=io(t,5.32,.42),cx=mix(mix(540,1160,m1),1780,m2),zoom=1.5+.03*u;
+  $('cam').style.transformOrigin='540px 700px';$('cam').style.transform=`scale(${zoom}) translate(${540-cx}px,${90}px)`;const v=(Math.sin(m1*Math.PI)+Math.sin(m2*Math.PI))*5;$('cam').style.filter=v>.3?`blur(${v}px)`:'none';
+  $('grid').style.transform=`translateX(${-(cx-540)*.12}px)`;
+  L.forEach((l,i)=>{const y=ropeY(X[i]),sw=l[4]+Math.sin(t*2.6+i*2)*1.6+(m1>0&&m1<1||m2>0&&m2<1?Math.sin(t*14)*1.5:0),p=$('p'+i);p.style.left=X[i]-235+'px';p.style.top=y-20+'px';p.style.transformOrigin='235px 0';p.style.transform=`rotate(${sw}deg)`;
+   const q=$('q'+i);q.style.left=X[i]-75+'px';q.style.top=y-255+'px';q.style.transformOrigin='75px 255px';q.style.transform=`rotate(${sw+2}deg)`;q.style.filter='drop-shadow(-8px 10px 8px #0008)';
+   const e=$('e'+i),b=bk(t,l[2]-.08,.3);e.style.transform=`scale(${t<l[2]-.08?0:Math.max(0,b)})`;const g=em[l[0]][Math.floor(Math.max(0,t-l[2])*20)%48];if(e.src!=g.src)e.src=g.src;
+   const w=$('w'+i),a=eo(t,l[2]+.02,.35);w.style.opacity=a;w.style.filter=a<.98?`blur(${(1-a)*20}px)`:'none';w.style.transform=`translateX(${(1-a)*-70}px)`});
+ }
+ if(n==3){[...$('lines').children].forEach((p,i)=>p.style.strokeDashoffset=1-io(u,.05+i*.08,.8));
+  const k=eo(u,.02,.7);P('ho',mix(1700,600,k),1230,{r:mix(70,9,k)+u*1.6,b:(1-k)*16,f:DS,s:.86+.02*u});
+  P('lp',540,150,{o:eo(u,.02,.2)});$('ab').style.opacity=eo(t,7.62,.15);
+  const j=eo(t,8.12,.35);P('ja',540,mix(330,285,j),{o:j,b:(1-j)*16});
+  const a=eo(t,8.62,.5),A=[600,1130,1660];['d1','d2','d3'].forEach((e,i)=>{const q=eo(t,8.62+i*.09,.6);P(e,540,mix(2300,A[i],q),{b:(1-q)*30,o:[1,.5,.22][i]*cl(q*2),sy:1.12})});
+ }
+ if(n==4){const k=eo(u,0,.7);P('pa',540,mix(2200,1390,k),{s:.92,b:(1-k)*12});P('ps',590,1790,{o:.55*k,b:16});
+  P('toi',540,200,{o:eo(u,.02,.2),b:(1-eo(u,.02,.35))*18,s:mix(1.4,1,eo(u,.02,.35))});
+  const a=eo(t,10.68,.45);P('co',540,mix(620,450,a),{b:(1-a)*30,o:cl(a*1.6),sy:1.3});
+  const g=eo(t,10.60,1.1);P('ki',790,mix(1750,1150,g),{s:mix(.75,1.12,g),sx:1,o:.42*cl(g*1.3),b:7,sk:-7});
+ }
+}
+</script>
