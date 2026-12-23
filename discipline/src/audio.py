@@ -24,7 +24,17 @@ for c in(4.36,5.32): add(whoosh(.36,500,5000),c,.13)
 for i,c in enumerate((3.70,4.62,5.58)): add(pop(600+i*120),c,.22)
 for i in range(6): add(tick(),7.3+i*.25,.20,(-.4,.4)[i%2])
 rs=whoosh(.75,200,7000)*np.linspace(0,1,int(.75*SR))**2; add(rs,7.88,.22); add(rs,9.98,.15)
-t=np.arange(n)/SR; pad=sum(np.sin(2*np.pi*f*t+k)*a for k,(f,a) in enumerate(((55,.5),(82.4,.3),(110,.25),(130.8,.16),(164.8,.12))))*(.8+.2*np.sin(2*np.pi*.25*t)); pad*=np.clip(t/.6,0,1)*np.clip((D-t)/.6,0,1); mix+=pad[:,None]*.05
+# musique de fond : MUSIC_DB = niveau par rapport a la voix, DUCK_DB = baisse en plus quand la voix parle
+MUSIC_DB,DUCK_DB,DELAY=-13,-4,.2
+sm=lambda x,ms:np.convolve(x,np.hanning(int(ms*SR/1000))/np.hanning(int(ms*SR/1000)).sum(),'same')
+rms=lambda x:np.sqrt((x**2).mean())
+_,mu=wavfile.read('music.wav'); mu=mu.astype(float)/32768
+bed=np.zeros((n,2)); k=int(DELAY*SR); bed[k:]=mu[:n-k]
+vt=np.zeros(n); vv=vo[:n-int(OFF*SR)]; vt[int(OFF*SR):int(OFF*SR)+len(vv)]=vv
+talk=np.clip(sm((abs(vt)>.03).astype(float),350)*3,0,1); tt=np.arange(n)/SR
+bed*=rms(vt[talk>.5])/rms(bed)*10**(MUSIC_DB/20); bed*=(10**(DUCK_DB*talk/20)*np.clip((D-.1-tt)/.9,0,1))[:,None]
+mix+=bed
+m=talk>.9; print('musique sous la voix: %.1f dB ; dans les pauses: %.1f dB'%(20*np.log10(rms(bed[m])/rms(vt[m])),20*np.log10(rms(bed[talk<.3])/rms(vt[m]))))
 add(vo,OFF,1)
 mix=np.tanh(mix*1.05); mix[-3000:]*=np.linspace(1,0,3000)[:,None]
 wavfile.write('mix.wav',SR,(mix/abs(mix).max()*.93*32767).astype('i2'))

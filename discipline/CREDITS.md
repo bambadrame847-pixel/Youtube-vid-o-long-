@@ -3,3 +3,4 @@
 - Polices : League Gothic, Anton, Great Vibes, Syne, Fredoka, Unbounded (SIL OFL)
 - Voix : Fish Audio, voix publique "motivation stable"
 - Autres éléments 3D, animation et bruitages : créés pour cette vidéo (scripts dans src/)
+- Musique : "alone" (Free sad type beat), via TikTok @jh.songss. Droits à vérifier avant publication. Le fichier source (music.wav, lu par src/audio.py) n'est pas dans ce dépôt, qui est public.
