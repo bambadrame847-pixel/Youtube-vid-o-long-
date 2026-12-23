@@ -25,7 +25,7 @@ for i,c in enumerate((3.70,4.62,5.58)): add(pop(600+i*120),c,.22)
 for i in range(6): add(tick(),7.3+i*.25,.20,(-.4,.4)[i%2])
 rs=whoosh(.75,200,7000)*np.linspace(0,1,int(.75*SR))**2; add(rs,7.88,.22); add(rs,9.98,.15)
 # musique de fond : MUSIC_DB = niveau par rapport a la voix, DUCK_DB = baisse en plus quand la voix parle
-MUSIC_DB,DUCK_DB,DELAY=-13,-4,.2
+MUSIC_DB,DUCK_DB,DELAY=-6,-3,.2
 sm=lambda x,ms:np.convolve(x,np.hanning(int(ms*SR/1000))/np.hanning(int(ms*SR/1000)).sum(),'same')
 rms=lambda x:np.sqrt((x**2).mean())
 _,mu=wavfile.read('music.wav'); mu=mu.astype(float)/32768
