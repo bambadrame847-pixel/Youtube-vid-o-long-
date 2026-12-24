@@ -15,9 +15,11 @@ Object.assign(CAST, {
   d: V('#6f4630','#5c3825','#17131a','#c2536a','#97394f','#e9d9ba','buns',{skirt:true}),
   e: V('#e9b893','#d39d77','#e0b45a','#8d6bb0','#6c4d8e','#3b3558','short'),
   f: V('#b97c52','#a26841','#2a1c1c','#3f9c98','#2b7a77','#e9d9ba','bob',{skirt:true}),
+  bride: V('#c98a5b','#b47546','#fff7ea','#fff7ea','#e6d9c6','#f3e6cd','bob',{skirt:true}),
+  groom: V('#f0c6a4','#dba67f','#4a2c22','#2f3350','#22253c','#22253c','short'),
   baby: V('#edbd98','#d9a27b','#6b4030','#f3e6cd','#d9c49d','#f3e6cd','tuft',{skirt:true}),
 });
-const POSE = { la:[14,8], ra:[-14,-8], ll:[5,0], rl:[-5,0], lean:0, head:0, eyes:'open', look:[0,0], mouth:'flat', brow:0, pct:100, feet:0, turn:0 };
+const POSE = { la:[14,8], ra:[-14,-8], ll:[5,0], rl:[-5,0], lean:0, head:0, eyes:'open', look:[0,0], mouth:'flat', brow:0, pct:100, feet:0, turn:0, leg:1, back:false };
 
 export function perso(spec, pose = {}, emit = false, res = 1) {
   const s = typeof spec === 'string' ? CAST[spec] : spec, p = { ...POSE, ...pose };
@@ -32,7 +34,7 @@ export function perso(spec, pose = {}, emit = false, res = 1) {
   const shoe = dir => (x, y, a) => `<g transform="translate(${x} ${y}) rotate(${-a})"><path d="M${-24 * dir} -6V34H${52 * dir}Q${50 * dir} 6 ${20 * dir} -6Z" fill="${c(s.shoe)}"/></g>`;
   const bc = batColor(p.pct), lv = Math.max(p.pct > 0 ? 9 : 0, 84 * p.pct / 100);
   const glow = p.pct > 0;
-  const label = p.pct > 0 && p.pct < 1 ? '½' : Math.round(p.pct);
+  const label = p.pct > 0 && p.pct < 1 ? (p.pct < .3 ? '0' : '½') : Math.round(p.pct);
   const battery = `<g transform="translate(300 492)">
     <rect x="-17" y="-66" width="34" height="16" rx="5" fill="${glow ? bc : c('#77777d')}"/>
     <rect x="-46" y="-53" width="92" height="106" rx="16" fill="${emit ? (glow ? bc : '#000') : (glow ? bc : '#77777d')}"/>
@@ -72,11 +74,11 @@ export function perso(spec, pose = {}, emit = false, res = 1) {
     <path d="M200 210Q204 124 300 124Q396 124 400 210L394 296Q380 368 300 372Q220 368 206 296Z" fill="${c(s.skin)}"/>
     <g transform="translate(${p.turn} 0)"><g fill="${c('#e2574c')}" opacity=".28"><circle cx="230" cy="298" r="22"/><circle cx="370" cy="298" r="22"/></g>
     ${eye(256)}${eye(344)}${brow(256, -1)}${brow(344, 1)}<path d="M300 254L318 292H290Z" fill="${c(s.skin2)}"/>${s.hairStyle === 'old' ? '' : mouth}</g>`;
-  const head = `<g transform="rotate(${p.head} 300 370)">${back ? G(back) : ''}${G(face)}${front ? G(front) : ''}</g>`;
-  const legY = s.skirt ? 670 : 640, L = (952 - 34 - legY) / 2;
+  const head = `<g transform="rotate(${p.head} 300 370)">${back ? G(back) : ''}${p.back ? G(`<path d="M196 214Q200 116 300 116Q400 116 404 214L398 300Q384 356 300 360Q216 356 202 300Z" fill="${c(s.hair)}"/>`) : G(face) + (front ? G(front) : '')}</g>`;
+  const legY = s.skirt ? 670 : 640, L = (952 - 34 - legY) / 2 * p.leg;
   const legs = limb(334, legY, p.ll, L, L, s.skirt ? 40 : 62, s.leg, shoe(p.feet || 1)) + limb(266, legY, p.rl, L, L, s.skirt ? 40 : 62, s.leg, shoe(p.feet || -1));
   const armL = limb(380, 424, p.la, 100, 88, 46, s.top, hand), armR = limb(220, 424, p.ra, 100, 88, 46, s.top, hand);
-  const top = `<g transform="rotate(${p.lean} 300 650)">${p.armsFront ? '' : armL + armR}${G(neck)}${G(torso)}${G(extra)}${G(battery)}${p.armsFront ? armL + armR : ''}${head}</g>`;
+  const top = `<g transform="rotate(${p.lean} 300 650)">${p.armsFront ? '' : armL + armR}${G(neck)}${G(torso)}${p.back ? '' : G(extra) + G(battery)}${p.armsFront ? armL + armR : ''}${head}</g>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${900 * res}" height="${1200 * res}" viewBox="-75 0 750 1000"><defs>
     <filter id="lay" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="3" dy="6" stdDeviation="4" flood-color="#1a0f24" flood-opacity=".5"/></filter>
     <filter id="cut" x="-5%" y="-5%" width="110%" height="110%"><feMorphology in="SourceAlpha" operator="erode" radius="1.5" result="e"/><feComponentTransfer in="e" result="h"><feFuncA type="linear" slope="30" intercept="-22"/></feComponentTransfer><feMorphology in="h" operator="dilate" radius="9" result="d"/><feFlood flood-color="${emit ? '#000' : '#f6ead4'}"/><feComposite in2="d" operator="in" result="b"/>

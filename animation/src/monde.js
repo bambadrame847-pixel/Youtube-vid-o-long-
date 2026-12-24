@@ -30,6 +30,7 @@ export class Actor {
     if (light) { this.l = new THREE.PointLight('#fff', 0, 8, 1.3); this.l.position.set(0, h * .42, 1.1); this.g.add(this.l); }
     scene.add(this.g);
   }
+  tint(c) { this.m.color.set(c); return this; }
   at(x, z, y = 0, tilt = 0, rot = 0) { this.g.position.set(x, y, z); this.g.rotation.set(0, rot, tilt); return this; }
   async set(pose) {
     const k = JSON.stringify(pose); if (k === this.key) return; this.key = k;
@@ -49,7 +50,7 @@ function house(scene, x, z, side, w, h, col, lit) {
   add(new THREE.ExtrudeGeometry(s, { depth: d + .4, bevelEnabled: false }), mat(['#8c3d3f', '#5d3f6b', '#38506f', '#a1583c'][Math.floor(R(4))]), 0, h, -d / 2 - .2);
   const cream = mat('#e9d9ba'), dark = mat('#241f3d'), glow = new THREE.MeshStandardMaterial({ color: '#ffcf73', emissive: '#ffae42', emissiveIntensity: 1.1 });
   const rows = Math.floor((h - 1.5) / 1.15), cols = w > 2.4 ? 3 : 2;
-  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const px = (c - (cols - 1) / 2) * w / cols, py = 2.05 + r * 1.15; add(new THREE.BoxGeometry(.56, .76, .1), cream, px, py, d / 2); add(new THREE.BoxGeometry(.4, .6, .12), R() < lit ? glow : dark, px, py, d / 2 + .01); add(new THREE.BoxGeometry(.05, .6, .16), cream, px, py, d / 2); add(new THREE.BoxGeometry(.66, .08, .24), cream, px, py - .4, d / 2 + .05); }
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const px = (c - (cols - 1) / 2) * w / cols, py = 2.05 + r * 1.15; add(new THREE.BoxGeometry(.56, .76, .1), cream, px, py, d / 2); { const v = R(), o = add(new THREE.BoxGeometry(.4, .6, .12), v < lit ? glow : dark, px, py, d / 2 + .01); (scene.userData.win ??= []).push({ o, v, glow, dark }); } add(new THREE.BoxGeometry(.05, .6, .16), cream, px, py, d / 2); add(new THREE.BoxGeometry(.66, .08, .24), cream, px, py - .4, d / 2 + .05); }
   add(new THREE.BoxGeometry(.8, 1.36, .1), cream, -w / 4, .68, d / 2); add(new THREE.BoxGeometry(.62, 1.24, .14), mat('#6b3a2e'), -w / 4, .62, d / 2);
   const aw = add(new THREE.BoxGeometry(w * .92, .06, .8), mat(['#c9504a', '#3a8f8d', '#d79a3e'][Math.floor(R(3))]), 0, 1.5, d / 2 + .34); aw.rotation.x = .35;
   g.position.set(x, 0, z); g.rotation.y = side * -Math.PI / 2; scene.add(g);
@@ -69,7 +70,7 @@ export function town({ lit = .12, dusk = 1, side = false } = {}) {
   } else for (const s of [-1, 1]) {
     const w = new THREE.Mesh(new THREE.BoxGeometry(1.1, .16, 44), mat('#8d7f9c')); w.position.set(s * 3.1, .08, -14); w.receiveShadow = true; scene.add(w);
     for (let i = 0, z = 1.5; i < 9; i++) { const wd = R(3, 2.2); z -= wd / 2; house(scene, s * 4.9, z, s, wd, R(5.2, 3.2), cols[(i * 2 + (s > 0 ? 3 : 0)) % 6], lit); z -= wd / 2 + .12; }
-    for (let i = 0; i < 5; i++) { const z = -1.5 - i * 4, p = new THREE.Mesh(new THREE.CylinderGeometry(.05, .07, 2.8), mat('#2b2442')); p.position.set(s * 2.7, 1.4, z); p.castShadow = true; scene.add(p); const b = new THREE.Mesh(new THREE.BoxGeometry(.3, .4, .3), new THREE.MeshStandardMaterial({ color: '#d8c79c', emissive: '#ffb347', emissiveIntensity: lit > .5 ? 1.5 : .05 })); b.position.set(s * 2.7, 2.95, z); scene.add(b); }
+    for (let i = 0; i < 5; i++) { const z = -1.5 - i * 4, p = new THREE.Mesh(new THREE.CylinderGeometry(.05, .07, 2.8), mat('#2b2442')); p.position.set(s * 2.7, 1.4, z); p.castShadow = true; scene.add(p); const b = new THREE.Mesh(new THREE.BoxGeometry(.3, .4, .3), new THREE.MeshStandardMaterial({ color: '#d8c79c', emissive: '#ffb347', emissiveIntensity: lit > .5 ? 1.5 : .05 })); b.position.set(s * 2.7, 2.95, z); scene.add(b); (scene.userData.lamps ??= []).push(b.material); }
   }
   for (const [z, c, hh] of [[-26, '#5b3a68', 7], [-29, '#7d466f', 10]]) { const sh = new THREE.Shape(); sh.moveTo(-22, 0); for (let x = -22; x <= 22; x += 2.2) sh.lineTo(x, hh * (.55 + R(.4))); sh.lineTo(22, 0); const m = new THREE.Mesh(new THREE.ShapeGeometry(sh), new THREE.MeshBasicMaterial({ color: c, fog: false })); m.position.z = z; if (dusk > .5) scene.add(m); }
   // guirlandes de fanions, nuages en papier, étoiles
@@ -78,11 +79,12 @@ export function town({ lit = .12, dusk = 1, side = false } = {}) {
   const moon = new THREE.Mesh(new THREE.CircleGeometry(1.5, 48), new THREE.MeshBasicMaterial({ color: dusk > .5 ? '#ffd9a8' : '#e9e6ff', fog: false })); moon.position.set(3.2, 15.5, -31); scene.add(moon);
   for (let i = 0; i < 70; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(R(.07, .03), 6), new THREE.MeshBasicMaterial({ color: '#fff3d6', fog: false })); m.position.set(R(13, -13), R(26, 11), -32); scene.add(m); }
   for (const [x, y, k] of [[-4.6, 12.2, 1.1], [4.4, 11, .9], [-1, 18, .8]]) for (const [dx, dy, r] of [[-1.3, 0, .6], [-.5, .35, .85], [.5, .25, .75], [1.3, 0, .55]]) { const m = new THREE.Mesh(new THREE.CircleGeometry(r * k, 32), new THREE.MeshBasicMaterial({ color: dusk > .5 ? '#8a5c94' : '#29264f', fog: false })); m.position.set(x + dx * k, y + dy * k, -30 + dx * .01); scene.add(m); }
-  scene.add(new THREE.HemisphereLight(dusk > .5 ? '#b9a5ff' : '#5a62b8', '#4a2f45', dusk > .5 ? 2 : 1.25));
+  const hemi = scene.userData.hemi = new THREE.HemisphereLight(dusk > .5 ? '#b9a5ff' : '#5a62b8', '#4a2f45', dusk > .5 ? 2 : 1.25); scene.add(hemi);
   const sun = new THREE.DirectionalLight(dusk > .5 ? '#ffb58a' : '#7f8fe8', dusk > .5 ? 2.1 : .5); sun.position.set(-3.5, 7, 6); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, far: 40 }); sun.shadow.bias = -.0008; sun.shadow.normalBias = .03; scene.add(sun);
   return scene;
 }
 
+export function lightUp(scene, k) { for (const w of scene.userData.win) w.o.material = w.v < k ? w.glow : w.dark; for (const m of scene.userData.lamps || []) m.emissiveIntensity = .05 + 1.45 * k; }
 export function room() {
   reseed(11); const scene = new THREE.Scene(); scene.background = new THREE.Color('#2a1f3f');
   const add = (geo, m, x, y, z) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; scene.add(o); return o; }, B = (...a) => new THREE.BoxGeometry(...a);
