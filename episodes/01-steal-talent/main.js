@@ -30,7 +30,7 @@ const E = []; {
     else for (const id of [...Object.keys(DEFS), 'x1', 'x2', 'x3', 'x4', 'x5']) if (id in p) {
       const u = p[id]; if (u === null) { delete S.cast[id]; continue; } const c = S.cast[id]; if (!c) { S.cast[id] = nouv(u, t0 - 3); continue; }
       const coupe = u.p && hypot(u.p[0] - c.p[0], u.p[1] - c.p[1]) > .02; Object.assign(c, u); if (!('to' in u)) c.to = null;
-      for (const k of ['a', 'f', 'l']) if (k in u) c.ev[k] = [...c.ev[k], { t0: t0 + (coupe ? -.12 : .02), v: u[k] }].slice(-4);
+      for (const k of ['a', 'f', 'l']) if (k in u) c.ev[k] = [...c.ev[k], { t0: t0 + (u.lie !== undefined ? -.35 : coupe ? -.12 : .02), v: u[k] }].slice(-4);
     }
     if (p.set && p.cast) for (const id in p.cast) S.cast[id].act = p.cast[id].act ?? null;
     if ('fil' in p) S.fil = p.fil ? { q: p.fil, t0, n: i } : null; else if (S.fil && S.fil.q[2] !== 0 && i > S.fil.n + 1) S.fil = null;
@@ -55,7 +55,8 @@ function lieu(nom) {
   const [p, c, k] = D.soleil, so = new THREE.DirectionalLight(c, k), r = D.dehors ? 7.5 : nom === 'theater' ? 6.5 : 4.4; so.position.set(...p); so.castShadow = true; so.shadow.mapSize.set(4096, 4096); so.shadow.radius = 5; so.shadow.bias = -.0005; so.shadow.normalBias = .018; const sc = so.shadow.camera; sc.left = sc.bottom = -r; sc.right = sc.top = r; sc.near = .1; sc.far = 26; so.position.multiplyScalar(1.8); if (!D.dehors) { /* plafond et mur avant ne bloquent pas le soleil */ D.G.traverse(o => { if (o.isMesh && o.geometry.type === 'PlaneGeometry') o.castShadow = false; }); } S.add(so);
   let la = null; if (D.lampe) { la = new THREE.PointLight(D.lampe[1], D.lampe[2], 9, 1.6); la.position.set(...D.lampe[0]); S.add(la); }
   let sp = null; if (D.spot) { sp = new THREE.SpotLight(0xfff2cc, 46, 14, .2, .45, 1.6); sp.position.set(-.6, 4.3, 2.0); sp.target.position.set(0, 1.3, -1.85); S.add(sp, sp.target); }
-  const L = { nom, D, S, he, so, la, sp, base: [he.intensity, k, D.lampe?.[2]], meubles: [] }; D.G.updateMatrixWorld(true); D.G.traverse(o => { if (o.userData.meuble) { const b = new THREE.Box3().setFromObject(o); L.meubles.push({ o, b }); } });
+  const ap = new THREE.DirectionalLight(0xfff4ee, nom === 'street' ? .95 : D.dehors ? .55 : nom === 'theater' ? 1.15 : .9); S.add(ap, ap.target); /* lumière d'appoint, vient de la caméra */ D.G.traverse(o => { if (o.isMesh && !D.dehors && new THREE.Box3().setFromObject(o).min.y > 1.95) o.castShadow = false; });
+  const L = { nom, D, S, he, so, ap, la, sp, base: [he.intensity, k, D.lampe?.[2]], meubles: [] }; D.G.updateMatrixWorld(true); D.G.traverse(o => { if (o.userData.meuble) { const b = new THREE.Box3().setFromObject(o); L.meubles.push({ o, b }); } });
   if (nom === 'kitchen' || nom === 'street') { L.pig = pigeon(); const q = D.pigeon ?? D.pigeon2; L.pig.G.position.set(q[0], q[1], q[2]); L.pig.G.rotation.y = q[3]; S.add(L.pig.G); }
   if (D.pub) L.foule = foule(S, D.pub);
   if (D.mic) { L.mic = OBJ.mic(); L.mic.position.set(...D.mic); L.mic.scale.setScalar(.84); S.add(L.mic); }
@@ -97,7 +98,7 @@ function dessine(t, essai) {
   t = clamp(t, 0, DUR - .001); let i = 0, lo = 0, hi = SHOTS.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (TM[m] <= t) lo = m; else hi = m - 1; } i = iCour = lo;
   const s = E[i], tp = t - s.t0, u = clamp(tp / s.dur), K = lireCam(s.p);
   if (K.k === 'S') { schema(x2, I.w, I.h, s.schema, tp, s.schema - 1); return; }
-  const L = lieu(s.set), D = L.D, S = L.S, act = {}; ctx.table = D.table;
+  const L = lieu(s.set), D = L.D, S = L.S, act = {}; ctx.table = D.table; ctx.bord = s.set === 'kitchen' || s.set === 'class';
   /* scalaires du décor : fondus courts */
   const v = { flame: 0, glove: 0, pop: 0, leaf: 0, board: 0, spin: 0, closet: 0, day: 0, door: 0, leaves: 0, pig: 0, crowd: 0, spot: 0 }, dv = {}; for (const k in s.v) { const q = s.vk[k], d = t - q.t0; dv[k] = d; v[k] = ['flame', 'closet', 'door', 'pop'].includes(k) ? lerp(q.de, s.v[k], ressort(d - .05, k === 'pop' ? 22 : 9, .8)) : s.v[k]; } if (s.v.pop !== 1) delete dv.pop; if (dv.pop !== undefined && s.vk.pop.t0 < 0) dv.pop = t - SHOTS[s.debut][0] - .15;
   /* panier : temps depuis le passage dans l'anneau */
@@ -120,14 +121,17 @@ function dessine(t, essai) {
   /* le bras tremble, pas la caméra : la main visée est lue une fois au milieu du plan */
   if ((K.s === 'hand' || K.s === 'glovehand')) { if (!cache[i]) { const id = 'h', P = act.h; pose(P, id, s.cast.h, s.t0 + s.dur, s.dur, ctx); cache[i] = camera(s.t0).P; pose(P, id, s.cast.h, t, tp, ctx); } const P = cache[i]; v0 = { ...vue(P, act.h.root.rotation.y, K.s === 'hand' ? .8 : .66, K, avance(u), D.murs), P }; } else v0 = camera(t);
   cam.position.copy(v0.pos); cam.fov = v0.fov; cam.updateProjectionMatrix(); cam.up.set(0, 1, 0); cam.lookAt(v0.P); cam.updateMatrixWorld();
+  const suj = new Set([K.s, K.a, K.b]);
   /* têtes : le regard peut viser un autre acteur, un objet, la caméra */
   const cible = (l, id) => { if (l === 'cam') return cam.position; if (act[l]) return V(0, act[l].TETE, 0).applyMatrix4(act[l].corps.matrixWorld); if (l === 'hand') return mainM(id, 1); if (l === 'pigeon' && L.pig) return V(...D.pigeon).add(V(0, .3, 0)); if (l === 'hoop' || CI[l]) return V(...CI[l].slice(0, 3)); return V(0, 1.4, 5); };
-  for (const id in act) regard(act[id], id, s.cast[id], t, tp, ctx, cible);
+  for (const id in act) regard(act[id], id, s.cast[id], t, tp, { ...ctx, cam: suj.has(id) ? cam.position : null }, cible);
+  /* rien ne se met entre la caméra et le sujet : caché pour TOUT le plan */
+  masque(L, s, i, K, act, camera, suj);
   /* objets tenus */
   const tenir = (k, P, f) => { const o = chose(k); o.visible = true; if (o.parent !== S) S.add(o); f(o); };
   const monde = (P, x, y, z) => V(x, y, z).applyMatrix4(P.corps.matrixWorld);
-  for (const id in act) { const c = s.cast[id], P = act[id]; if (!c.hold) continue; const mg = P.bras[1].m.G, k = c.hold;
-    tenir(k, P, o => { o.scale.setScalar(1); if (k === 'ball' || k === 'drawing') { const m = mainM(id, 0, .06).add(mainM(id, 1, .06)).multiplyScalar(.5); o.position.copy(m); o.quaternion.copy(P.corps.getWorldQuaternion(new THREE.Quaternion())); if (k === 'ball') { o.position.add(V(0, .02, .02)); o.rotateZ(.4); } else { o.position.copy(monde(P, 0, .96, .475)); o.rotateX(-.12); } return; }
+  for (const id in act) { const c = s.cast[id], P = act[id]; if (!c.hold || !P.root.visible) continue; const mg = P.bras[1].m.G, k = c.hold;
+    tenir(k, P, o => { o.scale.setScalar(o.userData.grand ?? 1); if (k === 'ball' || k === 'drawing') { const m = mainM(id, 0, .06).add(mainM(id, 1, .06)).multiplyScalar(.5); o.position.copy(m); o.quaternion.copy(P.corps.getWorldQuaternion(new THREE.Quaternion())); if (k === 'ball') { o.position.add(V(0, .02, .02)); o.rotateZ(.4); } else { o.position.copy(monde(P, 0, .96, .475)); o.rotateX(-.12); } return; }
       const [px, py, pz, rx, ry, rz] = { slice: [0, .08, .075, .2, 0, .2], toast: [0, .1, .07, .1, 0, 0], brush: [0, .07, .06, 0, 0, -1.2], tablet: [-.05, .1, -.09, 0, PI, 1.2] }[k]; mg.updateMatrixWorld(true); o.position.set(px, py, pz).applyMatrix4(mg.matrixWorld); o.quaternion.copy(mg.getWorldQuaternion(new THREE.Quaternion())).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz)));
       if (k === 'tablet') { o.position.copy(monde(P, .02, .8, .37)); o.quaternion.copy(P.corps.getWorldQuaternion(new THREE.Quaternion())); o.rotateX(-.35); } }); }
   /* objets posés ou en vol */
@@ -141,15 +145,14 @@ function dessine(t, essai) {
   }
   if (v.glove) { const o = chose('glove'); if (o.parent !== S) S.add(o); o.visible = true; o.position.set(...CI.glove.slice(0, 3)); o.position.y = .985; o.rotation.set(0, 2.6, 0); }
   /* pâtes à pizza */
-  if (v.spin) { const n = v.spin === 3 ? 2 : 1, qui = Object.keys(s.cast).find(id => s.cast[id].a.includes('spin')) ?? 's'; for (let k = 0; k < n; k++) { const o = chose('dough' + k); if (o.parent !== S) S.add(o); o.visible = true; const P = act[qui]; if (!P) break; const m = mainM(qui, 0, .13).add(mainM(qui, 1, .13)).multiplyScalar(.5); if (n === 2) m.x += k ? .32 : -.32; const h = v.spin === 2 ? 1.35 : .3, w = ((t * (v.spin === 2 ? .75 : 1.1) + k * .5) % 1); m.y += .05 + 4 * h * w * (1 - w); o.position.copy(m); o.rotation.set(.1 * sin(t * 7 + k), t * 9, .08 * cos(t * 7)); const e = 1 + .06 * sin(t * 9 + k); o.scale.set(e, 1.2, e);
+  if (v.spin) { const n = v.spin === 3 ? 2 : 1, qui = Object.keys(s.cast).find(id => s.cast[id].a.includes('spin')) ?? 's'; for (let k = 0; k < n; k++) { const o = chose('dough' + k); if (o.parent !== S) S.add(o); o.visible = true; const P = act[qui]; if (!P) break; const m = mainM(qui, 0, .13).add(mainM(qui, 1, .13)).multiplyScalar(.5); if (n === 2) m.x += k ? .32 : -.32; const h = v.spin === 2 ? 2 : .3, w = v.spin === 2 ? ((tp + .12) / 1.35) % 1 : ((t * 1.1 + k * .5) % 1); m.y += .05 + 4 * h * w * (1 - w); o.position.copy(m); o.rotation.set((v.spin === 2 ? .75 : .1) * (v.spin === 2 ? 1 : sin(t * 7 + k)), t * 9, .08 * cos(t * 7), 'XYZ'); const e = (v.spin === 2 ? 2 : 1) + .06 * sin(t * 9 + k); o.scale.set(e, 1.2, e);
       if (v.spin === 4 && act.x1) { const T = act.x1; o.position.copy(monde(T, 0, 1.36, 0)).add(V(0, .5, 0)); o.rotation.set(.12 * sin(t * 6), t * 9, .1 * cos(t * 6)); } } }
   /* feuille morte */
   if (v.leaf && act.h) { const o = chose('leaf'); if (o.parent !== S) S.add(o); o.visible = true; const T = monde(act.h, .06, 1.36, .1); if (v.leaf === 1) { const w = clamp(dv.leaf / s.dur); o.position.set(T.x + .35 * sin(w * 9), T.y + 1.3 - w * .95, T.z + .1 * cos(w * 7) + .1); o.rotation.set(1.2 * sin(w * 9), w * 5, .8 * cos(w * 8)); } else if (dv.leaf < s.dur + .01) { o.position.copy(T).add(V(.02, .47, .02)); o.rotation.set(-1.35, .3, .2 + .05 * sin(t * 9)); } else { const q = dv.leaf - s.dur; o.position.set(T.x + .5, max(.02, 1.2 - q), T.z + .4); o.rotation.set(-1.5, 0, q < 1.2 ? q * 3 : 3.6); } }
   if (L.pig) { L.pig.G.visible = s.set === 'kitchen' || !!v.pig; L.pig.anime(t); }
   if (L.foule) L.foule(t, s.v.crowd ?? 0, s.vk.crowd?.de ?? 0, t - (s.vk.crowd?.t0 ?? -99), s.cast.o ? cible('o') : s.p.cam === 'W:audience' && s.cast.h && !s.cast.h.sit ? cible('h') : V(0, 2, -1.7));
-  if (L.mic) L.mic.userData.h.rotation.x = -.7;
-  /* rien ne se met entre la caméra et le sujet : caché pour TOUT le plan */
-  const suj = new Set([K.s, K.a, K.b]); masque(L, s, i, K, act, camera, suj);
+  if (L.mic) { const y = s.cast.j?.h ? 1 : .68; L.mic.children[1].scale.y = y; L.mic.children[1].position.y = y / 2; L.mic.userData.h.position.y = y; L.mic.visible = K.s !== 'glovehand'; }
+  L.ap.position.copy(cam.position).add(V(0, .5, 0)); L.ap.target.position.copy(v0.P); L.ap.target.updateMatrixWorld();
   /* fils */
   for (const f of fils) { f.m.removeFromParent(); f.P.forEach(b => b.removeFromParent()); } const U = halo.uniforms; U.co.value.forEach(c => c.w = 0); U.onde.value.w = 0;
   if (s.fil && act[s.fil.q[0]]) { const [a, b, or, bl] = s.fil.q, d = t - s.fil.t0; (Array.isArray(b) ? b : [b]).forEach((id, n) => { if (id !== 'door' && !act[id]) return;
@@ -157,26 +160,27 @@ function dessine(t, essai) {
       for (const c of [0, 1]) { const flux = c ? (bl || (or === 1 ? -.35 : 0)) : or, g = fils[n * 2 + c]; if (!g) continue; const force = c && !bl && or === 1 ? .55 : 1; const ap = ease(clamp(d / .22 - c * .5)); if (ap < .02) continue; if (c && or === 0 && bl === 0 && 0) continue;
         const p0 = A.clone().add(V(0, c ? -.035 : .02, 0)), p1 = B.clone().add(V(0, c ? -.12 : .03, 0)), m = p0.clone().add(p1).multiplyScalar(.5), len = p0.distanceTo(p1), ten = or || bl ? 1 : .3; m.y += (c ? -.13 : .1) * len * .5 * (or === 0 && bl === 0 ? .4 : 1) + .03 * sin(t * 23 + c * 2) * ten; m.z += .03 * sin(t * 19 + c); const cu = new THREE.QuadraticBezierCurve3(p1, m, p0);
         const cu2 = { getPointAt: q => cu.getPoint(q * ap) }; const pts = []; for (let k = 0; k <= NS; k++) pts.push(cu.getPoint(k / NS * ap)); const geo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 28, .0125 * force, 10); g.m.geometry.dispose(); g.m.geometry = geo; g.m.userData.encre.geometry = geo; S.add(g.m);
-        const px = pts.map(ecran); for (let k = 0; k < NS; k++) U.seg.value[(n * 2 + c) * NS + k].set(px[k][0], px[k][1], px[k + 1][0], px[k + 1][1]); if (px.every(q => q[2] < 1)) U.co.value[n * 2 + c].set(c ? .25 : 1, c ? .65 : .74, c ? 1 : .2, ap * force * (flux ? 1 : .55));
+        const px = pts.map(ecran); for (let k = 0; k < NS; k++) U.seg.value[(n * 2 + c) * NS + k].set(px[k][0], px[k][1], px[k + 1][0], px[k + 1][1]); if (px.every(q => q[2] < 1)) U.co.value[n * 2 + c].set(c ? .25 : 1, c ? .65 : .74, c ? 1 : .2, ap * force * (flux ? 1 : .55) / (Array.isArray(b) ? 1.9 : 1));
         if (flux) g.P.forEach((o, k) => { let q = (k / 5 + t * 1.15) % 1; if (flux < 0) q = 1 - q; if (q > ap) return; o.position.copy(cu.getPoint(q)); const r = min(1, q * 9, (1 - q) * 9) * (c ? .85 : 1) * force; o.scale.setScalar(max(.05, r)); S.add(o); }); }
       if (n === 0 && (or || bl) && d < .7) { const q = ecran(or === 1 ? A : B); if (q[2] < 1) U.onde.value.set(q[0], q[1], d * 1.5, max(0, 1 - d / .7) * seg(d, 0, .06)); } }); }
   U.teinte.value.w = 0; if (s.set === 'street') U.teinte.value.set(1.02, .985, .97, 1);
-  if (L.sp) L.sp.intensity = v.spot ? 46 : 0;
+  if (L.sp) L.sp.intensity = v.spot ? 13 : 0;
+  if (essai === 2) return;
   I.dessine(S, max(.5, cam.position.distanceTo(v0.P)), { large, dehors: !!D.dehors });
   if (essai) return; x2.filter = 'saturate(1.1) contrast(1.05)'; x2.drawImage(I.R.domElement, 0, 0); x2.filter = 'none';
   if (s.p.tag) etiquette(x2, I.w, I.h, s.p.tag, tp); else { const q = E[i - 1]; if (q?.p.tag && t - q.t0 < 1.95 && q.dur < 1.2 && !PLANS[i].set) etiquette(x2, I.w, I.h, q.p.tag, t - q.t0); }
 }
-const depart = o => o.t0 + (o.from ? .16 : .1), duree = o => min(o.d, max(.35, (o.dur - .2) * .72));
+const depart = o => o.t0 + (o.dur < 1.5 && o.fly === 1.4 ? -.3 : o.from ? .16 : .1), duree = o => min(o.d, max(.35, (o.dur - .2) * .72));
 /* masque : calculé une fois par plan, à trois instants, puis tenu */
 const masques = {}; function masque(L, s, i, K, act, camera, suj) {
-  let m = masques[i]; if (!m) { m = masques[i] = { g: new Set(), o: new Set() }; const J = [.02, .5, .98].map(f => { const c = K.s === 'hand' || K.s === 'glovehand' ? { pos: cam.position, P: cache[i] } : camera(s.t0 + s.dur * f); return [c.pos.clone(), c.P.clone()]; });
+  let m = masques[i]; if (!m) { m = masques[i] = { g: new Set(s.p.cache ?? []), o: new Set() }; const J = [.02, .5, .98].map(f => { const c = K.s === 'hand' || K.s === 'glovehand' ? { pos: cam.position, P: cache[i] } : camera(s.t0 + s.dur * f); return [c.pos.clone(), c.P.clone()]; });
     for (const [C, P] of J) { const d = P.clone().sub(C), l = d.length(); d.normalize(); const loin = (q) => { const w = clamp(q.clone().sub(C).dot(d), 0, l); return [q.distanceTo(C.clone().addScaledVector(d, w)), w]; };
-      for (const id in act) { if (suj.has(id)) continue; const T = V(0, 1.3, 0).applyMatrix4(act[id].corps.matrixWorld), B = V(0, .7, 0).applyMatrix4(act[id].corps.matrixWorld); if (min(T.distanceTo(C), B.distanceTo(C)) < .85) m.g.add(id); if (K.k !== 'W') for (const q of [T, B]) { const [e, w] = loin(q); if (e < .4 && w < l - .45) m.g.add(id); } if (K.s === 'hand' || K.s === 'glovehand') { if (T.distanceTo(P) < .5) m.g.add(id); } }
+      for (const id in act) { if (suj.has(id)) continue; const T = V(0, 1.3, 0).applyMatrix4(act[id].corps.matrixWorld), B = V(0, .7, 0).applyMatrix4(act[id].corps.matrixWorld); if (min(T.distanceTo(C), B.distanceTo(C)) < (id[0] === 'x' ? 1.3 : .85)) m.g.add(id); if (K.k !== 'W') for (const q of [T, B]) { const [e, w] = loin(q); if (e < .4 && w < l - .45) m.g.add(id); else if (TAILLE[K.k] && act[K.s] && w < l - .1 && e < w * 1.78 * Math.tan(cam.fov * D2 / 2) + .42 && !(s.fil && [].concat(s.fil.q[1]).includes(id))) m.g.add(id); else if (K.k === 'two' && id[0] === 'x' && w < l && e < w * 1.1) m.g.add(id); } if (K.s === 'hand' || K.s === 'glovehand') { if (id !== 'h' && T.distanceTo(P) < 1.3) m.g.add(id); } }
       for (const q of L.meubles) { const c = q.b.clampPoint(C, V()); if (c.distanceTo(C) < .32) m.o.add(q.o); if (K.k !== 'W') for (let w = .1; w < l - .55; w += .12) if (q.b.distanceToPoint(C.clone().addScaledVector(d, w)) < .06) { m.o.add(q.o); break; } } } }
   for (const q of L.meubles) q.o.visible = !m.o.has(q.o); for (const id of m.g) if (id !== 'h' || !(K.s === 'hand' || K.s === 'glovehand')) act[id].root.visible = false;
 }
 window.grab = (t, q = .97) => { dessine(t); return out.toDataURL('image/jpeg', q); };
 window.encreBrute = t => { dessine(t, 1); const { w, h } = I, B = new Uint16Array(w * h * 4); if (lireCam(E[iCour].p).k !== 'S') I.R.readRenderTargetPixels(I.encre.a, 0, 0, w, h, B); const m = new Uint8Array(w * h); for (let p = 0; p < m.length; p++) m[p] = B[p * 4 + 2] > 0 ? 1 : 0; return { w, m }; };
 /* mesures : positions de chaque pièce à l'instant t, pour les à-coups et les collisions */
-window.mesure = t => { dessine(t, 1); const o = {}, s = E[iCour]; if (lireCam(s.p).k === 'S') return { i: iCour, o }; for (const id in s.cast) { const P = acteur(id, s.cast[id], s.set), q = m => { const v = V().setFromMatrixPosition(m.matrixWorld); return [v.x, v.y, v.z]; }; o[id] = { tete: q(P.T.G), mg: q(P.bras[0].m.G), md: q(P.bras[1].m.G), cg: q(P.bras[0].b1), cd: q(P.bras[1].b1), pg: q(P.jambes[0].pied), pd: q(P.jambes[1].pied) }; } o.cam = { p: cam.position.toArray() }; return { i: iCour, o }; };
+window.mesure = t => { dessine(t, 2); const o = {}, s = E[iCour]; if (lireCam(s.p).k === 'S') return { i: iCour, o }; for (const id in s.cast) { const P = acteur(id, s.cast[id], s.set), q = m => { const v = V().setFromMatrixPosition(m.matrixWorld); return [v.x, v.y, v.z]; }; o[id] = { r: .4 * P.e, tete: q(P.T.G), mg: q(P.bras[0].m.G), md: q(P.bras[1].m.G), cg: q(P.bras[0].b1), cd: q(P.bras[1].b1), pg: q(P.jambes[0].pied), pd: q(P.jambes[1].pied) }; } o.cam = { p: cam.position.toArray() }; return { i: iCour, o }; };
 window.DUR = DUR; window.SHOTS = SHOTS; window.READY = true;

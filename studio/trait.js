@@ -10,7 +10,8 @@
     side: THREE.DoubleSide, depthWrite: false, blending: THREE.NoBlending,
     polygonOffset: true, polygonOffsetFactor: 0, polygonOffsetUnits: -6,
     uniforms: { id: { value: v } },
-    vertexShader: 'void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    vertexShader: 'void main(){'+ /* même calcul, dans le même ordre, que les matériaux de three : sinon les profondeurs diffèrent d'un cheveu et des points apparaissent */
+    'vec4 mvPosition=vec4(position,1.);mvPosition=modelViewMatrix*mvPosition;gl_Position=projectionMatrix*mvPosition;}',
     fragmentShader: 'uniform vec4 id;void main(){gl_FragColor=id;}'
   });
 

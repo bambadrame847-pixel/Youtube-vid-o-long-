@@ -44,25 +44,25 @@ s("On the wall, there's an old photo. A woman on a motorbike.", "xc photo -8 0 p
 s("She's jumping over nine buses.", "xc photo 6 2", {});
 s("H: Who is that, anyway?", "close h -20 3", { h: { l: 'photo', f: 'curieux', a: ['table', 'point'] } });
 s("G: Nobody. Somebody brave. Eat.", "close g 10 2", { g: { f: 'gene', l: 'h', a: ['table', 'table'] } });
-s("You need a plate. Top shelf.", "W:shelf", { h: { p: [1.45, -1.28, 172], sit: 0, a: ['rest', 'grab'], f: 'effort', l: 'tin' }, g: { l: 'h' }, o: { l: 'h' }, sfx: 'chair' });
+s("You need a plate. Top shelf.", "W:shelf", { cache: ['o'], h: { p: [1.45, -1.28, 172], sit: 0, a: ['rest', 'grab'], f: 'effort', l: 'tin' }, g: { l: 'h' }, o: { l: 'h' }, sfx: 'chair' });
 s("G: Don't touch the TIN!", "close g -10 2 push", { g: { f: 'crie', a: ['reach', 'point'] } });
-s("H: Why?", "close h 40 6", { h: { p: [1.45, -1.28, 120], l: 'g', f: 'blase', a: ['rest', 'grab'] } });
+s("H: Why?", "close h 32 6", { h: { p: [1.45, -1.28, -45], l: 'g', f: 'blase', a: ['rest', 'grab'] } });
 s("G: It's a TIN.", "xc g 4 2", { g: { f: 'inquiet', a: ['head', 'head'] } });
 s("She said the same thing about yogurt.", "two h g 10 6", { h: { l: 'cam' } });
 s("So you touch the tin.", "xc tin 14 -4 push", { h: { a: ['rest', 'grab'], l: 'tin' } });
-s("It falls.", "xc tin 6 8", { o_: { tin: { p: [1.15, .97, -1.72], r: [0, .5, 1.5], fly: .02, d: .45 } }, sfx: 'tin', h: { f: 'choc', a: ['open', 'open'] } });
+s("It falls.", "xc tin -34 10", { cache: ['o'], o_: { tin: { p: [1.15, .97, -1.72], r: [0, .5, 1.5], fly: .02, d: .45 } }, sfx: 'tin', h: { f: 'choc', a: ['open', 'open'] } });
 s("Inside, there's one glove. Yellow. Exactly your size.", "xc glove 10 24 push", { v: { glove: 1 }, h: { f: 'curieux', l: 'glove' } });
 s("H: Cool.", "close h 30 3", { h: { p: [1.45, -1.2, 40], f: 'malin', a: ['rest', 'show'], g: 1, l: 'hand' }, v: { glove: 0 }, sfx: 'cloth' });
 
 /* ---------- 3. LE TERRAIN : premier vol ---------- */
 s("J: Nice glove. Where's the other one?", "W:court", { set: 'court', amb: 'city', v: {},
   cast: { h: { p: [-1.5, 1.1, 20], a: ['rest', 'show'], f: 'blase', l: 'j', g: 1 },
-    j: { p: [-2.35, 1.2, 40], a: ['hip', 'point'], f: 'curieux', l: 'h' },
+    j: { p: [-2.6, .95, 40], a: ['hip', 'point'], f: 'curieux', l: 'h' },
     b: { p: [1.1, -1.1, 180], a: ['carry', 'carry'], hold: 'ball', f: 'malin', l: 'hoop' } } });
 s("H: There's just the one.", "close h 8 2", {});
 s("J: My sock is wet.", "close j -10 3", { j: { f: 'colere', l: 'cam', a: ['hip', 'hip'] } });
 s("That's June. Something is always wrong with June.", "mid j 14 4 push", { j: { f: 'triste' }, h: { l: 'j' } });
-s("And that's Brock. Brock has never missed a shot.", "full b 150 6", { h: { l: 'b' }, j: { l: 'b' }, b: { a: ['up', 'throw'], hold: null }, o_: { ball: { p: [0, 2.55, -3.45], from: 'b', fly: 1.1, d: 1.0, then: [0, .13, -3.2] } }, sfx: 'swish' });
+s("And that's Brock. Brock has never missed a shot.", "W:tir", { h: { l: 'b' }, j: { l: 'b' }, b: { a: ['up', 'throw'], hold: null }, o_: { ball: { p: [0, 2.55, -3.45], from: 'b', fly: 1.1, d: 1.0, then: [0, .13, -3.2] } }, sfx: 'swish' });
 s("B: BOOM! Count it!", "close b 8 2 push", { b: { p: [1.1, -1.1, 0], f: 'crie', a: ['up', 'up'], act: 'jump', l: 'cam' }, sfx: 'cheer1' });
 s("J: He counts them himself. It's sad.", "two j h 4 3", { j: { f: 'blase', l: 'h', a: ['hip', 'hip'] }, h: { l: 'b' } });
 s("You wave at him.", "mid h -12 3", { h: { p: [-1.5, 1.1, 60], a: ['rest', 'wave'], l: 'b', f: 'content' }, b: { p: [1.1, -.2, -60], l: 'h', a: ['hip', 'wave'], f: 'content' } });
@@ -72,7 +72,7 @@ s("B: What was I doing?", "close b 10 2", { b: { f: 'vide', a: ['rest', 'rest'],
 s("H: Winning.", "close h -10 2", { h: { f: 'curieux', a: ['rest', 'show'], l: 'b' } });
 s("B: Huh. Nice clouds.", "W:clouds", { b: { p: [1.1, .3, 0], lie: 1, f: 'blase', a: ['behind', 'behind'], l: 'sky' }, h: { l: 'b' }, j: { l: 'b', f: 'choc' }, sfx: 'thud' });
 s("You pick up the ball. You have never held a ball.", "mid h 12 4", { h: { p: [-.4, .2, 0], hold: 'ball', a: ['carry', 'carry'], l: 'hand', f: 'curieux' } });
-s("You throw it.", "full h -150 5", { h: { p: [-.4, .2, 180], a: ['up', 'throw'], hold: null, l: 'hoop' }, o_: { ball: { p: [0, 2.55, -3.45], from: 'h', fly: 1.2, d: .8, then: [0, .13, -3.2] } }, sfx: 'swish' });
+s("You throw it.", "W:tir2", { h: { p: [-.4, .2, 180], a: ['up', 'throw'], hold: null, l: 'hoop' }, o_: { ball: { p: [0, 2.55, -3.45], from: 'h', fly: 1.2, d: .8, then: [0, .13, -3.2] } }, sfx: 'swish' });
 s("You throw it backwards.", "W:hoopside", { h: { p: [-.4, .2, 0], a: ['throwB', 'throwB'], l: 'cam', f: 'blase' }, o_: { ball: { p: [0, 2.55, -3.45], from: 'h', fly: 1.5, d: .9, then: [0, .13, -3.2] } }, sfx: 'swish' });
 s("You throw a sandwich.", "xc hoop 12 -4", { o_: { sandwich: { p: [0, 2.55, -3.45], from: 'h', fly: 1.4, d: .8, then: [.1, 1.4, -3.4] } }, sfx: 'swish' });
 s("J: Since when can you do that?", "close j 10 2", { j: { p: [-1.5, .5, 50], f: 'choc', l: 'h', a: ['open', 'open'] }, h: { p: [-.4, .5, -40], l: 'j', a: ['rest', 'hip'] } });
@@ -94,12 +94,12 @@ s("Tuesday. Math test.", "W:class", { set: 'class', amb: 'class', v: { board: 0 
     x3: { p: [-1.4, 2.1, 180], sit: .45, a: ['table', 'write'], f: 'inquiet' }, x4: { p: [0, 2.1, 180], sit: .45, a: ['table', 'cheek'], f: 'dort' }, x5: { p: [1.4, 2.1, 180], sit: .45, a: ['table', 'write'], f: 'curieux' } } });
 s("You didn't study. You didn't even know.", "close h 10 3 push", { h: { l: 'cam' } });
 s("W: Forty problems! Forty minutes! No mercy!", "close w -8 0 push", { w: { f: 'crie', a: ['hip', 'finger'] } });
-s("Mr. Whitlock does math the way other people breathe.", "mid w 14 3", { w: { p: [.2, -1.95, 160], a: ['rest', 'write_up'], l: 'board', f: 'effort' }, v: { board: 1 }, sfx: 'chalk' });
+s("Mr. Whitlock does math the way other people breathe.", "mid w -125 3", { w: { p: [.2, -1.95, 165], a: ['rest', 'write_up'], l: 'board', f: 'effort' }, v: { board: 1 }, sfx: 'chalk' });
 s("Loudly.", "xc w 24 2", { w: { p: [.2, -1.75, 0], f: 'effort', a: ['hip', 'hip'], l: 'cam' } });
 s("So. One little tug.", "xc hand -8 6 push", { h: { a: ['table', 'tug0'], f: 'malin', l: 'w' }, sfx: 'cloth' });
 s("W: Forty minutes, and I will be WATCHING, and...", "W:classhook", { w: { f: 'choc', a: ['open', 'open'], act: 'jerk', l: 'h' }, h: { a: ['table', 'tug1'] }, fil: ['h', 'w', 1, 0], sfx: 'tug' });
 s("W: Forty. What a round word.", "close w 8 1", { fil: null, w: { f: 'blase', a: ['rest', 'cheek'], l: 'cam' } });
-s("Suddenly, the numbers make sense. They're almost friendly.", "xc paper 0 40 push", { h: { a: ['table', 'write'], l: 'paper', f: 'curieux' }, sfx: 'pencil' });
+s("Suddenly, the numbers make sense. They're almost friendly.", "xc paper 180 36 push", { h: { a: ['table', 'write'], l: 'paper', f: 'curieux' }, sfx: 'pencil' });
 s("H: Done.", "close h -8 2", { h: { f: 'blase', a: ['table', 'up'], l: 'w' } });
 x("W: It's been one minute.");
 x("H: I checked it twice.");
@@ -118,11 +118,11 @@ x("J: My chair was wet.");
 /* ---------- 5. LE CAMION DE SAL ---------- */
 s("Wednesday. Sal's pizza truck.", "W:truck", { set: 'street', amb: 'evening', v: { spin: 1 }, tag: 'WEDNESDAY',
   cast: { s: { p: [0, -1.85, 0], h: .36, a: ['spin', 'spin'], f: 'effort', l: 'dough' },
-    h: { p: [-.65, -.2, 170], a: ['rest', 'rest'], f: 'blase', l: 's', g: 1 }, j: { p: [.75, .1, 195], a: ['hip', 'rest'], f: 'curieux', l: 's' },
-    x1: { p: [2.3, .3, -90], a: ['rest', 'eat'], f: 'content' }, x2: { p: [3.0, .5, -100], a: ['rest', 'rest'], f: 'content' } } });
-s("Sal can spin a pizza higher than the truck.", "full s 10 -4", { v: { spin: 2 }, sfx: 'whoosh' });
+    h: { p: [-.65, -.2, 135], a: ['rest', 'rest'], f: 'blase', l: 's', g: 1 }, j: { p: [.75, .1, 195], a: ['hip', 'rest'], f: 'curieux', l: 's' },
+    x1: { p: [2.3, .3, -90], a: ['rest', 'eat'], f: 'content' }, x2: { p: [3.2, .5, -100], a: ['rest', 'rest'], f: 'content' } } });
+s("Sal can spin a pizza higher than the truck.", "W:truckup", { v: { spin: 2 }, sfx: 'whoosh' });
 s("S: Don't touch! Don't breathe! Don't look at the DOUGH!", "close s -8 -2 push", { v: { spin: 1 }, s: { f: 'colere', l: 'h' } });
-s("H: One margherita, please.", "close h 10 2", { h: { a: ['rest', 'finger'] } });
+s("H: One margherita, please.", "close h -50 2", { h: { a: ['rest', 'finger'] } });
 s("S: You looked at the dough.", "xc s 6 0 push", { s: { f: 'colere', l: 'cam' } });
 s("Tug.", "W:truckhook", { h: { a: ['open', 'tug1'], f: 'malin', act: 'pull' }, s: { f: 'choc', a: ['open', 'open'], act: 'jerk' }, v: { spin: 0 }, fil: ['h', 's', 1, 0], sfx: 'tug' });
 s("S: You want to know something, kid? It's only bread.", "close s 10 -1 push", { fil: null, s: { f: 'blase', a: ['rest', 'chest'], l: 'h' } });
@@ -191,7 +191,7 @@ s("B: I saw a snail today. I watched the whole thing.", "xc b 8 3 push", { fil: 
 s("Here's the rule. It takes TWO hands.", "SCHEMA", { schema: 8, sfx: 'ding' });
 s("If they don't let go, nothing moves.", "SCHEMA", { schema: 9 });
 s("W: Give it back? I've started painting.", "mid w 8 2 push", { schema: 0, set: 'class', amb: 'class', v: { board: 2 },
-  cast: { w: { p: [.2, -1.7, 0], a: ['rest', 'write_up'], hold: 'brush', f: 'content', l: 'cam' }, h: { p: [-.75, -.9, 140], a: ['open', 'open'], f: 'inquiet', l: 'w', g: 1 } } });
+  cast: { w: { p: [.2, -1.7, 0], a: ['rest', 'show2'], hold: 'brush', f: 'content', l: 'cam' }, h: { p: [-.75, -.9, 140], a: ['open', 'open'], f: 'inquiet', l: 'w', g: 1 } } });
 s("H: Is that a horse?", "close h 10 2", { h: { l: 'easel', f: 'curieux' } });
 s("W: It's my mother.", "close w -10 1", { w: { f: 'blase', l: 'h' } });
 s("W: Oh, and I was hosting the talent show. You do it.", "close w 12 1 push", { w: { f: 'content', a: ['rest', 'point'] } });
@@ -203,14 +203,14 @@ s("Simple.", "xc h 8 2", { h: { f: 'gene', a: ['rest', 'rest'] } });
 
 /* ---------- 9. LA PROMESSE ---------- */
 s("O: Milo? Are you asleep?", "W:beds", { set: 'room', amb: 'night', v: { closet: 0 }, tag: 'THURSDAY NIGHT',
-  cast: { o: { p: [1.32, -.75, -70], sit: .5, a: ['lap', 'lap'], f: 'inquiet', l: 'h' }, h: { p: [-1.45, -.7, 0], lie: 1, h: .55, a: ['chest', 'chest'], f: 'dort', l: 'sky' } } });
+  cast: { o: { p: [1.18, -.6, -72], sit: .5, a: ['lap', 'lap'], f: 'inquiet', l: 'h' }, h: { p: [-1.45, -.7, 0], lie: 1, h: .55, a: ['chest', 'chest'], f: 'dort', l: 'sky' } } });
 s("H: Yes.", "xc h 0 50", { h: { f: 'blase' } });
 s("O: What if I freeze?", "close o 8 2", { o: { f: 'inquiet' } });
 s("H: Get a blanket.", "mid h 0 42", { h: { f: 'dort' } });
 s("O: On STAGE.", "close o -10 2 push", { o: { f: 'triste', a: ['lap', 'chest'] } });
 s("O: What if I look out, and it's just... faces?", "xc o 6 3 push", { o: { l: 'cam' } });
-s("He's not joking.", "two h o 0 5", { h: { p: [.7, -.45, 45], lie: 0, h: 0, sit: .5, a: ['lap', 'lap'], f: 'curieux', l: 'o' }, o: { p: [1.3, -.45, -45], l: 'h' } });
-s("You can tell. He's holding your sleeve.", "xc sleeve 0 10 push", { o: { a: ['lap', 'sleeve'] } });
+s("He's not joking.", "two h o 0 5", { h: { p: [1.29, -.2, 16], lie: 0, h: 0, sit: .5, a: ['lap', 'lap'], f: 'curieux', l: 'o' }, o: { p: [1.93, -.2, -18], l: 'h' } });
+s("You can tell. He's holding your sleeve.", "xc sleeve 0 10 push", { o: { a: ['sleeve', 'lap'] } });
 s("H: Then don't look at the faces. Look at me.", "close h 8 2 push", { h: { f: 'content' } });
 s("H: Front row. Middle seat. I'll be doing this face.", "close h -8 2", { h: { f: 'blase', l: 'cam' } });
 s("O: That's just your face.", "close o 10 2", { o: { f: 'curieux', a: ['lap', 'lap'] } });
@@ -249,7 +249,7 @@ s("That was your last piece.", "xc h 0 2 push", { h: { f: 'vide', l: 'cam' }, sf
 
 /* ---------- 11. IL ESSAIE TOUT ---------- */
 s("So you panic. It's your first time. You're very good at it.", "W:room", { set: 'room', amb: 'house', v: { closet: 0, day: 1 },
-  cast: { h: { p: [-.35, .2, 40], a: ['head', 'head'], f: 'crie', l: 'cam', tr: 1, g: 1 }, o: { p: [1.32, -.55, -60], sit: .5, a: ['lap', 'lap'], f: 'blase', l: 'h' } } });
+  cast: { h: { p: [-.35, .2, 40], a: ['head', 'head'], f: 'crie', l: 'cam', tr: 1, g: 1 }, o: { p: [1.18, -.4, -60], sit: .5, a: ['lap', 'lap'], f: 'blase', l: 'h' } } });
 s("H: Pull the string, Ollie! PULL!", "mid h -8 3", { h: { p: [.2, -.1, 65], l: 'o', a: ['open', 'tug0'] }, fil: ['h', 'o', 0, 0] });
 s("O: I'm okay, thanks.", "close o 8 2", {});
 s("H: Knock, knock!", "close h 10 2", { fil: null, h: { f: 'gene', a: ['rest', 'finger'] } });
@@ -259,13 +259,13 @@ s("O: I can SEE you.", "xc o 6 2", { o: { f: 'curieux' } });
 s("By six o'clock, you live in the closet.", "W:closet", { v: { closet: 1 }, h: { p: [0, -2.3, 0], a: ['chest', 'chest'], f: 'inquiet', l: 'cam' }, o: null, tag: '6:00 PM', sfx: 'door' });
 s("The closet is safe. The closet has a coat in it.", "close h 8 2 push", { h: { l: 'coat' } });
 s("H: WHO'S THAT?", "xc h -8 2", { h: { f: 'crie', a: ['head', 'head'], act: 'jump' }, sfx: 'clatter' });
-s("J: It's your coat.", "mid j 8 3", { j: { p: [.45, -.75, 200], a: ['hip', 'hip'], f: 'blase', l: 'h' }, h: { f: 'choc', a: ['chest', 'chest'], l: 'j' } });
-s("J: The show starts in ten minutes. You're HOSTING.", "close j -10 2", { j: { a: ['hip', 'watch'], f: 'colere' } });
+s("J: It's your coat.", "mid j 42 3", { j: { p: [.7, -.75, -120], a: ['hip', 'hip'], f: 'blase', l: 'h' }, h: { f: 'choc', a: ['chest', 'chest'], l: 'j' } });
+s("J: The show starts in ten minutes. You're HOSTING.", "close j 30 2", { j: { a: ['hip', 'watch'], f: 'colere' } });
 s("H: There'll be chairs, June. Rows of them. All facing the same way. WHY?", "xc h 6 2 push", { h: { f: 'crie' } });
 x("J: My zipper's broken, and I'm still going.");
-s("J: Ollie goes on last. He asked where you were.", "close j -8 2 push", { j: { f: 'inquiet', l: 'h', a: ['rest', 'rest'] } });
+s("J: Ollie goes on last. He asked where you were.", "close j 44 2 push", { j: { f: 'inquiet', l: 'h', a: ['rest', 'rest'] } });
 s("H: Was he scared?", "close h 8 2", { h: { f: 'inquiet', tr: .5 } });
-s("J: No. He just said, he promised.", "xc j 6 2 push", { j: { f: 'triste' } });
+s("J: No. He just said, he promised.", "xc j 34 2 push", { j: { f: 'triste' } });
 s("", "xc h 0 2 push", { h: { f: 'vide', l: 'cam' }, dur: 1.2 });
 s("Front row. Middle seat.", "xc h -5 2 push", { h: { f: 'triste' } });
 s("So you come out of the closet.", "W:closet", { h: { p: [0, -2.3, 0], to: [0, -1.2], a: ['rest', 'rest'], f: 'effort', tr: .6 }, sfx: 'steps' });
@@ -280,8 +280,8 @@ s("It's the bravest thing you've ever done. So far.", "close h 10 2 push", { h: 
 
 /* ---------- 13. LE THÉÂTRE ---------- */
 s("Three hundred people.", "W:audience", { set: 'theater', amb: 'theater', v: { crowd: 0, spot: 1 }, tag: 'THE TALENT SHOW',
-  cast: { h: { p: [0, 1.0, 180], sit: .45, a: ['grip', 'grip'], f: 'inquiet', l: 'mic', tr: 1, g: 1 }, g: { p: [.72, 1.0, 180], sit: .45, a: ['grip', 'grip'], f: 'inquiet', l: 'mic' },
-    b: { p: [-.72, 1.0, 180], sit: .45, a: ['lap', 'lap'], f: 'blase', l: 'mic' }, w: { p: [1.44, 1.0, 180], sit: .45, a: ['lap', 'lap'], f: 'blase', l: 'mic' }, s: { p: [-1.44, 1.0, 180], sit: .45, a: ['lap', 'lap'], f: 'blase', l: 'mic' },
+  cast: { h: { p: [0, 1.0, 180], sit: .45, a: ['grip', 'grip'], f: 'inquiet', l: 'mic', tr: 1, g: 1 }, g: { p: [.86, 1.0, 180], sit: .45, a: ['grip', 'grip'], f: 'inquiet', l: 'mic' },
+    b: { p: [-.86, 1.0, 180], sit: .45, a: ['lap', 'lap'], f: 'blase', l: 'mic' }, w: { p: [1.72, 1.0, 180], sit: .45, a: ['lap', 'lap'], f: 'blase', l: 'mic' }, s: { p: [-1.72, 1.0, 180], sit: .45, a: ['lap', 'lap'], f: 'blase', l: 'mic' },
     j: { p: [-.25, -1.75, 0], h: .8, a: ['rest', 'mic'], f: 'gene', l: 'cam' } } });
 s("J: Hi. This microphone smells like soup. Here's Ollie.", "close j 8 0 push", { sfx: 'feedback' });
 s("He walks out. He finds the microphone.", "W:stage", { j: null, o: { p: [2.1, -1.9, -90], h: .8, to: [.0, -1.9], a: ['rest', 'rest'], f: 'blase', l: 'mic', cap: 0 }, sfx: 'steps' });
@@ -301,7 +301,7 @@ s("G: Go anyway.", "xc g 4 2 push", { g: { f: 'content' } });
 s("You stand up. Your knees make a sound.", "W:stand", { h: { sit: 0, p: [0, .55, 180], a: ['rest', 'rest'], f: 'effort', l: 'o' }, sfx: 'chair' });
 s("Three hundred heads turn.", "W:audience", { v: { crowd: 1 }, h: { p: [-1.4, .3, -90], to: [-2.3, .3] }, sfx: 'gasp' });
 s("There are four stairs. You count them. Twice.", "W:stairs", { h: { p: [-2.55, .15, 180], to: [-2.55, -1.3], stairs: 1, a: ['chest', 'chest'], l: null, f: 'effort' }, sfx: 'steps' });
-s("H: Hi.", "two h o 0 1", { h: { p: [-.72, -1.75, 65], h: .8, to: null, stairs: 0, l: 'o', f: 'inquiet', a: ['rest', 'rest'] }, o: { p: [.12, -1.8, -65], l: 'h', f: 'blase' } });
+s("H: Hi.", "two h o 0 1", { h: { p: [-1.0, -1.75, 55], h: .8, to: null, stairs: 0, l: 'o', f: 'inquiet', a: ['rest', 'rest'] }, o: { p: [.1, -1.8, -55], l: 'h', f: 'blase' } });
 s("O: Hi. You came.", "close o 8 1", {});
 s("H: I'm so scared.", "close h -8 2 push", { h: { f: 'triste' } });
 s("O: I know. You're squeaking.", "close o -8 1", { o: { f: 'curieux' } });
@@ -319,10 +319,10 @@ s("H: Keep it.", "close h 8 2 push", { h: { f: 'content', l: 'o', a: ['rest', 'g
 s("O: But it's YOURS.", "close o -8 1", { o: { f: 'triste', l: 'h' } });
 s("H: I'm hardly using it.", "xc h 6 2 push", { h: { f: 'gene' } });
 s("The thread goes out. And your knees start again.", "full h -12 2", { fil: null, h: { tr: 1, f: 'inquiet', a: ['chest', 'chest'] }, o: { tr: 0, f: 'content' } });
-s("Ollie breathes in. He looks at three hundred faces.", "W:stageback", { h: { p: [-1.05, -1.85, 25], l: 'o' }, o: { p: [0, -1.9, 0], l: 'cam', f: 'blase', a: ['rest', 'rest'] } });
+s("Ollie breathes in. He looks at three hundred faces.", "W:stageback", { h: { p: [-1.38, -1.9, 30], l: 'o' }, o: { p: [0, -1.9, 0], l: 'cam', f: 'blase', a: ['rest', 'rest'] } });
 s("O: Good evening. My brother came up here to tell you he's scared.", "close o 6 0 push", { o: { f: 'blase', a: ['rest', 'open'] } });
 s("O: He's my opening act.", "close o -8 0", { o: { f: 'malin' } });
-s("", "W:audience", { v: { crowd: 2 }, dur: 1.3, sfx: 'laugh', j: { p: [-2.1, .35, 160], a: ['rest', 'rest'], f: 'rit', l: 'o' }, g: { f: 'rit' }, b: { f: 'rit' }, w: { f: 'rit' }, s: { f: 'rit' } });
+s("", "W:audience", { v: { crowd: 2 }, dur: 1.3, sfx: 'laugh', j: { p: [-2.8, .4, 150], a: ['rest', 'rest'], f: 'rit', l: 'o' }, g: { f: 'rit' }, b: { f: 'rit' }, w: { f: 'rit' }, s: { f: 'rit' } });
 s("O: My Nana wears a helmet to breakfast.", "close o 10 0", { v: { crowd: 1 }, o: { f: 'blase', a: ['rest', 'point'], l: 'g' } });
 s("O: I asked her why. She said, have you MET the toaster?", "mid o -8 0 push", { g: { f: 'gene', l: 'o' }, o: { a: ['shrug', 'shrug'] } });
 s("", "W:front", { v: { crowd: 2 }, dur: 1.4, sfx: 'laugh', g: { f: 'rit', a: ['mouth', 'grip'] } });
@@ -333,9 +333,9 @@ s("O: He didn't want to. He was terrified.", "close o 6 0 push", { o: { f: 'curi
 s("O: But his brother was on the other side.", "xc o 0 0 push", { o: { f: 'content', l: 'h' } });
 s("", "xc h -4 2 push", { dur: 1.4, h: { f: 'triste', l: 'o', tr: 0, larme: 1 } });
 s("One second. Two.", "W:audience", { v: { crowd: 1 }, g: { f: 'triste', l: 'o', a: ['mouth', 'chest'] } });
-s("Then the whole room EXPLODES.", "W:audience2", { v: { crowd: 3 }, sfx: 'applause', b: { sit: 0, p: [-.72, .7, 180], f: 'ravi', a: ['clap', 'clap'], act: 'clap' }, w: { sit: 0, p: [1.44, .7, 180], f: 'ravi', a: ['clap', 'clap'], act: 'clap' }, s: { sit: 0, p: [-1.44, .7, 180], f: 'ravi', a: ['clap', 'clap'], act: 'clap' }, g: { sit: 0, p: [.72, .7, 180], f: 'ravi', a: ['up', 'up'] } });
+s("Then the whole room EXPLODES.", "W:audience2", { v: { crowd: 3 }, sfx: 'applause', b: { sit: 0, p: [-.86, .7, 180], f: 'ravi', a: ['clap', 'clap'], act: 'clap' }, w: { sit: 0, p: [1.72, .7, 180], f: 'ravi', a: ['clap', 'clap'], act: 'clap' }, s: { sit: 0, p: [-1.72, .7, 180], f: 'ravi', a: ['clap', 'clap'], act: 'clap' }, g: { sit: 0, p: [.86, .7, 180], f: 'ravi', a: ['up', 'up'] } });
 s("J: I'm not crying. I have something in my eye. Both eyes.", "close j 8 3", { j: { f: 'triste', larme: 1, a: ['rest', 'cheek'], l: 'cam' } });
-s("And you're shaking. In front of three hundred people.", "two h o 0 2 push", { h: { p: [-.6, -1.8, 35], tr: 1, f: 'rit', larme: 1, a: ['rest', 'shoulder'], l: 'o' }, o: { p: [.05, -1.8, -25], l: 'h', f: 'ravi', a: ['rest', 'rest'] } });
+s("And you're shaking. In front of three hundred people.", "two h o 0 2 push", { h: { p: [-.6, -1.8, 35], tr: 1, f: 'rit', larme: 1, a: ['rest', 'pat'], l: 'o' }, o: { p: [.05, -1.8, -25], l: 'h', f: 'ravi', a: ['rest', 'rest'] } });
 s("And you don't even hide.", "xc h 4 2 push", { h: { f: 'ravi', l: 'cam' } });
 
 /* ---------- 14. ÉPILOGUE ---------- */
