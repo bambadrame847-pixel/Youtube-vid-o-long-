@@ -4,13 +4,14 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { chaineImage } from '../../studio/image.js'; import { trait } from '../../studio/trait.js'; import { toon } from '../../studio/matiere.js';
 import { vue, avance, vie, ease, seg, clamp, lerp, ressort } from '../../studio/mouvement.js';
-import { PLANS } from './episode.js'; import { DEFS, perso, gant, figurant } from './personnages.js';
+import { DEFS, perso, gant, figurant } from './personnages.js';
 import { DECORS } from './decors.js'; import { OBJ } from './objets.js'; import { pigeon } from './animaux.js';
 import { pose, regard, trajet } from './anime.js'; import { foule } from './foule.js'; import { schema, etiquette } from './schema.js';
 const { sin, cos, PI, abs, min, max, hypot, atan2 } = Math, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), D2 = PI / 180;
 const params = new URLSearchParams(location.search), hauteur = +(params.get('h') ?? 1440);
+const mini = params.has('mini'), { PLANS } = await import(mini ? './miniature.js' : './episode.js'); /* ?mini=1 : scène posée exprès pour la miniature */
 const police = new FontFace('Baloo', 'url(/node_modules/@fontsource/baloo-2/files/baloo-2-latin-800-normal.woff2)', { weight: '800' }); document.fonts.add(await police.load());
-const { DUR, TM, ENV } = await (await fetch(new URL('./times.json', import.meta.url))).json();
+const { DUR, TM, ENV } = mini ? { DUR: PLANS.length * 3, TM: PLANS.map((p, i) => i * 3), ENV: [0] } : await (await fetch(new URL('./times.json', import.meta.url))).json();
 const SHOTS = TM.map((a, i) => [a, TM[i + 1] ?? DUR]);
 const cam = new THREE.PerspectiveCamera(32, 16 / 9, .05, 60), I = chaineImage(cam, hauteur);
 const out = document.getElementById('image'); out.width = I.w; out.height = I.h; const x2 = out.getContext('2d');
@@ -50,7 +51,7 @@ const ctx = { lacet: {}, table: .75,
 const scenes = {}, gens = {}, choses = {};
 function lieu(nom) {
   if (scenes[nom]) return scenes[nom];
-  const D = DECORS[nom](), S = new THREE.Scene(); S.background = new THREE.Color(D.fond); S.environment = envMap; S.environmentIntensity = D.env ?? .34; S.add(D.G);
+  const D = DECORS[nom](), S = new THREE.Scene(); S.background = new THREE.Color(D.fond); S.environment = envMap; S.environmentIntensity = D.env ?? .34; S.add(D.G); if (mini && D.pigeon) (D.pigeon.G ?? D.pigeon).visible = false;
   const he = new THREE.HemisphereLight(...(D.hemi ?? [0xfff6ec, 0xb99080, 1.2])); S.add(he);
   const [p, c, k] = D.soleil, so = new THREE.DirectionalLight(c, k), r = D.dehors ? 7.5 : nom === 'theater' ? 6.5 : 4.4; so.position.set(...p); so.castShadow = true; so.shadow.mapSize.set(4096, 4096); so.shadow.radius = 5; so.shadow.intensity = nom === 'court' ? .8 : .5; so.shadow.bias = -.0005; so.shadow.normalBias = .018; const sc = so.shadow.camera; sc.left = sc.bottom = -r; sc.right = sc.top = r; sc.near = .1; sc.far = 26; so.position.multiplyScalar(1.8); if (!D.dehors) { /* plafond et mur avant ne bloquent pas le soleil */ D.G.traverse(o => { if (o.isMesh && o.geometry.type === 'PlaneGeometry') o.castShadow = false; }); } S.add(so);
   let la = null; if (D.lampe) { la = new THREE.PointLight(D.lampe[1], D.lampe[2], 9, 1.6); la.position.set(...D.lampe[0]); S.add(la); }
@@ -186,4 +187,5 @@ window.grab = (t, q = .97) => { dessine(t); return out.toDataURL('image/jpeg', q
 window.encreBrute = t => { dessine(t, 1); const { w, h } = I, B = new Uint16Array(w * h * 4); if (lireCam(E[iCour].p).k !== 'S') I.R.readRenderTargetPixels(I.encre.a, 0, 0, w, h, B); const m = new Uint8Array(w * h); for (let p = 0; p < m.length; p++) m[p] = B[p * 4 + 2] > 0 ? 1 : 0; return { w, m }; };
 /* mesures : positions de chaque pièce à l'instant t, pour les à-coups et les collisions */
 window.mesure = t => { dessine(t, 2); const o = {}, s = E[iCour]; if (lireCam(s.p).k === 'S') return { i: iCour, o }; for (const id in s.cast) { const P = acteur(id, s.cast[id], s.set), q = m => { const v = V().setFromMatrixPosition(m.matrixWorld); return [v.x, v.y, v.z]; }; o[id] = { r: .4 * P.e, tete: q(P.T.G), mg: q(P.bras[0].m.G), md: q(P.bras[1].m.G), cg: q(P.bras[0].b1), cd: q(P.bras[1].b1), pg: q(P.jambes[0].pied), pd: q(P.jambes[1].pied) }; } o.cam = { p: cam.position.toArray() }; return { i: iCour, o }; };
+window.numeros = t => { dessine(t); const { w, h } = I, B = new Uint8Array(w * h * 4); I.R.readRenderTargetPixels(I.flou.id, 0, 0, w, h, B); return B; };
 window.DUR = DUR; window.SHOTS = SHOTS; window.READY = true;

@@ -60,6 +60,8 @@ try {
         if (n > 25) o.push([i, n]); } return o; }, +a, +b, FPS);
     console.log('plans à regarder [numéro, pixels] :', JSON.stringify(r));
   } else if (mode === 'part') {
+    const carte = await pg.evaluate(() => { const g = document.createElement('canvas').getContext('webgl2'), e = g?.getExtension('WEBGL_debug_renderer_info'); return e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : '?'; });
+    if (/swiftshader|llvmpipe|basic render/i.test(carte)) console.log('CARTE LENTE : la carte graphique n\'est pas utilisée (' + carte + '). Le calcul sera très long.');
     const N = Math.round(await pg.evaluate('window.DUR') * FPS);
     const f0 = Math.floor(N * a / b), f1 = Math.floor(N * (+a + 1) / b);
     const ff = spawn(env.FFMPEG ?? 'ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe',

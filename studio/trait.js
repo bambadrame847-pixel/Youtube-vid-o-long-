@@ -95,19 +95,31 @@ export class PasseEncre extends Pass {
     this.s = plein({ dT: { value: depth }, iT: { value: ids }, px,
       nf: { value: new THREE.Vector2() }, f: { value: 1 }, S: { value: h / 1080 } }, TETE + `
 uniform float f,S;
+/* un pixel isolé (trou de profondeur) prend le numéro qui l'entoure des quatre côtés : sinon un point clignote */
+bool mm(vec4 a,vec4 b){return distance(a.rgb,b.rgb)<.001;}
+vec4 I(vec2 c){vec4 a=texture2D(iT,c);
+  for(float k=1.;k<2.5;k+=1.){vec2 x=vec2(px.x*k,0.),y=vec2(0.,px.y*k);
+    vec4 l=texture2D(iT,c-x);if(!on(l)||mm(l,a))continue;
+    if(mm(l,texture2D(iT,c+x))&&mm(l,texture2D(iT,c-y))&&mm(l,texture2D(iT,c+y)))return l;}
+  return a;}
+/* profondeur sans les pics d'un ou deux pixels de large que laissent les triangles vus par la tranche : médiane de 5 */
+float med(float a,float b,float c,float d,float e){float x=max(min(a,b),min(c,d)),y=min(max(a,b),max(c,d));return max(min(x,y),min(max(x,y),e));}
+float Z(vec2 c){float z=zz(c);vec2 e=vec2(px.x,0.);
+  float m=med(z,zz(c-e),zz(c+e),zz(c-2.*e),zz(c+2.*e));if(abs(z-m)>.008)return m;
+  e=vec2(0.,px.y);m=med(z,zz(c-e),zz(c+e),zz(c-2.*e),zz(c+2.*e));return abs(z-m)>.008?m:z;}
 void main(){
-  vec4 a=texture2D(iT,u);float za=zz(u);vec2 of=vec2(0.);float r=0.;
+  vec4 a=I(u);float za=zz(u);vec2 of=vec2(0.);float r=0.;
   for(int i=0;i<4;i++){
     vec2 d=i==0?vec2(1.,0.):i==1?vec2(-1.,0.):i==2?vec2(0.,1.):vec2(0.,-1.);
     vec2 q=u+d*px;if(q.x<0.||q.y<0.||q.x>1.||q.y>1.)continue;
-    vec4 b=texture2D(iT,q);bool A=on(a),B=on(b);if(!A&&!B)continue;
+    vec4 b=I(q);bool A=on(a),B=on(b);if(!A&&!B)continue;
     float zb=zz(q),dz=abs(za-zb),w=0.,zo=min(za,zb);
     if(A!=B){
-      float zc=A?za:zb,zn=A?zb:za;zo=zc;if(zc<zn+.05)w=A?a.a:b.a;
+      float zc=A?za:zb,zn=A?zb:za;zo=zc;w=(A?a.a:b.a)*smoothstep(0.,.02,zn+.05-zc); /* le trait naît et meurt en douceur au contact d'un meuble */
     }else if(distance(a.rg,b.rg)>.001){
-      w=za<=zb?a.a:b.a;if(min(a.a,b.a)<=0.&&dz<.03)w=0.;
+      w=Z(u)<=Z(q)?a.a:b.a;if(min(a.a,b.a)<=0.&&dz<.03)w=0.;
     }else{
-      float dd=min(abs(zb+zz(u-d*px)-2.*za),dz*1.6);w=za<=zb?a.a:b.a;
+      float ya=Z(u),yb=Z(q),dy=abs(ya-yb),dd=min(abs(yb+Z(u-d*px)-2.*ya),dy*1.6);w=za<=zb?a.a:b.a;
       if(abs(a.b-b.b)>.001){if(min(a.b,b.b)<=0.&&dd<.012)w=0.;else w*=.8;}
       else w*=dd>.035*sqrt(zo)+.01?.85:0.;
     }
