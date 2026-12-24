@@ -15,7 +15,7 @@ Présentateur : Nolan (personnage IA). Format 16:9. Durée estimée : 8 min 19 (
 > I'm Nolan, the AI host of this channel. And here's the plan.
 > Five steps. The idea, the story, the voice, the style, and the animation.
 > Every step gives you something you can see or hear. And at the end, you'll watch the full film.
-> You need two main tools. Claude Code, which writes the animation as code and renders it in the cloud. And ElevenLabs, for the voice.
+> You need two main tools. Claude Code, which writes the animation as code and renders it in the cloud. And an AI voice tool, like ElevenLabs.
 > Let's build it.
 
 ## 3. Pourquoi ces histoires marchent (0:49)
@@ -59,6 +59,7 @@ because of that rule, and an ending that changes its meaning.
 ## 6. La voix (2:48)
 **Écran :** 📱 ElevenLabs sur téléphone : coller le texte, choisir une voix, générer, télécharger.
 > Step three. The voice.
+> The narrator in our film was made with Fish Audio. But I'll show you the steps in ElevenLabs, because the method is the same.
 > Open ElevenLabs in your phone's browser, and go to text to speech.
 > Paste your script. Then try a few voices on the same two sentences. Not the whole script. Just two sentences.
 > Choose the one that sounds like it's telling you a secret, not reading you the news.

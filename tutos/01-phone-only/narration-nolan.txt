@@ -5,7 +5,7 @@ I'll show you exactly how we fixed it, and the one mistake that can ruin your ch
 I'm Nolan, the AI host of this channel. And here's the plan.
 Five steps. The idea, the story, the voice, the style, and the animation.
 Every step gives you something you can see or hear. And at the end, you'll watch the full film.
-You need two main tools. Claude Code, which writes the animation as code and renders it in the cloud. And ElevenLabs, for the voice.
+You need two main tools. Claude Code, which writes the animation as code and renders it in the cloud. And an AI voice tool, like ElevenLabs.
 Let's build it.
 But first, why do people watch these stories until the end?
 It's not the drawing. Some of the biggest ones are just simple characters on a simple background.
@@ -29,6 +29,7 @@ Three. Is the ending hidden at the beginning?
 Listen to this line. "Then they stopped hugging." It sounds like a small detail, right?
 Remember it. It's actually the answer to the whole story.
 Step three. The voice.
+The narrator in our film was made with Fish Audio. But I'll show you the steps in ElevenLabs, because the method is the same.
 Open ElevenLabs in your phone's browser, and go to text to speech.
 Paste your script. Then try a few voices on the same two sentences. Not the whole script. Just two sentences.
 Choose the one that sounds like it's telling you a secret, not reading you the news.
