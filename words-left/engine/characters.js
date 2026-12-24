@@ -18,7 +18,7 @@ function badge(p, c, emit, s) {
   return `<g transform="translate(300 ${BADGE.icon === 'bubble' ? 520 : 492}) scale(${s.badge || 1})"><clipPath id="lv"><rect x="-80" y="${56 - 116 * k}" width="160" height="${116 * k}"/></clipPath>
     <path d="${d}" fill="${on ? col : c('#77777d')}"/><path d="${d}" transform="scale(.8)" fill="${c('#17131f')}"/>
     <g clip-path="url(#lv)"><path d="${d}" transform="scale(.74)" fill="${on ? col : 'none'}"/></g>
-    <text y="${BADGE.icon === 'bubble' ? (txt.length < 3 ? 15 : 9) : 18}" font-family="Liberation Sans,Arial" font-weight="900" font-size="${BADGE.icon === 'bubble' ? [70, 70, 56, 44, 36][txt.length] || 34 : txt.length > 2 ? 40 : 52}" text-anchor="middle" fill="${on ? '#fff' : c('#8d8d94')}" stroke="${c('#17131f')}" stroke-width="7" paint-order="stroke">${txt}</text></g>`;
+    <text y="${BADGE.icon === 'bubble' ? (txt.length < 3 ? 15 : 9) : 18}" font-family="Liberation Sans,Arial" font-weight="900" font-size="${BADGE.icon === 'bubble' ? [70, 70, 56, 44, 36][txt.length] || 34 : txt.length > 2 ? 40 : 52}" text-anchor="middle" fill="${on ? '#fff' : emit ? '#8f8fa0' : '#c5c5d2'}" stroke="${c('#17131f')}" stroke-width="7" paint-order="stroke">${txt}</text></g>`;
 }
 const POSE = { la:[14,8], ra:[-14,-8], ll:[5,0], rl:[-5,0], lean:0, head:0, eyes:'open', look:[0,0], mouth:'flat', brow:0, feet:0, turn:0, leg:1, back:false };
 

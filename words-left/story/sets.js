@@ -68,3 +68,28 @@ export function bedroom() {
 
 // open storybook
 export function book(s) { const g = new THREE.Group(); for (const d of [-1, 1]) { put(g, B(.27, .34, .02), mat('#a33f52'), d * .135, 0, -.012, 0, -d * .3); put(g, B(.25, .31, .03), mat('#fdf3e2'), d * .13, 0, .012, 0, -d * .3); for (let i = 0; i < 4; i++) put(g, B(.17, .013, .004), mat('#8d83a0'), d * .13, .09 - i * .06, .032, 0, -d * .3); } s.add(g); return g; }
+
+// A paper speech bubble carrying a small picture: lines | star | moon | crown | ship | dots
+export function bubble(s, icon = 'lines', dir = 1, ink = '#4a4d85') {
+  const t = canvasTex(320, 288, (g, w, h) => {
+    const body = () => { g.beginPath(); g.roundRect(30, 24, 260, 176, 52); g.closePath(); g.moveTo(dir > 0 ? 80 : 240, 190); g.lineTo(dir > 0 ? 62 : 258, 262); g.lineTo(dir > 0 ? 150 : 170, 190); };
+    g.lineJoin = 'round'; body(); g.strokeStyle = '#22a994'; g.lineWidth = 22; g.stroke(); body(); g.fillStyle = '#fffaf0'; g.fill();
+    g.fillStyle = g.strokeStyle = ink; g.lineWidth = 15; g.lineCap = 'round'; const ln = (...p) => { g.beginPath(); p.forEach(([x, y]) => g.lineTo(x, y)); g.stroke(); }, fl = (...p) => { g.beginPath(); p.forEach(([x, y]) => g.lineTo(x, y)); g.fill(); };
+    if (icon === 'lines') { ln([80, 82], [240, 82]); ln([80, 114], [222, 114]); ln([80, 146], [180, 146]); }
+    if (icon === 'dots') for (const x of [105, 160, 215]) { g.beginPath(); g.arc(x, 112, 15, 0, 7); g.fill(); }
+    if (icon === 'star') { g.fillStyle = '#f0a03c'; fl(...Array.from({ length: 10 }, (_, k) => { const a = k * Math.PI / 5 - Math.PI / 2, r = k % 2 ? 27 : 62; return [160 + Math.cos(a) * r, 116 + Math.sin(a) * r]; })); }
+    if (icon === 'moon') { g.fillStyle = '#7f86c2'; g.beginPath(); g.arc(160, 112, 58, 0, 7); g.fill(); g.fillStyle = '#fffaf0'; g.beginPath(); g.arc(186, 96, 50, 0, 7); g.fill(); }
+    if (icon === 'crown') { g.fillStyle = '#f0a03c'; fl([98, 158], [90, 76], [130, 112], [160, 58], [190, 112], [230, 76], [222, 158]); }
+    if (icon === 'ship') { fl([88, 132], [232, 132], [206, 170], [114, 170]); g.fillStyle = '#d98f8f'; fl([166, 50], [166, 122], [224, 122]); g.fillStyle = '#7f86c2'; fl([154, 64], [154, 122], [104, 122]); }
+  });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(1, .9), new THREE.MeshBasicMaterial({ map: t, color: '#c4c0cc', transparent: true, side: 2, depthWrite: false })); m.visible = false; m.renderOrder = 5; s.add(m); return m;
+}
+
+// A pram. The baby stands inside: its legs are hidden by the basket.
+export function pram(s) {
+  const g = new THREE.Group(), blue = mat('#5f8f94'), cream = mat('#f3e4d0'), wh = [];
+  put(g, B(1.15, .5, .7), blue, 0, .72, 0); put(g, B(1.23, .09, .78), cream, 0, .98, 0); for (const x of [-.36, 0, .36]) put(g, new THREE.CircleGeometry(.07, 20), cream, x, .72, .36);
+  const hood = new THREE.Shape(); hood.moveTo(-.6, 0); hood.absarc(0, 0, .8, Math.PI * .97, Math.PI * .03, true); hood.lineTo(-.6, 0); put(g, new THREE.ExtrudeGeometry(hood, { depth: .12, bevelEnabled: false }), mat('#497277'), 0, 1, -.4);
+  for (const x of [-.4, .4]) { const w = new THREE.Group(); put(w, new THREE.TorusGeometry(.23, .035, 10, 30), mat('#3f3a58'), 0, 0, 0); for (let i = 0; i < 3; i++) put(w, B(.03, .44, .03), cream, 0, 0, 0, 0, 0, i * Math.PI / 3); w.position.set(x, .26, .4); g.add(w); wh.push(w); }
+  s.add(g); g.userData.wheels = wh; return g;
+}

@@ -1,1 +1,111 @@
-{ "duration": 6, "music": [{ "from": 0, "to": 3, "mood": "playful" }, { "from": 3, "to": 6, "mood": "sad" }], "fx": [{ "t": 1.5, "name": "coin" }, { "t": 4.4, "name": "powerdown", "gain": 0.7 }] }
+{
+ "duration": 15.5,
+ "music": [
+  {
+   "from": 0,
+   "to": 6.1,
+   "mood": "playful",
+   "gain": 0.9
+  },
+  {
+   "from": 8.8,
+   "to": 11.2,
+   "mood": "sad",
+   "gain": 0.9
+  },
+  {
+   "from": 11.2,
+   "to": 15.5,
+   "mood": "warm",
+   "gain": 1
+  }
+ ],
+ "fx": [
+  {
+   "t": [
+    0.05,
+    1.18,
+    3.25
+   ],
+   "name": "whoosh",
+   "gain": 0.6
+  },
+  {
+   "t": 2.37,
+   "name": "sparkle"
+  },
+  {
+   "t": [
+    3.55,
+    4.0,
+    4.45,
+    4.9,
+    5.3
+   ],
+   "name": "pop"
+  },
+  {
+   "t": 6.05,
+   "name": "pop"
+  },
+  {
+   "t": 6.55,
+   "name": "powerdown"
+  },
+  {
+   "t": 7.95,
+   "name": "thud",
+   "gain": 0.5
+  },
+  {
+   "t": 7.2,
+   "name": "wind",
+   "gain": 1.2
+  },
+  {
+   "t": [
+    9.2,
+    9.45,
+    9.7,
+    9.95
+   ],
+   "name": "step",
+   "gain": 0.4
+  },
+  {
+   "t": 10.47,
+   "name": "thud",
+   "gain": 0.7
+  },
+  {
+   "t": [
+    11.7,
+    12.3,
+    12.9,
+    13.8,
+    14.4
+   ],
+   "name": "pop",
+   "gain": 0.6
+  },
+  {
+   "t": [
+    12,
+    12.4,
+    12.8,
+    13.2,
+    13.6,
+    14,
+    14.3,
+    14.6
+   ],
+   "name": "tick",
+   "gain": 0.8
+  },
+  {
+   "t": 15.0,
+   "name": "beep",
+   "gain": 0.5
+  }
+ ]
+}
