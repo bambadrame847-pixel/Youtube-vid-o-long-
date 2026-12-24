@@ -1,0 +1,102 @@
+[
+ {
+  "what": "tag Mané",
+  "sfx": "pop",
+  "at": 0.295
+ },
+ {
+  "what": "cut",
+  "sfx": "whoosh_a",
+  "at": 3.033
+ },
+ {
+  "what": "tag Coman",
+  "sfx": "pop",
+  "at": 3.544
+ },
+ {
+  "what": "tag Ibañez",
+  "sfx": "pop",
+  "at": 7.689
+ },
+ {
+  "what": "tag Coman",
+  "sfx": "pop",
+  "at": 10.7
+ },
+ {
+  "what": "tag Ibañez",
+  "sfx": "pop",
+  "at": 16.689
+ },
+ {
+  "what": "tag Mané",
+  "sfx": "pop",
+  "at": 23.609
+ },
+ {
+  "what": "tag Mané",
+  "sfx": "pop",
+  "at": 27.221
+ },
+ {
+  "what": "cut",
+  "sfx": "whoosh_b",
+  "at": 28.483
+ },
+ {
+  "what": "tag Mendy",
+  "sfx": "pop",
+  "at": 28.983
+ },
+ {
+  "what": "flash",
+  "sfx": "flash",
+  "at": 32.916
+ },
+ {
+  "what": "tag Mané",
+  "sfx": "pop",
+  "at": 32.976
+ },
+ {
+  "what": "cut",
+  "sfx": "whoosh_a",
+  "at": 35.833
+ },
+ {
+  "what": "tag Al-Hamdan",
+  "sfx": "pop",
+  "at": 39.779
+ },
+ {
+  "what": "cut",
+  "sfx": "whoosh_b",
+  "at": 46.4
+ },
+ {
+  "what": "tag Mendy",
+  "sfx": "pop",
+  "at": 46.495
+ },
+ {
+  "what": "flash",
+  "sfx": "flash",
+  "at": 50.316
+ },
+ {
+  "what": "click Subscribe",
+  "sfx": "click",
+  "at": 52.15
+ },
+ {
+  "what": "click bell",
+  "sfx": "click",
+  "at": 52.8
+ },
+ {
+  "what": "bell",
+  "sfx": "bell",
+  "at": 52.84
+ }
+]
