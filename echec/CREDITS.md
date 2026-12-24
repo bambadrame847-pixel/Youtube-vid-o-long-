@@ -1,0 +1,5 @@
+- Emojis animés : Noto Emoji Animation, Google (CC BY 4.0)
+- Polices : League Gothic, Anton, Great Vibes, Syne, Fredoka, Unbounded (SIL OFL)
+- Voix : Fish Audio, voix publique "motivation stable"
+- Musique : "alone" (Free sad type beat), via TikTok @jh.songss. Droits à vérifier avant publication. Le fichier source (music.wav) n'est pas dans ce dépôt, qui est public.
+- Éléments 3D, animation et bruitages : créés pour cette vidéo (scripts dans src/)
