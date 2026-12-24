@@ -1,0 +1,25 @@
+{
+  "name": "youtube-vid-o-long-",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bambadrame847-pixel/Youtube-vid-o-long-.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/bambadrame847-pixel/Youtube-vid-o-long-/issues"
+  },
+  "homepage": "https://github.com/bambadrame847-pixel/Youtube-vid-o-long-#readme",
+  "type": "module",
+  "dependencies": {
+    "puppeteer-core": "^26.3.0",
+    "three": "^0.188.0"
+  }
+}
