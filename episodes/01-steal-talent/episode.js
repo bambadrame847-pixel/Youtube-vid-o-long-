@@ -46,7 +46,7 @@ s("H: Who is that, anyway?", "close h -20 3", { h: { l: 'photo', f: 'curieux', a
 s("G: Nobody. Somebody brave. Eat.", "close g 10 2", { g: { f: 'gene', l: 'h', a: ['table', 'table'] } });
 s("You need a plate. Top shelf.", "W:shelf", { cache: ['o'], h: { p: [1.45, -1.28, 172], sit: 0, a: ['rest', 'grab'], f: 'effort', l: 'tin' }, g: { l: 'h' }, o: { l: 'h' }, sfx: 'chair' });
 s("G: Don't touch the TIN!", "close g -10 2 push", { g: { f: 'crie', a: ['reach', 'point'] } });
-s("H: Why?", "close h 32 6", { h: { p: [1.45, -1.28, -45], l: 'g', f: 'blase', a: ['rest', 'grab'] } });
+s("H: Why?", "close h 32 6", { h: { p: [1.45, -1.28, -45], l: 'g', f: 'blase', a: ['rest', 'open'] } });
 s("G: It's a TIN.", "xc g 4 2", { g: { f: 'inquiet', a: ['head', 'head'] } });
 s("She said the same thing about yogurt.", "two h g 10 6", { h: { l: 'cam' } });
 s("So you touch the tin.", "xc tin 14 -4 push", { h: { a: ['rest', 'grab'], l: 'tin' } });
