@@ -6,3 +6,4 @@ tutos/**/montage/clips/
 tutos/**/montage/out/
 tutos/**/videos/
 tutos/**/motion/out/
+__pycache__/
