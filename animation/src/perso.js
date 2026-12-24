@@ -7,9 +7,19 @@ export const CAST = {
   girl: { skin:'#e9b48c', skin2:'#d99b70', hair:'#7b3b24', top:'#c86fc9', body:'#c86fc9', body2:'#a953ad', leg:'#f3e6cd', shoe:'#6d2f73', hairStyle:'buns', skirt:true },
   volt: { skin:'#e8bfa3', skin2:'#d2a283', hair:'#d9d6d0', top:'#4a3b78', body:'#4a3b78', body2:'#392c61', leg:'#392c61', shoe:'#1d1830', hairStyle:'old', tie:'#e0b13c' },
 };
-const POSE = { la:[14,8], ra:[-14,-8], ll:[5,0], rl:[-5,0], lean:0, head:0, eyes:'open', look:[0,0], mouth:'flat', brow:0, pct:100 };
+const V = (skin, skin2, hair, top, body2, leg, hairStyle, o = {}) => ({ skin, skin2, hair, top, body: top, body2, leg, shoe: '#22202e', hairStyle, ...o });
+Object.assign(CAST, {
+  a: V('#8a5a3c','#74482e','#1f1a1e','#d18b3c','#a8692a','#4a4468','short'),
+  b: V('#f0c6a4','#dba67f','#b5532f','#5a86b5','#456a92','#33415f','bob'),
+  c: V('#d5a076','#bd865c','#4d6b4f','#7a9a63','#38503a','#4d3b33','cap'),
+  d: V('#6f4630','#5c3825','#17131a','#c2536a','#97394f','#e9d9ba','buns',{skirt:true}),
+  e: V('#e9b893','#d39d77','#e0b45a','#8d6bb0','#6c4d8e','#3b3558','short'),
+  f: V('#b97c52','#a26841','#2a1c1c','#3f9c98','#2b7a77','#e9d9ba','bob',{skirt:true}),
+  baby: V('#edbd98','#d9a27b','#6b4030','#f3e6cd','#d9c49d','#f3e6cd','tuft',{skirt:true}),
+});
+const POSE = { la:[14,8], ra:[-14,-8], ll:[5,0], rl:[-5,0], lean:0, head:0, eyes:'open', look:[0,0], mouth:'flat', brow:0, pct:100, feet:0, turn:0 };
 
-export function perso(spec, pose = {}, emit = false) {
+export function perso(spec, pose = {}, emit = false, res = 1) {
   const s = typeof spec === 'string' ? CAST[spec] : spec, p = { ...POSE, ...pose };
   const c = k => emit ? '#000' : k;
   const G = (inner, tr = '') => `<g ${emit ? '' : 'filter="url(#lay)"'} ${tr}>${inner}</g>`;
@@ -55,20 +65,24 @@ export function perso(spec, pose = {}, emit = false) {
     buns: `<path d="M194 214Q196 122 300 120Q404 122 406 214Q360 196 330 152Q290 204 194 214Z" fill="${c(s.hair)}"/>`,
     old: `<g fill="${c(s.hair)}">${curls([[190,232,30],[184,268,24],[410,232,30],[416,268,24]])}<path d="M300 296Q250 270 222 312Q206 330 190 322Q212 360 262 344Q288 336 300 318Q312 336 338 344Q388 360 410 322Q394 330 378 312Q350 270 300 296Z"/></g>`,
     cap: `<path d="M196 196Q206 104 300 104Q394 104 404 196Z" fill="${c(s.hair)}"/><path d="M190 190H440Q430 214 400 212H196Z" fill="${c(s.body2)}"/>`,
+    tuft: `<path d="M262 132Q290 60 318 84Q296 92 304 108Q340 84 340 134Q300 116 262 132Z" fill="${c(s.hair)}"/>`,
     bob: `<path d="M186 330Q170 112 300 110Q430 112 414 330L384 324Q392 210 352 176Q290 210 224 196Q210 240 216 324Z" fill="${c(s.hair)}"/>`,
     short: `<path d="M194 216Q184 112 300 110Q416 112 406 216Q390 170 350 160Q280 176 222 160Q200 180 194 216Z" fill="${c(s.hair)}"/>` }[s.hairStyle] || '';
   const face = `<circle cx="196" cy="256" r="24" fill="${c(s.skin2)}"/><circle cx="404" cy="256" r="24" fill="${c(s.skin2)}"/>
     <path d="M200 210Q204 124 300 124Q396 124 400 210L394 296Q380 368 300 372Q220 368 206 296Z" fill="${c(s.skin)}"/>
-    <g fill="${c('#e2574c')}" opacity=".28"><circle cx="230" cy="298" r="22"/><circle cx="370" cy="298" r="22"/></g>
-    ${eye(256)}${eye(344)}${brow(256, -1)}${brow(344, 1)}<path d="M300 254L318 292H290Z" fill="${c(s.skin2)}"/>`;
-  const head = `<g transform="rotate(${p.head} 300 370)">${back ? G(back) : ''}${G(face + (s.hairStyle === 'old' ? '' : mouth))}${front ? G(front) : ''}</g>`;
+    <g transform="translate(${p.turn} 0)"><g fill="${c('#e2574c')}" opacity=".28"><circle cx="230" cy="298" r="22"/><circle cx="370" cy="298" r="22"/></g>
+    ${eye(256)}${eye(344)}${brow(256, -1)}${brow(344, 1)}<path d="M300 254L318 292H290Z" fill="${c(s.skin2)}"/>${s.hairStyle === 'old' ? '' : mouth}</g>`;
+  const head = `<g transform="rotate(${p.head} 300 370)">${back ? G(back) : ''}${G(face)}${front ? G(front) : ''}</g>`;
   const legY = s.skirt ? 670 : 640, L = (952 - 34 - legY) / 2;
-  const legs = limb(334, legY, p.ll, L, L, s.skirt ? 40 : 62, s.leg, shoe(1)) + limb(266, legY, p.rl, L, L, s.skirt ? 40 : 62, s.leg, shoe(-1));
+  const legs = limb(334, legY, p.ll, L, L, s.skirt ? 40 : 62, s.leg, shoe(p.feet || 1)) + limb(266, legY, p.rl, L, L, s.skirt ? 40 : 62, s.leg, shoe(p.feet || -1));
   const armL = limb(380, 424, p.la, 100, 88, 46, s.top, hand), armR = limb(220, 424, p.ra, 100, 88, 46, s.top, hand);
   const top = `<g transform="rotate(${p.lean} 300 650)">${p.armsFront ? '' : armL + armR}${G(neck)}${G(torso)}${G(extra)}${G(battery)}${p.armsFront ? armL + armR : ''}${head}</g>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="-75 0 750 1000"><defs>
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${900 * res}" height="${1200 * res}" viewBox="-75 0 750 1000"><defs>
     <filter id="lay" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="3" dy="6" stdDeviation="4" flood-color="#1a0f24" flood-opacity=".5"/></filter>
     <filter id="cut" x="-5%" y="-5%" width="110%" height="110%"><feMorphology in="SourceAlpha" operator="erode" radius="1.5" result="e"/><feComponentTransfer in="e" result="h"><feFuncA type="linear" slope="30" intercept="-22"/></feComponentTransfer><feMorphology in="h" operator="dilate" radius="9" result="d"/><feFlood flood-color="${emit ? '#000' : '#f6ead4'}"/><feComposite in2="d" operator="in" result="b"/>
       <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" result="n"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0 0 0 -.15" result="g"/><feMerge result="m"><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge><feComposite in="g" in2="m" operator="in" result="gg"/><feMerge><feMergeNode in="m"/>${emit ? '' : '<feMergeNode in="gg"/>'}</feMerge></filter></defs>
     <g filter="url(#cut)">${legs}${top}</g></svg>`;
 }
+
+// Position (repère du personnage, en mètres) du bout d'une main
+export function handAt(pose, side, h) { const [a, b] = pose[side], X = (side === 'la' ? 380 : 220) + Math.sin(rad(a)) * 100 + Math.sin(rad(b)) * 118, Y = 424 + Math.cos(rad(a)) * 100 + Math.cos(rad(b)) * 118; return [(X - 300) * h / 1000, (960 - Y) * h / 1000]; }
