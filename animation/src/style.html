@@ -1,0 +1,23 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#111}canvas{display:block}#v{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 55%,#0b061c99)}#c{position:absolute;left:0;right:0;bottom:330px;text-align:center;font:900 92px "Liberation Sans",Arial;color:#fff;-webkit-text-stroke:18px #140d24;paint-order:stroke fill}#c b{color:#ff5a4d}.s{display:flex;justify-content:center;align-items:flex-end;height:100vh;background:#4a3a66}.s div{text-align:center;font:900 44px "Liberation Sans",Arial;color:#f6ead4}</style>
+<script type=importmap>{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<body><script type=module>
+import {perso} from './perso.js'; import {town,addPerso,render,THREE} from './monde.js';
+const q=new URLSearchParams(location.search).get('s'),W=innerWidth,H=innerHeight;
+const P={sa:{skin:'#8a5a3c',skin2:'#74482e',hair:'#1f1a1e',top:'#d18b3c',body2:'#a8692a',leg:'#4a4468',shoe:'#22202e',hairStyle:'short'},sb:{skin:'#f0c6a4',skin2:'#dba67f',hair:'#b5532f',top:'#5a86b5',body2:'#456a92',leg:'#33415f',shoe:'#22202e',hairStyle:'bob'},sc:{skin:'#d5a076',skin2:'#bd865c',hair:'#4d6b4f',top:'#7a9a63',body2:'#38503a',leg:'#4d3b33',shoe:'#22202e',hairStyle:'cap'}};
+const cap=t=>{document.body.insertAdjacentHTML('beforeend','<div id=v></div><div id=c>'+t+'</div>')};
+const cam=(x,y,z,tx,ty,tz,f)=>{const c=new THREE.PerspectiveCamera(f,W/H,.1,80);c.position.set(x,y,z);c.lookAt(tx,ty,tz);return c};
+if(q==='fiche'){document.body.innerHTML='<div class=s>'+[['milo','MILO',{pct:1,mouth:'smile',ra:[-20,-150],brow:-4},900],['girl','THE GIRL',{pct:0,mouth:'worry',brow:-9,la:[18,6]},640],['volt','MR. VOLT',{pct:99,eyes:'half',brow:5,la:[32,-60],ra:[-32,60]},900]].map(([k,n,p,h])=>`<div><img height=${h} src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(perso(k,p))}"><p>${n}</p></div>`).join('')+'</div>'}
+if(q==='rue'){const s=town();
+ await addPerso(s,'milo',{pct:1,eyes:'wide',look:[0,7],mouth:'worry',brow:-10,head:4,la:[30,-120],ra:[-22,-8]},{x:.05,z:1.2,h:2.05,light:.9});
+ await addPerso(s,P.sa,{pct:63,look:[8,0],mouth:'flat',brow:-6},{x:-1.75,z:-1.6,h:1.95,rot:.25});
+ await addPerso(s,P.sb,{pct:38,look:[-8,0],mouth:'worry',brow:-8,la:[20,-30]},{x:1.75,z:-2.2,h:1.85,rot:-.25});
+ await addPerso(s,P.sc,{pct:71,look:[6,0]},{x:-1,z:-5,h:1.95});await addPerso(s,P.sb,{pct:24,mouth:'worry'},{x:1.2,z:-7,h:1.85});
+ render(s,cam(0,1.05,4.9,0,1.28,0,46),W,H);cap('at <b>one percent</b>')}
+if(q==='calin'){const s=town({dusk:0,lit:0});
+ await addPerso(s,'milo',{pct:50,eyes:'closed',mouth:'smile',brow:-6,head:12,la:[42,30],ra:[-14,30]},{x:-.24,z:.95,h:2.05,light:4,tilt:-.05});
+ await addPerso(s,'girl',{pct:50,eyes:'closed',mouth:'smile',brow:-5,head:-10,ra:[-84,-98],la:[-52,-84],armsFront:true},{x:.4,z:1.12,h:1.4,light:1.5,tilt:.13});
+ await addPerso(s,P.sa,{pct:20,eyes:'wide',look:[8,0],mouth:'open',brow:-8},{x:-1.45,z:-2.4,h:1.95,rot:.2,light:.5});
+ await addPerso(s,P.sb,{pct:12,eyes:'wide',look:[-8,0],mouth:'open',brow:-8},{x:1.6,z:-2.8,h:1.85,rot:-.2,light:.5});
+ render(s,cam(.3,1.05,4.6,.08,1.22,0,46),W,H,.35);cap('So she <b style="color:#ffc04d">hugged him</b>')}
+document.title='ok';
+</script>
