@@ -7,6 +7,12 @@ Five steps. The idea, the story, the voice, the style, and the animation.
 Every step gives you something you can see or hear. And at the end, you'll watch the full film.
 You need two main tools. Claude Code, which writes the animation as code and renders it in the cloud. And an AI voice tool, like ElevenLabs.
 Let's build it.
+And you won't have to remember any of this.
+I put our whole method into one free skill for Claude Code. The link is in the description.
+A skill is a folder of instructions and tools that Claude follows. This one has the paper characters, the captions, the sound, and every step we're about to see.
+Give Claude Code the link, and ask it to install the skill. Then just say: "I want to make an animated story."
+It gives you ideas. It checks your script. And after every step, it stops and waits for your decision.
+But the choices are still yours. And good choices make good videos. So let me show you how to make them.
 But first, why do people watch these stories until the end?
 It's not the drawing. Some of the biggest ones are just simple characters on a simple background.
 It's three things. A rule you understand instantly. A problem that gets worse every few seconds. And a picture that changes with almost every sentence.

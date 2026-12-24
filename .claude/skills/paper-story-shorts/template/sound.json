@@ -1,0 +1,1 @@
+{ "duration": 6, "music": [{ "from": 0, "to": 3, "mood": "playful" }, { "from": 3, "to": 6, "mood": "sad" }], "fx": [{ "t": 1.5, "name": "coin" }, { "t": 4.4, "name": "powerdown", "gain": 0.7 }] }

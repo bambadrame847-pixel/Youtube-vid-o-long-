@@ -18,6 +18,15 @@ Présentateur : Nolan (personnage IA). Format 16:9. Durée estimée : 8 min 19 (
 > You need two main tools. Claude Code, which writes the animation as code and renders it in the cloud. And an AI voice tool, like ElevenLabs.
 > Let's build it.
 
+## 2 bis. Le skill gratuit (à enregistrer)
+**Écran :** 📱 le lien dans la description, l'installation, puis la première réponse du skill. **Nolan :** téléphone.
+> And you won't have to remember any of this.
+> I put our whole method into one free skill for Claude Code. The link is in the description.
+> A skill is a folder of instructions and tools that Claude follows. This one has the paper characters, the captions, the sound, and every step we're about to see.
+> Give Claude Code the link, and ask it to install the skill. Then just say: "I want to make an animated story."
+> It gives you ideas. It checks your script. And after every step, it stops and waits for your decision.
+> But the choices are still yours. And good choices make good videos. So let me show you how to make them.
+
 ## 3. Pourquoi ces histoires marchent (0:49)
 **Écran :** 🎬 trois extraits, avec un compteur de batterie qui descend. **Nolan :** réfléchit.
 > But first, why do people watch these stories until the end?
