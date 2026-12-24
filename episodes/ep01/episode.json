@@ -1,0 +1,757 @@
+{
+ "source": "src/source.mp4",
+ "interp": [
+  {
+   "file": "i_A0.mkv",
+   "start": 0.0
+  },
+  {
+   "file": "i_A1.mkv",
+   "start": 1.2
+  },
+  {
+   "file": "i_A2.mkv",
+   "start": 2.4
+  },
+  {
+   "file": "i_B0.mkv",
+   "start": 3.8
+  },
+  {
+   "file": "i_B1.mkv",
+   "start": 5.0
+  },
+  {
+   "file": "i_B2.mkv",
+   "start": 6.2
+  },
+  {
+   "file": "i_B3.mkv",
+   "start": 7.4
+  },
+  {
+   "file": "i_B4.mkv",
+   "start": 8.6
+  },
+  {
+   "file": "i_B5.mkv",
+   "start": 9.8
+  }
+ ],
+ "tracks": "tracks.json",
+ "handle": "@BAMBIX",
+ "voice": "voice.wav",
+ "words_file": "words.json",
+ "final_name": "BAMBIX_ep01_mane_al_ahli.mp4",
+ "tag_max": 1.15,
+ "mask_rects": [
+  [
+   1712,
+   32,
+   1842,
+   132
+  ]
+ ],
+ "mask_text": {
+  "y": [
+   872,
+   932
+  ],
+  "w": 245,
+  "segs": [
+   [
+    0,
+    4.7,
+    1251,
+    75.3
+   ],
+   [
+    3.7,
+    11.2,
+    -73,
+    75.3
+   ]
+  ]
+ },
+ "edl": [
+  {
+   "from": 0.3,
+   "to": 1.6,
+   "speed": 0.42
+  },
+  {
+   "freeze": 0.2
+  },
+  {
+   "from": 3.88,
+   "to": 4.1,
+   "speed": 0.25
+  },
+  {
+   "freeze": 1.6
+  },
+  {
+   "from": 4.1,
+   "to": 4.55,
+   "speed": 0.42
+  },
+  {
+   "from": 4.55,
+   "to": 4.9,
+   "speed": 0.35
+  },
+  {
+   "freeze": 1.2
+  },
+  {
+   "from": 4.9,
+   "to": 5.14,
+   "speed": 0.25
+  },
+  {
+   "freeze": 2.2
+  },
+  {
+   "from": 5.14,
+   "to": 5.46,
+   "speed": 0.25
+  },
+  {
+   "freeze": 0.5
+  },
+  {
+   "from": 5.46,
+   "to": 5.9,
+   "speed": 0.25
+  },
+  {
+   "freeze": 2.6
+  },
+  {
+   "from": 5.9,
+   "to": 6.0,
+   "speed": 0.25
+  },
+  {
+   "from": 6.0,
+   "to": 7.3,
+   "speed": 0.305
+  },
+  {
+   "from": 7.3,
+   "to": 7.9,
+   "speed": 0.35
+  },
+  {
+   "freeze": 2.4
+  },
+  {
+   "from": 7.9,
+   "to": 8.1,
+   "speed": 0.25
+  },
+  {
+   "freeze": 1.5
+  },
+  {
+   "from": 0,
+   "to": 0.36,
+   "speed": 0.25
+  },
+  {
+   "freeze": 2.6
+  },
+  {
+   "from": 0.36,
+   "to": 1.0,
+   "speed": 0.25
+  },
+  {
+   "freeze": 0.55
+  },
+  {
+   "from": 8.3,
+   "to": 9.1,
+   "speed": 0.28
+  },
+  {
+   "from": 9.1,
+   "to": 9.42,
+   "speed": 0.25
+  },
+  {
+   "freeze": 2.6
+  },
+  {
+   "from": 9.42,
+   "to": 9.6,
+   "speed": 0.25
+  },
+  {
+   "freeze": 0.9
+  },
+  {
+   "from": 9.6,
+   "to": 9.9,
+   "speed": 0.25
+  },
+  {
+   "from": 1.2,
+   "to": 2.0,
+   "speed": 0.25
+  },
+  {
+   "from": 2.0,
+   "to": 3.3,
+   "speed": 0.43
+  },
+  {
+   "freeze": 1.2
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "follow": "mane_a",
+   "dx": -60,
+   "body": 0.42,
+   "w": 880,
+   "band": 1300
+  },
+  {
+   "t": 3.27,
+   "follow": "mane_a",
+   "dx": -60,
+   "body": 0.42,
+   "w": 880,
+   "band": 1300
+  },
+  {
+   "t": 3.3,
+   "follow": "coman",
+   "dx": -60,
+   "body": 0.45,
+   "cut": true,
+   "w": 880,
+   "band": 1300
+  },
+  {
+   "t": 4.8,
+   "follow": "coman",
+   "dx": -60,
+   "body": 0.45,
+   "w": 880,
+   "band": 1300
+  },
+  {
+   "t": 5.5,
+   "follow": "coman",
+   "dx": 480,
+   "body": 0.45,
+   "w": 880,
+   "band": 1300
+  },
+  {
+   "t": 6.0,
+   "follow": "coman",
+   "dx": 480,
+   "body": 0.45,
+   "w": 880,
+   "band": 1300
+  },
+  {
+   "t": 7.2,
+   "follow": "ibanez",
+   "dx": -150,
+   "body": 0.42,
+   "w": 880,
+   "band": 1300
+  },
+  {
+   "t": 10.0,
+   "follow": "ibanez",
+   "dx": -150,
+   "body": 0.42,
+   "w": 880,
+   "band": 1300
+  },
+  {
+   "t": 10.7,
+   "follow": "coman",
+   "dx": 60,
+   "body": 0.45,
+   "w": 880,
+   "band": 1300
+  },
+  {
+   "t": 14.6,
+   "follow": "coman",
+   "dx": 60,
+   "body": 0.45,
+   "w": 880,
+   "band": 1300
+  },
+  {
+   "t": 15.6,
+   "follow": "ibanez",
+   "dx": -120,
+   "body": 0.45,
+   "w": 880,
+   "band": 1300
+  },
+  {
+   "t": 18.6,
+   "follow": "ibanez",
+   "dx": -120,
+   "body": 0.45,
+   "w": 880,
+   "band": 1300
+  },
+  {
+   "t": 19.6,
+   "follow": "ball",
+   "dx": 40,
+   "body": 0,
+   "dy": -220,
+   "w": 880,
+   "band": 1300
+  },
+  {
+   "t": 21.6,
+   "follow": "ball",
+   "dx": 40,
+   "body": 0,
+   "dy": -220,
+   "w": 880,
+   "band": 1300
+  },
+  {
+   "t": 23.3,
+   "x": 520,
+   "y": 450,
+   "w": 880,
+   "band": 1300
+  },
+  {
+   "t": 24.1,
+   "follow": "mane",
+   "dx": 200,
+   "body": 0.6,
+   "w": 900,
+   "band": 1280
+  },
+  {
+   "t": 29.35,
+   "follow": "mane",
+   "dx": 200,
+   "body": 0.6,
+   "w": 900,
+   "band": 1280
+  },
+  {
+   "t": 29.4,
+   "follow": "mendy",
+   "dx": -20,
+   "body": 0.3,
+   "cut": true,
+   "w": 880,
+   "band": 1300
+  },
+  {
+   "t": 33.2,
+   "follow": "mendy",
+   "dx": -20,
+   "body": 0.3,
+   "w": 880,
+   "band": 1300
+  },
+  {
+   "t": 34.2,
+   "follow": "mane_a",
+   "dx": 170,
+   "body": 0.45,
+   "w": 880,
+   "band": 1300
+  },
+  {
+   "t": 36.5,
+   "follow": "mane_a",
+   "dx": 170,
+   "body": 0.45,
+   "w": 880,
+   "band": 1300
+  },
+  {
+   "t": 36.55,
+   "follow": "ball",
+   "dx": 260,
+   "body": 0,
+   "dy": -200,
+   "cut": true,
+   "w": 880,
+   "band": 1300
+  },
+  {
+   "t": 39.2,
+   "follow": "ball",
+   "dx": 200,
+   "body": 0,
+   "dy": -200,
+   "w": 880,
+   "band": 1300
+  },
+  {
+   "t": 40.4,
+   "follow": "hamdan",
+   "dx": -40,
+   "body": 0.45,
+   "w": 880,
+   "band": 1300
+  },
+  {
+   "t": 46.05,
+   "follow": "hamdan",
+   "dx": -40,
+   "body": 0.45,
+   "w": 880,
+   "band": 1300
+  },
+  {
+   "t": 46.1,
+   "follow": "mendy",
+   "dx": -250,
+   "body": 0.25,
+   "cut": true,
+   "w": 880,
+   "band": 1300
+  },
+  {
+   "t": 49.6,
+   "follow": "mendy",
+   "dx": -250,
+   "body": 0.25,
+   "w": 880,
+   "band": 1300
+  },
+  {
+   "t": 50.6,
+   "x": 780,
+   "y": 600,
+   "w": 880,
+   "band": 1300
+  },
+  {
+   "t": 54,
+   "x": 780,
+   "y": 600,
+   "w": 880,
+   "band": 1300
+  }
+ ],
+ "fx": [
+  {
+   "type": "tag",
+   "id": "mane_a",
+   "name": "Mané",
+   "pos": "LW",
+   "photo": "mane",
+   "club": "nassr",
+   "color": "red",
+   "from": 0.3,
+   "to": 3.15
+  },
+  {
+   "type": "spotlight",
+   "id": "mane_a",
+   "rx": 95,
+   "ry": 125,
+   "from": 0,
+   "to": 3.3
+  },
+  {
+   "type": "tag",
+   "id": "coman",
+   "name": "Coman",
+   "pos": "RW",
+   "photo": "coman",
+   "club": "nassr",
+   "color": "red",
+   "from": 3.8,
+   "to": 5.3
+  },
+  {
+   "type": "chevrons",
+   "id": "coman",
+   "angle": 180,
+   "from": 3.6,
+   "to": 5.0,
+   "off": 70,
+   "at": 0.97
+  },
+  {
+   "type": "marker",
+   "id": "coman",
+   "color": "red",
+   "from": 5.35,
+   "to": 6.9
+  },
+  {
+   "type": "marker",
+   "id": "ibanez",
+   "color": "blue",
+   "from": 4.9,
+   "to": 7.35
+  },
+  {
+   "type": "tag",
+   "id": "ibanez",
+   "name": "Ibañez",
+   "pos": "CB",
+   "photo": "ibanez",
+   "club": "ahli",
+   "color": "pink",
+   "from": 7.45,
+   "to": 10.0
+  },
+  {
+   "type": "spotlight",
+   "id": "ibanez",
+   "rx": 95,
+   "ry": 125,
+   "from": 7.2,
+   "to": 10.1
+  },
+  {
+   "type": "marker",
+   "id": "coman",
+   "color": "red",
+   "from": 7.0,
+   "to": 10.3
+  },
+  {
+   "type": "tag",
+   "id": "coman",
+   "name": "Coman",
+   "pos": "RW",
+   "photo": "coman",
+   "club": "nassr",
+   "color": "red",
+   "from": 10.5,
+   "to": 13.3
+  },
+  {
+   "type": "spotlight",
+   "id": "coman",
+   "rx": 95,
+   "ry": 125,
+   "from": 10.3,
+   "to": 14.6
+  },
+  {
+   "type": "marker",
+   "id": "ibanez",
+   "color": "blue",
+   "from": 10.2,
+   "to": 16.8
+  },
+  {
+   "type": "marker",
+   "id": "coman",
+   "color": "red",
+   "from": 13.4,
+   "to": 15.0
+  },
+  {
+   "type": "tag",
+   "id": "ibanez",
+   "name": "Ibañez",
+   "pos": "CB",
+   "photo": "ibanez",
+   "club": "ahli",
+   "color": "pink",
+   "from": 17.05,
+   "to": 18.75
+  },
+  {
+   "type": "spotlight",
+   "id": "ibanez",
+   "rx": 95,
+   "ry": 125,
+   "from": 16.6,
+   "to": 18.8
+  },
+  {
+   "type": "chevrons",
+   "id": "ball",
+   "angle": 180,
+   "from": 19.0,
+   "to": 21.6,
+   "off": 95,
+   "at": 0
+  },
+  {
+   "type": "tag",
+   "id": "mane",
+   "name": "Mané",
+   "pos": "LW",
+   "photo": "mane",
+   "club": "nassr",
+   "color": "red",
+   "from": 23.85,
+   "to": 26.9
+  },
+  {
+   "type": "spotlight",
+   "id": "mane",
+   "rx": 110,
+   "ry": 130,
+   "from": 23.8,
+   "to": 27.2
+  },
+  {
+   "type": "zone",
+   "x": 1060,
+   "y": 815,
+   "rx": 330,
+   "ry": 70,
+   "from": 25.0,
+   "to": 27.1
+  },
+  {
+   "type": "marker",
+   "id": "mane",
+   "color": "red",
+   "from": 27.0,
+   "to": 27.85
+  },
+  {
+   "type": "tag",
+   "id": "mane",
+   "name": "Mané",
+   "pos": "LW",
+   "photo": "mane",
+   "club": "nassr",
+   "color": "red",
+   "from": 27.95,
+   "to": 29.38
+  },
+  {
+   "type": "tag",
+   "id": "mendy",
+   "name": "Mendy",
+   "pos": "GK",
+   "photo": "mendy",
+   "club": "ahli",
+   "color": "pink",
+   "from": 29.8,
+   "to": 32.2
+  },
+  {
+   "type": "spotlight",
+   "id": "mendy",
+   "rx": 100,
+   "ry": 125,
+   "from": 29.6,
+   "to": 33.3
+  },
+  {
+   "type": "marker",
+   "id": "def_a",
+   "color": "blue",
+   "from": 30.6,
+   "to": 33.6
+  },
+  {
+   "type": "marker",
+   "id": "mendy",
+   "color": "blue",
+   "from": 32.3,
+   "to": 33.6
+  },
+  {
+   "type": "tag",
+   "id": "mane_a",
+   "name": "Mané",
+   "pos": "LW",
+   "photo": "mane",
+   "club": "nassr",
+   "color": "red",
+   "from": 33.8,
+   "to": 36.5
+  },
+  {
+   "type": "flash",
+   "at": 33.35,
+   "dur": 1.05
+  },
+  {
+   "type": "marker",
+   "id": "def_b",
+   "color": "blue",
+   "from": 37.4,
+   "to": 39.6
+  },
+  {
+   "type": "marker",
+   "id": "def_c",
+   "color": "blue",
+   "from": 38.7,
+   "to": 40.1
+  },
+  {
+   "type": "tag",
+   "id": "hamdan",
+   "name": "Al-Hamdan",
+   "pos": "ST",
+   "photo": "hamdan",
+   "club": "nassr",
+   "color": "red",
+   "from": 40.3,
+   "to": 43.95
+  },
+  {
+   "type": "spotlight",
+   "id": "hamdan",
+   "rx": 95,
+   "ry": 125,
+   "from": 40.2,
+   "to": 46.0
+  },
+  {
+   "type": "marker",
+   "id": "hamdan",
+   "color": "red",
+   "from": 44.0,
+   "to": 46.05
+  },
+  {
+   "type": "tag",
+   "id": "mendy",
+   "name": "Mendy",
+   "pos": "GK",
+   "photo": "mendy",
+   "club": "ahli",
+   "color": "pink",
+   "from": 46.2,
+   "to": 49.7
+  },
+  {
+   "type": "spotlight",
+   "id": "mendy",
+   "rx": 130,
+   "ry": 125,
+   "from": 46.2,
+   "to": 49.8
+  },
+  {
+   "type": "flash",
+   "at": 49.75,
+   "dur": 1.2
+  },
+  {
+   "type": "subscribe",
+   "at": 50.97,
+   "dur": 2.6
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+__pycache__/
+episodes/*/i_*.mkv
+episodes/*/part*
+episodes/*/render*
+episodes/*/*.log
+episodes/*/preview_*.png
+episodes/*/track_debug_*.jpg
+# third-party material: not redistributed in this public repository
+episodes/*/src/
+assets/players/
+assets/clubs/
+assets/sfx/
+# final video: added explicitly once checked
+episodes/*/*.mp4
