@@ -9,10 +9,9 @@ You need two main tools. Claude Code, which writes the animation as code and ren
 Let's build it.
 And you won't have to remember any of this.
 I put our whole method into one free skill for Claude Code. The link is in the description.
-A skill is a folder of instructions and tools that Claude follows. This one has the paper characters, the captions, the sound, and every step we're about to see.
-Give Claude Code the link, and ask it to install the skill. Then just say: "I want to make an animated story."
-It gives you ideas. It checks your script. And after every step, it stops and waits for your decision.
-But the choices are still yours. And good choices make good videos. So let me show you how to make them.
+A skill is a folder of instructions and tools that Claude follows. Send it to Claude Code, and say: "I want to make an animated story."
+It gives you ideas. It writes the script. And after every step, it waits for your decision.
+But good choices make good videos. So let me show you how to make them.
 But first, why do people watch these stories until the end?
 It's not the drawing. Some of the biggest ones are just simple characters on a simple background.
 It's three things. A rule you understand instantly. A problem that gets worse every few seconds. And a picture that changes with almost every sentence.
@@ -62,6 +61,7 @@ That's the real skill. You don't need to know how to code. You need to know how 
 Watch each version, and ask yourself three questions. Can I read the picture in one second? Is anything hiding the important part? And do I feel something?
 When the first fifteen seconds feel right, ask for the rest.
 In our case, that meant almost two thousand five hundred frames, all rendered in the cloud, while the phone did nothing.
+We tested the skill on a brand-new story. In this town, everyone is born with a number of words. And here are its first fifteen seconds.
 Before we watch it, two details that change everything.
 First, the sound. Watch this scene without it. Now, with it.
 The music stops at the exact moment they stop dancing. You feel it before you understand it.

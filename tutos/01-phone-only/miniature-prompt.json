@@ -1,0 +1,33 @@
+{
+  "task": "Create a YouTube thumbnail",
+  "format": { "aspect_ratio": "16:9", "size": "1920x1080", "orientation": "horizontal" },
+  "reference_images": {
+    "image_1": "Nolan, the host. Keep exactly the same face, hair, orange beanie, yellow bomber jacket and black t-shirt.",
+    "image_2": "Milo, the cartoon character. Keep exactly the same design. Ignore the text written on this image."
+  },
+  "main_idea": "A paper cartoon character runs out of a real phone screen into the real world",
+  "host": {
+    "position": "right side, waist up, large, filling about 45% of the width",
+    "expression": "amazed and excited, eyebrows raised, open smile, looking at the camera",
+    "action": "holds one smartphone toward the camera with one hand, the phone is big and close, screen facing us, in the center of the image",
+    "hands": "natural hand with five fingers, correct phone proportions"
+  },
+  "character": {
+    "position": "center left, jumping out of the phone screen, one leg still inside the screen",
+    "design": "flat 2D paper cutout with a thick cream paper edge, dark curly hair, red scarf, teal overalls, worried face, open mouth",
+    "detail": "a glowing orange battery on the chest showing only the number 1",
+    "effects": "small pieces of torn paper and warm light coming out of the screen, real shadow under the character"
+  },
+  "phone_screen": "a small cartoon paper town at dusk, purple and pink, with warm lit windows",
+  "text": {
+    "line_1": { "content": "PHONE", "style": "very bold white italic sans-serif, thick dark navy outline" },
+    "line_2": { "content": "ONLY", "style": "very bold black italic letters on a bright yellow rounded label, slightly tilted" },
+    "position": "top left, huge, readable on a small phone",
+    "rule": "write exactly these two words, spelled correctly, and no other text"
+  },
+  "background": "clean bright royal blue gradient, lighter behind the host, simple, no objects",
+  "lighting": "bright studio light on the host, white rim light around the host, warm glow from the phone",
+  "style": "photorealistic host, flat paper cartoon character, high contrast, saturated colors, very sharp, professional YouTube thumbnail",
+  "composition": "three clear elements only: the text, the character leaving the phone, the host. Keep the bottom right corner empty of important details because YouTube shows the duration there",
+  "avoid": ["logos", "watermark", "extra text", "extra fingers", "second phone", "laptop", "other people", "3D plastic look on the cartoon character", "blurry face", "cluttered background"]
+}

@@ -18,14 +18,13 @@ Présentateur : Nolan (personnage IA). Format 16:9. Durée estimée : 8 min 19 (
 > You need two main tools. Claude Code, which writes the animation as code and renders it in the cloud. And an AI voice tool, like ElevenLabs.
 > Let's build it.
 
-## 2 bis. Le skill gratuit (à enregistrer)
-**Écran :** 📱 le lien dans la description, l'installation, puis la première réponse du skill. **Nolan :** téléphone.
+## 2 bis. Le skill gratuit
+**Écran :** 🎨 le dossier du skill, 📱 le message envoyé à Claude, les 10 idées, le script. **Nolan :** réfléchit, téléphone, montre.
 > And you won't have to remember any of this.
 > I put our whole method into one free skill for Claude Code. The link is in the description.
-> A skill is a folder of instructions and tools that Claude follows. This one has the paper characters, the captions, the sound, and every step we're about to see.
-> Give Claude Code the link, and ask it to install the skill. Then just say: "I want to make an animated story."
-> It gives you ideas. It checks your script. And after every step, it stops and waits for your decision.
-> But the choices are still yours. And good choices make good videos. So let me show you how to make them.
+> A skill is a folder of instructions and tools that Claude follows. Send it to Claude Code, and say: "I want to make an animated story."
+> It gives you ideas. It writes the script. And after every step, it waits for your decision.
+> But good choices make good videos. So let me show you how to make them.
 
 ## 3. Pourquoi ces histoires marchent (0:49)
 **Écran :** 🎬 trois extraits, avec un compteur de batterie qui descend. **Nolan :** réfléchit.
@@ -114,6 +113,10 @@ Do not animate anything until I approve them.
 > Watch each version, and ask yourself three questions. Can I read the picture in one second? Is anything hiding the important part? And do I feel something?
 > When the first fifteen seconds feel right, ask for the rest.
 > In our case, that meant almost two thousand five hundred frames, all rendered in the cloud, while the phone did nothing.
+
+## 8 bis. La preuve : Words Left
+**Écran :** 📱 la session « Animated story », puis les 15 premières secondes de Words Left avec leur son.
+> We tested the skill on a brand-new story. In this town, everyone is born with a number of words. And here are its first fifteen seconds.
 
 ## 9. Le son et les sous-titres (5:40)
 **Écran :** 🎬 la danse, d'abord sans son, puis avec ; ensuite les sous-titres qui se corrigent. **Nolan :** montre.
