@@ -9,7 +9,7 @@ export const CFG = {
   // personnages en plus, ou nouvelle apparence d'un personnage existant
   // habillage propre à l'épisode (varier à chaque vidéo : voir REGLES-YOUTUBE.md)
   SUB_POLICE: "Montserrat Black", SUB_TAILLE: "96", SUB_COULEUR: "&H00FFFFFF", SUB_CONTOUR: "&H007A1F5C", SUB_OMBRE: "&HA0200A30", SUB_Y: "700", SUB_MOTS: "3",
-  GRADE: "eq=saturation=0.92:contrast=1.04,colorbalance=bs=0.05:ms=0.025:hs=-0.02,vignette=PI/5",
+  GRADE: "eq=saturation=0.92:contrast=1.04,colorbalance=bs=0.05:bm=0.025:rh=-0.02,vignette=PI/5",
   PERSOS: {
     emma: { skin: "#f0c09a", hair: "pigtails", hairColor: "#7a3e1a", lashes: true, shirtColor: "#c8a26a", pants: "#4a3a5a", shoes: "#5a2a1a",
       shirt: (g, w, h) => { g.fillStyle = "#8a6a3a"; g.fillRect(0, h * 0.62, w, 22); g.fillStyle = "#e0c08a"; g.fillRect(w / 2 - 14, h * 0.6, 28, 30); g.fillStyle = "rgba(0,0,0,.18)"; g.fillRect(w / 2 - 3, 0, 6, h); for (const y of [0.3, 0.45, 0.78]) { g.fillStyle = "#5a3a1a"; g.beginPath(); g.arc(w / 2 - 26, h * y, 7, 0, 7); g.fill(); } } },
