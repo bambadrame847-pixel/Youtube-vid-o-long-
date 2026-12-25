@@ -11,7 +11,7 @@ const url = await pg.evaluate(async T => {
   const masque = f => { const [c, x] = toile(), d = x.createImageData(W, H); for (let y = 0; y < H; y++) for (let i = 0; i < W; i++) { const a = ((H - 1 - y) * W + i) * 4; if (f(a)) { const b = (y * W + i) * 4; d.data[b] = d.data[b + 1] = d.data[b + 2] = d.data[b + 3] = 255; } } x.putImageData(d, 0, 0); return c; };
   const df = (A, B, a) => A[a] !== B[a] || A[a + 1] !== B[a + 1];
   /* le pigeon et la boîte bougent avec le temps : hors du masque du héros */
-  const zone = a => { const p = a / 4, i = p % W, y = H - 1 - (p - i) / W; return i < 938 || (i < 1078 && y > 735 && !(i > 1036 && y > 893)); };
+  const zone = a => { const p = a / 4, i = p % W, y = H - 1 - (p - i) / W; return i < (y > 485 && y < 545 ? 912 : y > 480 && y < 640 ? 929 : 938) || (i < 1078 && y > 735 && !(i > 1036 && y > 893)); };
   const mh = masque(a => zone(a) && df(ids[0], ids[1], a) && !df(full, ids[0], a)), mt = masque(a => full[a] + full[a + 1] > 0);
   const decoupe = m => { const [c, x] = toile(); for (let k = 0; k < 12; k++) x.drawImage(m, Math.cos(k * .524) * 3, Math.sin(k * .524) * 3); x.globalCompositeOperation = 'source-in'; x.filter = 'saturate(1.3) contrast(1.08)'; x.drawImage(scene, 0, 0, W, H); return c; };
   const [c, x] = toile(); x.filter = 'saturate(1.45) contrast(1.1) brightness(.74)'; x.drawImage(scene, 0, 0, W, H); x.filter = 'none';

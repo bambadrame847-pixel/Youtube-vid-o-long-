@@ -21,16 +21,16 @@ let veille = null; if (process.platform === 'darwin') veille = spawn('caffeinate
 else if (process.platform === 'win32') veille = spawn('powershell', ['-NoProfile', '-Command', `$k=Add-Type -PassThru -Name V -Namespace P -MemberDefinition '[DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint e);'; while(Get-Process -Id ${process.pid} -ErrorAction SilentlyContinue){[void]$k::SetThreadExecutionState([uint32]2147483649); Start-Sleep 30}`], { stdio: 'ignore', windowsHide: true });
 veille?.on('error', () => { }); veille?.unref();
 const nom = i => path.join(DOS, String(i).padStart(2, '0') + '.mp4'), taille = i => Math.floor(IMAGES * (i + 1) / N) - Math.floor(IMAGES * i / N);
-const compte = f => { const r = spawnSync(FF, ['-hide_banner', '-i', f, '-map', '0:v', '-c', 'copy', '-f', 'null', '-'], { encoding: 'utf8' }).stderr; return +([...r.matchAll(/frame=\s*(\d+)/g)].pop()?.[1] ?? 0); };
+const compte = f => (spawnSync(FF, ['-v', 'error', '-i', f, '-map', '0:v', '-c', 'copy', '-f', 'framecrc', '-'], { encoding: 'utf8', maxBuffer: 1e9 }).stdout ?? '').split('\n').filter(l => l && l[0] !== '#').length; /* une ligne par image */
 const reste = []; for (let i = 0; i < N; i++) if (!fs.existsSync(nom(i))) reste.push(i); else if (compte(nom(i)) !== taille(i)) { fs.unlinkSync(nom(i)); reste.push(i); }
 console.log(`Vidéo de ${Math.floor(DUR / 60)} min ${Math.round(DUR % 60)} s, ${IMAGES} images en ${HAUTEUR}p. Morceaux déjà prêts : ${N - reste.length} sur ${N}. ${ALF} à la fois.`);
-const debut = Date.now(), enCours = new Map(); let finies = 0; const total = reste.reduce((s, i) => s + taille(i), 0);
+const debut = Date.now(), enCours = new Map(); let finies = 0, prevenu = 0; const total = reste.reduce((s, i) => s + taille(i), 0);
 const fait = () => finies + [...enCours.keys()].reduce((s, i) => { try { return s + +fs.readFileSync(nom(i).replace('.mp4', '.tmp.mp4.txt'), 'utf8').split('/')[0]; } catch { return s; } }, 0);
 const min = s => s > 5400 ? (s / 3600).toFixed(1) + ' h' : Math.ceil(s / 60) + ' min';
 const affiche = setInterval(() => { const f = fait(), s = (Date.now() - debut) / 1000; if (f > 120) process.stdout.write(`\r${(100 * (IMAGES - total + f) / IMAGES).toFixed(1)} %   ${(f / s).toFixed(1)} images par seconde   encore environ ${min((total - f) / (f / s))}        `); }, 5000);
 const morceau = (i, essai = 1) => new Promise(ok => { const tmp = nom(i).replace('.mp4', '.tmp.mp4'); try { fs.unlinkSync(tmp + '.txt'); } catch { }
   const p = spawn(process.execPath, [path.join(ici, env.RENDU ?? 'studio/render.mjs'), 'part', String(i), String(N), tmp], { cwd: ici, env: { ...env, CHROME, FFMPEG: FF, HAUTEUR: String(HAUTEUR), FPS: String(FPS) }, stdio: ['ignore', 'pipe', 'pipe'] });
-  let journal = ''; p.stdout.on('data', d => { journal += d; if (/CARTE LENTE/.test(String(d))) console.log('\n' + String(d).trim()); }); p.stderr.on('data', d => journal += d); enCours.set(i, p);
+  let journal = ''; p.stdout.on('data', d => { journal += d; if (/CARTE LENTE/.test(String(d)) && !prevenu++) console.log('\n' + String(d).trim()); }); p.stderr.on('data', d => journal += d); enCours.set(i, p);
   p.on('close', async code => { enCours.delete(i); const bon = code === 0 && fs.existsSync(tmp) && compte(tmp) === taille(i); try { fs.unlinkSync(tmp + '.txt'); } catch { }
     if (bon) { fs.renameSync(tmp, nom(i)); finies += taille(i); return ok(true); }
     fs.writeFileSync(path.join(DOS, `erreur-${i}.txt`), journal); console.log(`\nMorceau ${i + 1} raté${essai < 3 ? ', nouvel essai' : ''}.`); ok(essai < 3 ? await morceau(i, essai + 1) : false); }); });
