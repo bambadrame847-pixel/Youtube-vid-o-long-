@@ -31,14 +31,14 @@ def _(q):
 ROUGE = '#e0332c'
 @plan('joue', 1.15, 6.5)
 def _(q):
-    cyclo('#58b8cf'); studio(.72, '#ffe8cc', '#fff0e0', '#ffd9b0'); pate_ = matiere('#f0ab8a', .4, .5, .8, .3); ongle = matiere('#f8d9c8', .15, .3, 1, .3, .5)
+    cyclo('#74cbd9'); studio(1.0, '#ffeed8', '#fff0e0', '#ffd9b0'); pate_ = matiere('#f0ab8a', .4, .5, .8, .3); ongle = matiere('#f8d9c8', .15, .3, 1, .3, .5)
     D_ = (.6, -.8, -.42)
     def f(t):
-        gros = t >= 5.42; lache = ea(t, 4.0, 4.3); appui = (.55 + .3 * math.sin((t - 1.1) * 9) if t < 2.05 else mix(.6, .45, ea(t, 2.05, 2.5)) if t < 3.3 else mix(.45, 1.15, ea(t, 3.3, 3.85))) * (1 - lache); reste = .36 if t > 4.0 else 0
+        gros = t >= 5.42; lache = ea(t, 4.0, 4.3); appui = (.65 + .42 * math.sin((t - 1.1) * 9) if t < 2.05 else mix(.6, .45, ea(t, 2.05, 2.5)) if t < 3.3 else mix(.45, 1.15, ea(t, 3.3, 3.85))) * (1 - lache); reste = .36 if t > 4.0 else 0
         ouvre = ea(t, 2.05, 2.3); cligne = 1 if 2.55 < t < 2.66 or 4.6 < t < 4.7 else 0; surpris = ea(t, 3.45, 3.65) * (1 - ea(t, 4.35, 4.5)); joie = ea(t, 4.42, 4.6); paup = mix(1.2, .1, ouvre); paup = 1.2 if cligne else mix(paup, .0, surpris); paup = mix(paup, .06, joie)
         rg = (mix(0, .62, ouvre) * (1 - ea(t, 4.75, 4.95) * .9), mix(0, -.3, ouvre) * (1 - ea(t, 4.75, 4.95))); bouche = 'droite' if t < 2.05 else 'oh' if t < 4.42 else 'rire' if not gros else 'sourire'
-        o = fille(cap=.0, tourne=(-.02 - .05 * joie, .1 * appui + .07 * math.sin(t * 5) * joie, -.12 * appui + .1 * joie), penche=(0, -.05 * appui), visage_=dict(regard=rg, paup=paup, bas=.32 if paup > 1 else .35 * joie, bouche=bouche, sourcil=(.02 + .04 * surpris + .02 * joie, .1 + .3 * surpris - .2 * joie)), bras_l=(V(.3, -.05, .12 + .06 * joie), V(.06, .03, .02), V(.4, -.2, -.8 + joie), V(-1, 0, 0), {}))
-        c, n = pt(o, D_); creux(o['crane'], c, n, .1, .034 * max(appui, reste))
+        o = fille(cap=.0, tourne=(-.02 - .05 * joie, .1 * appui + .07 * math.sin(t * 5) * joie, -.12 * appui + .1 * joie), penche=(0, -.05 * appui), visage_=dict(regard=rg, paup=paup, bas=.32 if paup > 1 else .12 * joie, bouche=bouche, sourcil=(.02 + .04 * surpris + .02 * joie, .1 + .3 * surpris - .2 * joie)), bras_l=(V(.3, -.05, .12 + .06 * joie), V(.06, .03, .02), V(.4, -.2, -.8 + joie), V(-1, 0, 0), {}))
+        c, n = pt(o, D_); creux(o['crane'], c, n, .1, .042 * max(appui, reste))
         if t > 4.0: empreinte(o['crane'], V(0, 0, 0), -norme(c), .19 * (1 + .25 * (1 - ea(t, 4.25, 4.5)) * (t > 4.25)), ROUGE, 'doigt0.png', .25, 1, n=60, ecart=.004)
         if t < 4.75:                              # le pouce géant de l'animateur
             u = norme(V(.72, .02, .62) - n * np.dot(V(.72, .02, .62), n)); s = np.cross(u, n); fr = .025 * (t < 2.05); p = c + n * (.098 - .034 * appui) + s * fr * math.sin(t * 11) + u * fr * math.cos(t * 11) + (n * .5 + u * 1.5) * ea(t, 4.0, 4.65) ** 1.3
@@ -46,7 +46,8 @@ def _(q):
             R = np.c_[s, u, n]; pate('ongle', boule(p + u * .045 + n * .088, V(.076, .1, .03), R, 4), ongle, o['H'], voxel=0, lissage=0, bosses=.002); pate('plis', [boudin([p + u * (.3 + k * .03) + s * x + n * (.112 - abs(x) * .45) for x in (-.07, 0, .07)], [.004, .009, .004], 14, 8) for k in range(3)], pate_, o['H'], voxel=0, lissage=0, bosses=0)
         bpy.context.view_layer.update(); w = o['H'].matrix_world @ Vector(c)
         if gros: k = cl((t - 5.42) / 1.08); camera((w.x + mix(.5, .42, k), w.y - mix(1.35, .98, k), w.z + .05), (w.x - .03, w.y, w.z + .01), 62, 5.6, w)
-        else: k = cl((t - 1.15) / 4.2); camera((mix(.16, .06, k), mix(-2.85, -2.45, k), mix(.76, .72, k)), (.05, 0, mix(.7, .69, k)), 47, 5.6, (.05, -.24, .66))
+        elif t < 3.08: k = cl((t - 1.15) / 1.9); camera((mix(.2, .08, k), mix(-2.7, -2.35, k), mix(.8, .74, k)), (.05, 0, .67), 50, 5.6, (.05, -.24, .66))
+        else: k = cl((t - 3.08) / 2.3); camera((mix(.3, .2, k), mix(-2.05, -1.75, k), .62), (mix(.1, .06, k), 0, mix(.63, .64, k)), 50, 5.6, (.05, -.24, .66))
     return f, dict(ciel='#fff3e0', fc=.42)
 # ---------- 3. « A handshake. »
 @plan('poignee', 6.5, 7.72)
@@ -65,15 +66,15 @@ def _(q):
 @plan('bisou', 7.72, 9.18)
 def _(q):
     cyclo('#27356e', 2.2); aire((-1.1, -3.2, 2.3), (.1, 0, .8), 1, 150, '#ffc98a'); aire((3, -2, 3), (0, 0, .8), 3, 70, '#7f9cff'); aire((1.2, 2, 3.2), (0, 0, .9), 1.2, 90, '#a9b8ff'); g = np.random.default_rng(8)
-    pate('oreiller', boule((-.3, .24, .6), V(.52, .2, .36), rot(0, -.45, 0), 5, lambda v: np.sign(v) * np.abs(v) ** .8), matiere('#f3ead8'), voxel=.02, lissage=3, bosses=.03, taille=.2); pate('drap', boule((.45, -.05, .1), V(1.15, .55, .42), rot(0, .1, 0), 5, lambda v: np.sign(v) * np.abs(v) ** .85), matiere('#d9574c'), voxel=.025, lissage=3, bosses=.05, taille=.25); pate('revers', boudin([V(-.08, -.42, .43), V(-.04, -.28, .52), V(.0, 0, .56), V(.0, .3, .5)], .075, 30, 16), matiere('#f3ead8'), bosses=.02, voxel=0, lissage=0); pate('tete-lit', [boudin([V(-1.0, .5, 0), V(-1.0, .5, 1.2)], .07), boudin([V(.9, .5, 0), V(.9, .5, 1.0)], .07), pave((-.05, .5, .8), (1.9, .1, .45), .05, n=3)], matiere('#8a5a3a'), voxel=.022, lissage=2, bosses=.02)
+    pate('oreiller', boule((-.3, .24, .6), V(.52, .2, .36), rot(0, -.45, 0), 5, lambda v: np.sign(v) * np.abs(v) ** .8), matiere('#f3ead8'), voxel=.02, lissage=3, bosses=.03, taille=.2); pate('drap', boule((.45, -.05, .1), V(1.15, .55, .42), rot(0, .1, 0), 5, lambda v: np.sign(v) * np.abs(v) ** .85), matiere('#d9574c'), voxel=.025, lissage=3, bosses=.05, taille=.25); pate('tete-lit', [boudin([V(-1.0, .5, 0), V(-1.0, .5, 1.2)], .07), boudin([V(.9, .5, 0), V(.9, .5, 1.0)], .07), pave((-.05, .5, .8), (1.9, .1, .45), .05, n=3)], matiere('#8a5a3a'), voxel=.022, lissage=2, bosses=.02)
     for x, z, r in ((-.75, 1.95, .06), (.55, 2.2, .05), (-.1, 2.35, .04), (.95, 1.75, .045), (-.5, 2.55, .05), (.25, 1.85, .035)): a = np.linspace(0, 2 * np.pi, 11); q_ = [V(x + r * (1 if i % 2 == 0 else .45) * math.sin(e), 1.6, z + r * (1 if i % 2 == 0 else .45) * math.cos(e)) for i, e in enumerate(a)]; pate('etoile', [boudin([V(x, 1.6, z), p], [.025, .012], 8, 8) for p in q_[::2]], matiere('#ffe08a', .2, .4, 1, .1, 0, .9), voxel=.01, lissage=2, bosses=0)
     pate('lune', [boule((.62, 1.6, 2.5), V(.2, .05, .2), n=4)], matiere('#fff2c4', .5, .4, 1, .1, 0, .8), voxel=0, lissage=0, bosses=.02)
     def f(t):
-        va = ea(t, 7.72, 7.94) * (1 - ea(t, 8.36, 8.66)); joie = ea(t, 8.4, 8.6); o = fille(loc=(.08, 0, .02), tourne=(0, .06 * va, .28), visage_=dict(paup=mix(.55, 1.2, max(va, joie) > .5), bas=.32 * (max(va, joie) > .5), bouche='sourire', regard=(.3, .2), sourcil=(.02, .2))); o['R'].rotation_euler = (0, -.42 - .03 * va, 0); bpy.context.view_layer.update(); d = (.78, -.6, -.12); c, n = pt(o, d); creux(o['crane'], c, n, .085, .02 * (.5 if t > 8.36 else va)); w = np.array(o['H'].matrix_world @ Vector(c)); nw = norme(np.array(o['H'].matrix_world.to_3x3() @ Vector(n)))
+        va = ea(t, 7.72, 7.94) * (1 - ea(t, 8.36, 8.66)); joie = ea(t, 8.4, 8.6); o = fille(loc=(.08, 0, .02), tourne=(0, .06 * va, -.02), visage_=dict(paup=mix(.55, 1.2, max(va, joie) > .5), bas=.32 * (max(va, joie) > .5), bouche='sourire', regard=(.3, .2), sourcil=(.02, .2))); o['R'].rotation_euler = (0, -.42 - .03 * va, 0); bpy.context.view_layer.update(); d = (.62, -.76, -.3); c, n = pt(o, d); creux(o['crane'], c, n, .085, .02 * (.5 if t > 8.36 else va)); w = np.array(o['H'].matrix_world @ Vector(c)); nw = norme(np.array(o['H'].matrix_world.to_3x3() @ Vector(n)))
         if t > 8.36: empreinte(o['crane'], V(0, 0, 0), -norme(c), .2 * bond(t, 8.36, .25), '#ff2f78', 'bisou.png', 0, 1, n=50, ecart=.004)
         m = habitant(8, 'oh', loc=(1, 0, 0), cap=-1.05, penche=(.42, 0), tourne=(.1, 0, 0), visage_=dict(paup=1.2 if va > .5 or joie > .5 else .4, bas=.32 if va > .5 or joie > .5 else 0, bouche='oh' if t < 8.45 else 'sourire', sourcil=(.03, .25)), bras_r=(V(-.3, -.3, .3), V(-.05, .02, -.05), V(0, -1, -.1), V(1, 0, -.4), {}), bras_l=(V(.3, -.25, .3), V(.05, .02, -.05), V(0, -1, -.1), V(-1, 0, -.4), {}))
         bpy.context.view_layer.update(); b = m['H'].matrix_world @ Vector((0, -m['r'][1] * .86, -.186)); dl = Vector(w + nw * .0 + V(.38, -.02, .2) * (1 - va)) - b; m['R'].location = m['R'].location + dl
-        k = cl((t - 7.72) / 1.46); camera((mix(.0, -.06, k), mix(-3.9, -3.45, k), 1.2), (.16, 0, .92), 40, 5, (0, -.2, .9))
+        k = cl((t - 7.72) / 1.46); camera((mix(.0, -.08, k), mix(-3.7, -3.1, k), 1.15), (mix(.08, .02, k), 0, .9), 40, 5, (0, -.2, .9))
     return f, dict(ciel='#5a6bb0', fc=.32)
 # ---------- 5. « People wear them like medals. »
 @plan('medailles', 9.18, 11.2)
@@ -91,7 +92,7 @@ def _(q):
             b = [9.55, 9.75, 9.9][i]; gonfle = bond(t, b, .3); o['C'].rotation_euler.x = -.1 * gonfle; o['H'].rotation_euler = (-.12 * gonfle, .05 * math.sin(t * 6 + i), 0); saute(o, cl((t - b) / .42), 0, .16) if t < b + .42 else saute(o, 0)
             for j, c in enumerate(o['_d']): c.hide_render = bool(c.get('cache')) and o is C_
         k = bond(t, 10.2, .3); N.scale = (max(k, .001),) * 3; N.location = V(*(ref * (1 - k))); gros.hide_render = False
-        q_ = ea(t, 9.9, 10.5); camera((0, mix(-4.9, -3.35, q_), mix(1.05, .85, q_)), (0, 0, mix(.8, .6, q_)), 39, 5, (0, -.75, .7))
+        q_ = ea(t, 9.9, 10.5); camera((0, mix(-5.9, -3.35, q_), mix(1.05, .85, q_)), (0, 0, mix(.8, .6, q_)), 39, 5, (0, -.75, .7))
     return f, dict(ciel='#e8f3fa', fc=.5)
 # ---------- 6. « The mayor has four hundred. »
 def chiffre(n, z, taille, coul, y=.35, rz=0): return texte(str(n), (0, y, z), taille, coul, (math.pi / 2, rz, 0))
@@ -112,7 +113,7 @@ def _(q):
         tombe = cl((t - 13.62) / .24); z = mix(3.6, 1.62, tombe ** 2) + (.09 * math.sin(math.pi * cl((t - 13.86) / .22)) if t > 13.86 else 0); haut = ea(t, 13.5, 13.72) * (1 - ea(t, 14.25, 14.5)); bas = ea(t, 14.3, 14.6)
         o = otis(False, loc=(0, 0, 0), tourne=(-.2 * haut + .26 * bas, 0, 0), penche=(.06 * bas, 0), visage_=dict(regard=(0, .75 * haut - .5 * bas), paup=mix(mix(.24, .02, haut), .5, bas), sourcil=(.012 + .03 * haut, mix(.5, .8, bas)), bouche='oh' if haut > .5 else 'triste' if bas > .5 else 'droite'), bras_l=(V(.12, -.24, .2), V(.12, .04, -.05), V(-.75, -.1, -.35), V(0, 1, 0), {'plie': .3}), bras_r=(V(-.12, -.24, .2), V(-.12, .04, -.05), V(.75, -.1, -.35), V(0, 1, 0), {'plie': .3}))
         if z < 3.4: chiffre(0, z, .72, '#f4f1ea', .3)
-        k = cl((t - 13.2) / 1.85); camera((0, mix(-5.3, -5.0, k), 1.3), (0, 0, 1.1), 46, 6, (0, -.3, .9))
+        k = cl((t - 13.2) / 1.85); camera((0, mix(-5.3, -4.7, k), 1.25), (0, 0, 1.08), 46, 6, (0, -.3, .9))
     return f, dict(ciel='#dfe8f0', fc=.42)
 if __name__ == '__main__':
     nom = sys.argv[1]; q = float(sys.argv[2]) if len(sys.argv) > 2 else .3; n = int(sys.argv[3]) if len(sys.argv) > 3 else 8; sel = sys.argv[4] if len(sys.argv) > 4 else 'tout'; dos = sys.argv[5] if len(sys.argv) > 5 else 'out/essai'; a, b, prep = P[nom]; I = [i for i in range(2000) if a - 1e-6 <= i / IPS < b - 1e-6]
