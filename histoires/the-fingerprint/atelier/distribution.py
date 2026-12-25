@@ -5,13 +5,13 @@ def meche(P, r, coul, H, n=''): return pate('meche' + n, boudin(P, r, 26, 16), m
 def otis(main_dos=True, **k):
     v = dict(regard=(0, 0), paup=.24, sourcil=(.012, .5), bouche='droite', cs='#23405c'); v.update(k.pop('visage_', {})); o = perso('Otis', BLEU, corps=(.2, .17, .27), tete=(.335, .3, .315), relief=.28, visage_=v, chaussures='#7a4b30', **k); H = o['H']; c = '#23405c'
     pate('cheveux', [boule((0, .03, .1), V(.335, .3, .265), n=4, forme=lambda v: np.where(v[:, 2:3] < -.05, v * V(.9, .9, .1), v))] + [boudin([V(x, y, z), V(x * 1.1 + a, y - .06, z + .1), V(x * 1.2 + a * 2.4, y - .1, z + .1 + b)], [.075, .06, .018], 22, 16) for x, y, z, a, b in ((-.12, -.08, .29, -.03, .06), (0, -.1, .32, .05, .1), (.12, -.06, .29, .07, .05), (-.02, .06, .32, -.07, .07), (.1, .12, .28, .05, .02), (-.14, .13, .26, -.06, .0))], matiere(c), H, voxel=.012, lissage=3, bosses=.01, taille=.07)
-    t = o['tronc']; bx, by, bz = o['corps']; pate('short', tourne([(.09, .005), (.17, -.005), (.205, .09), (.207, .13), (.2, .165)], n=24), matiere('#8a5a3a'), o['C'], voxel=.012, lissage=3, bosses=.007).scale = (1.03, .9, 1); 
+    t = o['tronc']; bx, by, bz = o['corps']; pate('short', tourne([(.09, .005), (.17, -.005), (.205, .07), (.207, .11), (.2, .14)], n=24), matiere('#8a5a3a'), o['C'], voxel=.012, lissage=3, bosses=.007).scale = (1.03, .9, 1); 
     if main_dos:
-        tm, zm = .36, .345; s = t.modifiers.new('s', 'SUBSURF'); s.levels = s.render_levels = 1; fige(t); P = np.load(T + 'main-relief.npy'); n = P.shape[0]; me = t.data
+        tm, zm = .315, .305; s = t.modifiers.new('s', 'SUBSURF'); s.levels = s.render_levels = 1; fige(t); P = np.load(T + 'main-relief.npy'); n = P.shape[0]; me = t.data
         for v in me.vertices:
             if v.co.y > .02 and v.normal.y > .1:
                 a, b = -v.co.x / (tm / 2), (v.co.z - zm) / (tm / 2)
-                if abs(a) < .99 and abs(b) < .99: p = float(P[int((1 - b) / 2 * n), int((a + 1) / 2 * n)]); v.co.y -= .021 * p - .007 * math.sin(math.pi * min(1, p * 2.2)) * (p < .45)
+                if abs(a) < .99 and abs(b) < .99: p = float(P[int((1 - b) / 2 * n), int((a + 1) / 2 * n)]); v.co.y -= .017 * p - .005 * math.sin(math.pi * min(1, p * 2.2)) * (p < .45)
         me.update(); empreinte(t, V(0, 0, zm), V(0, -1, 0), tm, CORAIL, 'main.png', 0, 1, n=110, ecart=.0018)
     return o
 def fille(**k):
