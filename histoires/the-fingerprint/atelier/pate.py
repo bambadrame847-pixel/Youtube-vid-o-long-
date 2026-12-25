@@ -93,7 +93,7 @@ def empreinte(cible, p, dirn, taille, coul, tex='doigt0.png', angle=0, force=.95
             q = c + (s * a + u * b) * taille / 2 - d * .35; r = bv.ray_cast(Vector(q), Vector(d), .9); ok.append(r[0] is not None and -np.dot(r[1], d) > (.02 if tex == 'main.png' else .12)); vs.append(np.array(r[0]) + np.array(r[1]) * ecart if r[0] is not None else q); uv.append(((a + 1) / 2, (b + 1) / 2))
     f = [(j * n + i, j * n + i + 1, (j + 1) * n + i + 1, (j + 1) * n + i) for j in range(n - 1) for i in range(n - 1)]; f = [q for q in f if all(ok[k] for k in q) and max(np.linalg.norm(vs[q[0]] - vs[q[2]]), np.linalg.norm(vs[q[1]] - vs[q[3]])) < taille / n * (9 if tex == 'main.png' else 3.6)]
     if not f: return None
-    o = brut('empreinte', (np.array(vs), f), encre(tex, coul, force)); l = o.data.uv_layers.new(); 
+    o = brut('empreinte', (np.array(vs), f), encre(tex, coul, force)); o['c'] = 1; l = o.data.uv_layers.new(); 
     for po in o.data.polygons:
         for li in po.loop_indices: l.data[li].uv = uv[o.data.loops[li].vertex_index]
     o.parent = cible; o.visible_shadow = False; return o
@@ -112,7 +112,8 @@ BLANC, NOIR = '#f7f1e6', '#17130f'
 def visage(tete, S, regard=(0, 0), paup=.28, bas=0, sourcil=(0, 0), bouche='sourire', cb='#4a1a1c', cs='#3a2a22', oeil=.092, ecart=.108, zo=.03, nez=.055, cn=None):
     rx, ry, rz = S['r']; surf = lambda x, z, k=1: -ry * k * math.sqrt(max(0, 1 - (x / (rx * k)) ** 2 - (z / (rz * k)) ** 2)); peau = S['mat']
     for c in (-1, 1):
-        x = c * ecart; y = surf(x, zo) + oeil * .42; o = V(x, y, zo); brut('oeil', boule(o, oeil, n=4), simple(BLANC, .25, 0, .4), tete); g = norme(V(regard[0] - c * .06, -1, regard[1])); R = np.array(Vector(g).to_track_quat('Z', 'Y').to_matrix()); brut('pupille', boule(o + g * oeil * .9, V(oeil * .47, oeil * .47, oeil * .16), R, 3), simple(NOIR, .12, 0, .6), tete); brut('reflet', boule(o + g * oeil * 1.02 + V(-.022, -.004, .024), oeil * .11, n=2), simple('#ffffff', .2), tete)
+        x = c * ecart; y = surf(x, zo) + oeil * .42; o = V(x, y, zo); brut('oeil', boule(o, oeil, n=4), simple(BLANC, .25, 0, .4), tete); g = norme(V(regard[0] - c * .06, -1, regard[1])); R = np.array(Vector(g).to_track_quat('Z', 'Y').to_matrix())
+        if paup < 1: brut('pupille', boule(o + g * oeil * .9, V(oeil * .47, oeil * .47, oeil * .16), R, 3), simple(NOIR, .12, 0, .6), tete); brut('reflet', boule(o + g * oeil * 1.02 + V(-.022, -.004, .024), oeil * .11, n=2), simple('#ffffff', .2), tete)
         pate('paupiere', calotte(o, oeil, V(c * .1 + sourcil[1] * c * .35, -.18 + .25 * paup, 1), math.pi * (.2 + .4 * paup)), peau, tete, voxel=0, lissage=0, bosses=.003)
         if bas: pate('paupiere', calotte(o, oeil, V(0, -.25, -1), math.pi * (.18 + .3 * bas)), peau, tete, voxel=0, lissage=0, bosses=.003)
         zb = zo + oeil * 1.62 + sourcil[0]; i = sourcil[1]; P = [V(x + u * oeil * .95, surf(x + u * oeil * .95, zb, 1.02) - .008, zb + .012 * (1 - u * u) * 1.5 + i * u * c * -.035) for u in (-1, 0, 1)]; pate('sourcil', boudin(P, [.012, .021, .012], 20, 12), matiere(cs), tete, voxel=0, lissage=0, bosses=.004)
@@ -146,7 +147,9 @@ def camera(loc, cible, f=60, ouv=None, point=None):
     s = bpy.context.scene; c = D.cameras.new('c'); o = D.objects.new('c', c); s.collection.objects.link(o); o.location = loc; o.rotation_euler = (Vector(cible) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler(); c.lens = f; c.sensor_fit = 'VERTICAL'; c.sensor_height = 24; s.camera = o
     if ouv: c.dof.use_dof = True; c.dof.aperture_fstop = ouv; c.dof.focus_distance = (Vector(point or cible) - Vector(loc)).length
     return o
+RAPIDE = False
 def rendu(f, w, h, n=96, ciel='#dfe9f2', fc=.5, expo=0, look='AgX - Medium High Contrast'):
     s = bpy.context.scene; s.render.engine = 'CYCLES'; s.cycles.samples = n; s.cycles.use_denoising = True; s.cycles.denoiser = 'OPENIMAGEDENOISE'; s.cycles.use_adaptive_sampling = True; s.cycles.adaptive_threshold = .03; s.cycles.max_bounces = 6; s.cycles.diffuse_bounces = 3; s.cycles.transparent_max_bounces = 12; s.cycles.caustics_reflective = s.cycles.caustics_refractive = False; s.cycles.sample_clamp_indirect = 4; s.render.resolution_x, s.render.resolution_y = w, h
+    if RAPIDE: s.render.use_persistent_data = True; s.cycles.max_bounces = 4; s.cycles.diffuse_bounces = 2; s.cycles.glossy_bounces = 2; s.cycles.transparent_max_bounces = 8; s.cycles.denoising_prefilter = 'FAST'; s.cycles.adaptive_threshold = .06; s.cycles.seed = int(''.join(c for c in os.path.basename(f) if c.isdigit()) or 0)
     if not s.world: s.world = D.worlds.new('w'); s.world.use_nodes = True
     b = s.world.node_tree.nodes['Background']; b.inputs[0].default_value = lin(ciel); b.inputs[1].default_value = fc; s.view_settings.view_transform = 'AgX'; s.view_settings.look = look; s.view_settings.exposure = expo; s.render.image_settings.file_format = 'PNG'; s.render.filepath = os.path.abspath(f); import time; t = time.time(); bpy.ops.render.render(write_still=True); print('rendu', f, round(time.time() - t, 1), 's')

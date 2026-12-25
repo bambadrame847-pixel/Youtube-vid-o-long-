@@ -35,3 +35,6 @@ for k in range(240):
     a = g.uniform(0, 2 * np.pi); L = g.integers(20, 130); i, j = g.integers(0, n, 2); q = np.arange(L); e = np.sin(np.pi * q / L) * g.uniform(.05, .16)
     for w in (-1, 0, 1): H[(i + (q * np.sin(a)).astype(int) + w) % n, (j + (q * np.cos(a)).astype(int)) % n] -= e * (1 if w == 0 else .5)
 H = (H - H.min()) / (H.max() - H.min()); Image.fromarray((H * 65535).astype('u2')).save(f'{T}/pate.png'); print('ok')
+
+# marque de baiser
+n = 512; g = np.random.default_rng(21); x, y = grille(n); b = bruit(n, 6, g); a = np.abs(x); haut = .42 * np.sqrt(np.clip(1 - (a / .88) ** 2, 0, 1)) * (.78 + .5 * np.exp(-((a - .3) / .22) ** 2) - .25 * np.exp(-(a / .12) ** 2)); basl = .52 * np.sqrt(np.clip(1 - (a / .8) ** 2, 0, 1)); m = np.where(y > .03, doux(haut - y + .03 * b, 0, .06), doux(basl + y + .03 * b, 0, .06)) * doux(np.abs(y - .02 + .05 * (1 - a)), .02, .07) * doux(.92 - a, 0, .08); plis = doux(.5 + .5 * np.sin(2 * np.pi * (6.5 * x * (1 + .35 * np.abs(y)) + .35 * b)), .08, .4); png('bisou', m * (.25 + .75 * plis))
