@@ -41,9 +41,9 @@ def texte(im, lignes, cx, y, taille, rot, inter=.95):
         s = int(taille*e); F = ImageFont.truetype(BK, s); ep = int(s*.12); d.text((cx+s*.03, yb+s*.07), t, font=F, anchor="ms", fill=(0, 0, 0, 255), stroke_width=ep, stroke_fill=(0, 0, 0, 255)); d.text((cx, yb), t, font=F, anchor="ms", fill=c, stroke_width=ep, stroke_fill=(8, 4, 10, 255)); d.text((cx, yb), t, font=F, anchor="ms", fill=c)
         m = Image.new("L", (W, H), 0); ImageDraw.Draw(m).text((cx, yb), t, font=F, anchor="ms", fill=255); q = np.clip((yb-yy)/(s*.72), 0, 1); T.paste((255, 255, 255, 255), (0, 0), Image.fromarray((np.asarray(m)*q*(.18 if c == ROUGE else .42)).astype(np.uint8))); yb -= int(s*inter*(1.06 if any(x in t for x in "ÉÈÊÀÂÔÙÛÎÏÇÑÁÍÓÚÃÕ") else 1))
     T = T.rotate(rot, resample=Image.BICUBIC, center=(cx, y-taille*.5)); o = im.convert("RGBA"); o.paste((0, 0, 0, 255), (0, 0), T.split()[3].filter(ImageFilter.GaussianBlur(22)).point(lambda v: int(v*.7))); return Image.alpha_composite(o, T).convert("RGB")
-def miniature(sortie, scene, perso, lignes, cx, y, taille, rot=2.5, conc=False, lueur=(255, 40, 40), centre=(960, 300), rayon=(255, 60, 40), force=95, halo=(255, 40, 20), hf=.7, flou=2.2, fond=.95, efface=None):
+def miniature(sortie, scene, perso, lignes, cx, y, taille, rot=2.5, conc=False, lueur=(255, 40, 40), centre=(960, 300), rayon=(255, 60, 40), force=95, halo=(255, 40, 20), hf=.7, flou=2.2, fond=.95, efface=None, perso_lum=1.16):
     m = masque(scene+"_"+perso); im = charge(scene); src = charge(scene+"_sans") if os.path.exists("test/aff_%s_sans.png" % scene) else im
-    f = ImageEnhance.Contrast(ImageEnhance.Brightness(ImageEnhance.Color(src).enhance(1.3)).enhance(fond)).enhance(1.08).filter(ImageFilter.GaussianBlur(flou)); av = ImageEnhance.Sharpness(ImageEnhance.Brightness(ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(1.22)).enhance(1.12)).enhance(1.16)).enhance(1.7)
+    f = ImageEnhance.Contrast(ImageEnhance.Brightness(ImageEnhance.Color(src).enhance(1.3)).enhance(fond)).enhance(1.08).filter(ImageFilter.GaussianBlur(flou)); av = ImageEnhance.Sharpness(ImageEnhance.Brightness(ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(1.22)).enhance(1.12)).enhance(perso_lum)).enhance(1.7)
     if force: f = lumiere(f, rayons(*centre, force, rayon))
     if conc: f = monstre(f, scene+"_conc", lueur)
     o = poser(f, av, m, halo, hf)
@@ -57,11 +57,12 @@ MINIATURES_ = [
     dict(sortie="miniature-2", scene="oubliee", perso="soeur", lignes=[("TOUT LE MONDE", BLANC, .76), ("L'A OUBLIÉE", JAUNE, 1.1)], cx=940, y=985, taille=200, force=0, halo=(60, 120, 255), hf=.55, flou=5, fond=.8, efface=850),
     dict(sortie="miniature-3", scene="couloir", perso="heros-soeur", conc=True, lignes=[("NE TE", BLANC, .78), ("RETOURNE PAS", JAUNE, 1)], cx=940, y=985, taille=206),
 ]
-# THE ONLY LIE — couvertures verticales 1080x1920 (Shorts / TikTok)
+# THE 3:07 THIEF — couvertures verticales 1080x1920 (Shorts / TikTok), habillage rose et blanc (différent des vidéos précédentes)
+ROSE = (255, 79, 154, 255)
 MINIATURES = [
-    dict(sortie="miniature-1", scene="papa", perso="papa", lignes=[("DAD NEVER LIED", BLANC, .82), ("...UNTIL NOW", ROUGE, 1.05)], cx=540, y=1700, taille=165, rot=3, centre=(540, 560), rayon=(255, 170, 130), force=35, halo=(255, 160, 110), hf=.45, flou=2.6, fond=.9),
-    dict(sortie="miniature-2", scene="bracelet", perso="heros", lignes=[("HE LIED", BLANC, 1), ("ABOUT MOM", JAUNE, 1.05)], cx=540, y=1700, taille=170, rot=2.5, force=40, centre=(540, 520), rayon=(140, 160, 255), halo=(80, 110, 255), hf=.6, flou=3, fond=.88),
-    dict(sortie="miniature-3", scene="maman", perso="maman", lignes=[("WILL MOM", BLANC, 1), ("BE OKAY?", JAUNE, 1.05)], cx=540, y=1700, taille=170, rot=3, force=50, centre=(540, 520), rayon=(255, 230, 160), halo=(255, 210, 120), hf=.6, flou=3, fond=.88),
+    dict(sortie="miniature-1", scene="vol", perso="emma", lignes=[("SOMEONE STEALS", BLANC, .9), ("HER LOVE AT 3:07", ROSE, .9)], cx=540, y=1720, taille=150, rot=-2.5, centre=(540, 520), rayon=(120, 140, 255), force=40, halo=(255, 60, 90), hf=.55, flou=3, fond=.9),
+    dict(sortie="miniature-2", scene="leo", perso="leo", lignes=[("WAS IT", BLANC, 1), ("HIM?", ROSE, 1.25)], cx=540, y=1720, taille=170, rot=-2.5, centre=(540, 520), rayon=(255, 190, 120), force=40, halo=(255, 170, 90), hf=.5, flou=3, fond=.88, perso_lum=.9),
+    dict(sortie="miniature-3", scene="enquete", perso="emma", lignes=[("WHO STOLE", BLANC, 1), ("HER LOVE?", ROSE, 1.05)], cx=540, y=1720, taille=165, rot=-2.5, centre=(540, 520), rayon=(255, 210, 150), force=40, halo=(255, 79, 154), hf=.5, flou=3, fond=.88, perso_lum=.85),
 ]
 if __name__ == "__main__":
     L = [miniature(**m) for m in MINIATURES]; P = Image.new("RGB", (1100, 700), (24, 24, 24))

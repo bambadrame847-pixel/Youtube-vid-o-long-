@@ -45,8 +45,9 @@ Avant d'écrire une nouvelle histoire, la comparer avec le tableau ci-dessous. *
 | PRICELESS | « In this world, everyone is born with… » | 1re personne, enfant | règle magique du monde | école / maison | réconfort familial | émotion | sans | jaune mot par mot |
 | ONE DAY | « In this world, everyone has a number… » | 1re personne, enfant | règle magique du monde | maison / chambre | réconfort familial | émotion | sans | jaune mot par mot |
 | THE ONLY LIE | « In this world, your nose glows… » | 1re personne, enfant | règle magique du monde | maison / hôpital | câlin + blague | émotion | sans | jaune mot par mot |
+| THE 3:07 THIEF | « At three oh seven in the morning, someone stole… » (au milieu de l'action) | 3e personne, narrateur-détective | enquête : 3 suspects, piège, révélation | chambre violette / cuisine la nuit | retournement (la voleuse, c'est elle) + blague du chat, « dossier rouvert » | mystère | musique originale (pizzicato + horloge) | blanc contour violet, 3 mots, plus haut, étalonnage froid + vignette |
 
-**Constat honnête :** les 4 vidéos suivent le même modèle (« In this world… » + règle magique + secret familial + câlin final), avec la même narration, les mêmes sous-titres et pas de musique. C'est exactement ce que YouTube appelle « histoires qui ne diffèrent que superficiellement ». Il faut casser ce modèle dès la prochaine vidéo.
+**Constat honnête (après 4 vidéos) :** les 4 vidéos suivent le même modèle (« In this world… » + règle magique + secret familial + câlin final), avec la même narration, les mêmes sous-titres et pas de musique. C'est exactement ce que YouTube appelle « histoires qui ne diffèrent que superficiellement ». Il faut casser ce modèle dès la prochaine vidéo.
 
 ## Ce qui doit varier d'une vidéo à l'autre
 1. **Ouverture (hook) :** alterner entre une scène au milieu de l'action, une question au spectateur, la fin montrée d'abord, un dialogue, ou un son ou un silence. Jamais deux fois « In this world ».
