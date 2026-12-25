@@ -7,7 +7,7 @@ from commun import *
 W, H = 1080, 1920; BK = "polices/Montserrat-Black.ttf"; BLANC, JAUNE, ROUGE = (255, 255, 255, 255), (255, 221, 0, 255), (255, 46, 36, 255)
 def charge(k): return Image.open("test/aff_%s.png" % k).convert("RGB")
 def masque(k):
-    a = np.asarray(charge(k)).astype(int); g = (a[..., 1] > 130) & (a[..., 0] < 100) & (a[..., 2] < 110); return Image.fromarray(((~g)*255).astype(np.uint8)).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1.1))
+    a = np.asarray(charge(k)).astype(int); g = (a[..., 1] > 200) & (a[..., 0] < 90) & (a[..., 2] < 90) & (a[..., 1] - a[..., 0] > 150); return Image.fromarray(((~g)*255).astype(np.uint8)).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1.1))
 def lumiere(a, b): return ImageChops.screen(a, b)
 def teinte(c, m): return Image.composite(Image.new("RGB", (W, H), c), Image.new("RGB", (W, H)), m)
 def rayons(cx, cy, force=70, col=(255, 235, 190), n=30):
@@ -57,12 +57,12 @@ MINIATURES_ = [
     dict(sortie="miniature-2", scene="oubliee", perso="soeur", lignes=[("TOUT LE MONDE", BLANC, .76), ("L'A OUBLIÉE", JAUNE, 1.1)], cx=940, y=985, taille=200, force=0, halo=(60, 120, 255), hf=.55, flou=5, fond=.8, efface=850),
     dict(sortie="miniature-3", scene="couloir", perso="heros-soeur", conc=True, lignes=[("NE TE", BLANC, .78), ("RETOURNE PAS", JAUNE, 1)], cx=940, y=985, taille=206),
 ]
-# THE 3:07 THIEF — couvertures verticales 1080x1920 (Shorts / TikTok), habillage rose et blanc (différent des vidéos précédentes)
-ROSE = (255, 79, 154, 255)
+# THE WORST BABYSITTER — couvertures verticales 1080x1920, habillage cyan et blanc (différent des vidéos précédentes)
+CYAN = (64, 232, 255, 255)
 MINIATURES = [
-    dict(sortie="miniature-1", scene="vol", perso="emma", lignes=[("SOMEONE STEALS", BLANC, .9), ("HER LOVE AT 3:07", ROSE, .9)], cx=540, y=1720, taille=150, rot=-2.5, centre=(540, 520), rayon=(120, 140, 255), force=40, halo=(255, 60, 90), hf=.55, flou=3, fond=.9),
-    dict(sortie="miniature-2", scene="leo", perso="leo", lignes=[("WAS IT", BLANC, 1), ("HIM?", ROSE, 1.25)], cx=540, y=1720, taille=170, rot=-2.5, centre=(540, 520), rayon=(255, 190, 120), force=40, halo=(255, 170, 90), hf=.5, flou=3, fond=.88, perso_lum=.9),
-    dict(sortie="miniature-3", scene="enquete", perso="emma", lignes=[("WHO STOLE", BLANC, 1), ("HER LOVE?", ROSE, 1.05)], cx=540, y=1720, taille=165, rot=-2.5, centre=(540, 520), rayon=(255, 210, 150), force=40, halo=(255, 79, 154), hf=.5, flou=3, fond=.88, perso_lum=.85),
+    dict(sortie="miniature-1", scene="plafond", perso="ado", lignes=[("4 RULES.", BLANC, 1), ("ALL BROKEN.", CYAN, 1)], cx=540, y=1760, taille=170, rot=-3, centre=(540, 300), rayon=(255, 230, 170), force=40, halo=(64, 200, 255), hf=.5, flou=3, fond=.9),
+    dict(sortie="miniature-2", scene="chute", perso="mrp", lignes=[("WORST", BLANC, 1.1), ("BABYSITTER EVER", CYAN, .78)], cx=540, y=1730, taille=165, rot=-3, centre=(540, 400), rayon=(255, 220, 160), force=36, halo=(64, 200, 255), hf=.5, flou=3, fond=.9),
+    dict(sortie="miniature-3", scene="jumeaux", perso="ado-ben-bo", lignes=[("WHICH ONE", BLANC, 1), ("IS BEN?", CYAN, 1.2)], cx=540, y=1720, taille=165, rot=-3, centre=(540, 500), rayon=(255, 220, 160), force=36, halo=(64, 200, 255), hf=.5, flou=3, fond=.9),
 ]
 if __name__ == "__main__":
     L = [miniature(**m) for m in MINIATURES]; P = Image.new("RGB", (1100, 700), (24, 24, 24))

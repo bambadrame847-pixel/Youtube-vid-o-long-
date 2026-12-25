@@ -1,5 +1,5 @@
 # musique de fond ORIGINALE, générée par programme (aucun droit d'auteur tiers) puis mixée sous la voix -> build/mix.wav
-# usage : python outils/musique.py [style] [volume]   (à lancer APRÈS sons.py). style : mystere (défaut)
+# usage : python outils/musique.py [style] [volume]   (à lancer APRÈS sons.py). style : mystere (défaut) | comedie
 import json, subprocess, sys, wave, numpy as np
 from commun import *
 FF = ffmpeg(); SR = 48000; DUR = json.load(open("vo/cale.json", encoding="utf8"))["DUR"]
@@ -26,6 +26,15 @@ def nappe(ms, d):         # nappe douce (accord tenu)
     a = np.minimum(1, t / 1.2) * np.minimum(1, (d - t) / 1.2); return (x / (3 * len(ms)) * a).astype(np.float32)
 def tic(d=0.05):          # tic-tac d'horloge
     n = int(SR * d); x = rng.standard_normal(n) * np.exp(-np.arange(n) / SR * 90); return np.convolve(x, [1, -0.9], "same").astype(np.float32)
+def marimba(m, d=0.35):    # marimba sautillant
+    n = int(SR * d); t = np.arange(n) / SR; f = hz(m)
+    x = np.sin(2 * np.pi * f * t) + 0.5 * np.sin(2 * np.pi * f * 3.93 * t) * np.exp(-t * 30); return (x * env(n, 0.002, 0.09, 0.0, 0.03)).astype(np.float32)
+def stab(ms, d=0.16):     # accord piqué (contretemps « oom-pah »)
+    n = int(SR * d); t = np.arange(n) / SR; x = np.zeros(n)
+    for m in ms: f = hz(m); x += np.sin(2 * np.pi * f * t) + 0.25 * np.sin(4 * np.pi * f * t) + 0.1 * np.sin(6 * np.pi * f * t)
+    return (x / len(ms) * env(n, 0.003, 0.06, 0.0, 0.03)).astype(np.float32)
+def shaker(d=0.06):
+    n = int(SR * d); x = rng.standard_normal(n) * env(n, 0.01, 0.02, 0.0, 0.02); return np.convolve(x, [1, -0.95], "same").astype(np.float32)
 if STYLE == "mystere":
     bpm = 92; b = 60 / bpm
     prog = [(50, [62, 65, 69]), (46, [58, 62, 65]), (43, [55, 58, 62]), (45, [57, 61, 64])]      # Dm - Bb - Gm - A
@@ -40,6 +49,21 @@ if STYLE == "mystere":
         if k >= 2 and (k // 4) % 2 == 1:
             for i, m in enumerate(mel):
                 if m and i < 8 * ((k % 2) + 1) and i >= 8 * (k % 2): pose(celesta(m + (12 if k % 8 == 7 else 0)), t + (i - 8 * (k % 2)) * b / 2, 0.20, 0.3)
+        t += bar; k += 1
+if STYLE == "comedie":
+    bpm = 124; b = 60 / bpm
+    prog = [(48, [64, 67, 72]), (45, [64, 69, 72]), (41, [65, 69, 72]), (43, [62, 67, 71])]      # C - Am - F - G
+    mel = [72, 74, 76, None, 79, 76, 74, None, 72, None, 69, 72, 74, None, None, None, 76, 77, 79, None, 81, 79, 76, None, 74, 72, 74, None, 71, None, None, None]
+    t, k = 0.0, 0
+    while t < DUR:
+        r, acc = prog[k % 4]; bar = 4 * b
+        for i in range(4): pose(pizz(r - 12 + (0 if i % 2 == 0 else 7), 0.3), t + i * b, 0.6 if i % 2 == 0 else 0.42, -0.15)      # oom
+        for i in range(4): pose(stab(acc), t + i * b + b / 2, 0.22, 0.2)                                               # pah
+        for i in range(8): pose(shaker(), t + i * b / 2, 0.03 if i % 2 else 0.018, 0.45)
+        if k >= 4 and (k // 8) % 2 == 0:
+            for i in range(8):
+                m = mel[(k % 4) * 8 + i] if (k % 4) * 8 + i < len(mel) else None
+                if m: pose(marimba(m), t + i * b / 2, 0.22, -0.3)
         t += bar; k += 1
 # fondu d'entrée et de sortie, puis normalisation douce
 f = np.ones(N); a, z = int(1.5 * SR), int(3.0 * SR); f[:a] = np.linspace(0, 1, a); f[-z:] = np.linspace(1, 0, z); out *= f[:, None]
