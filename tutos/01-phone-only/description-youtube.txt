@@ -1,0 +1,45 @@
+This animated short was directed entirely from a phone. No laptop, no Blender, no editing software. In this video, I show you the full method in five steps, the mistake we had to fix, and the finished film.
+
+🎁 FREE SKILL FOR CLAUDE CODE (our whole method in one folder)
+https://github.com/bambadrame847-pixel/paper-story-shorts
+Send it to Claude Code and say: "I want to make an animated story."
+
+📋 PROMPT 1: THE IDEA
+Give me 10 story ideas for a 75-second animated short.
+Each idea is a normal world with ONE strange rule.
+For each: the rule in one sentence, a hero who is in trouble because of that rule, and an ending that changes its meaning.
+
+📋 PROMPT 2: THE STYLE
+Design an original style for this story.
+Do not imitate any channel.
+Characters: 2D paper cutouts with a white paper edge.
+World: a small 3D town at dusk, built with three.js.
+Show me the characters and two still frames first.
+Do not animate anything until I approve them.
+
+⏱️ CHAPTERS
+0:00 Made with only a phone
+0:21 The plan in 5 steps
+0:48 The free skill
+1:14 Why people watch until the end
+1:53 Step 1: The idea
+2:34 Step 2: The story
+3:13 Step 3: The voice
+4:00 Step 4: The style (and the big mistake)
+4:53 Step 5: The animation
+5:38 Fixing the broken hug
+6:29 Sound and captions
+7:21 Full film: The Last Battery
+8:47 Your turn
+
+🛠️ TOOLS
+Claude Code: writes and renders the animation in the cloud
+ElevenLabs: the AI voice steps shown in this video
+Fish Audio: the narrator of our film
+
+💬 YOUR TURN
+One normal world. One strange rule. Write your rule in the comments, I want to read them.
+
+ℹ️ Nolan is an AI host. The Last Battery is an original story made with AI tools. Subscriber counts are approximate, and the income figure is a third-party estimate for the channel shown, not a promise of results.
+
+#animation #aitools #youtubeshorts
